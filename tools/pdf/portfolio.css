@@ -461,15 +461,50 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   line-height: 1.2;
   margin-top: 10px;
 }
+/* L'entreprise en Garamond italique rose, comme dans la liste du site. */
 .stop__org {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 500;
-  color: rgb(var(--cream-rgb) / .7);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--pink);
   margin-top: 6px;
 }
 .stop__org span { color: var(--green); margin: 0 .35em; }
 .stop__note { font-size: 12.5px; line-height: 1.55; color: rgb(var(--cream-rgb) / .8); margin-top: 12px; }
+
+/* Les projets de l'étape : les pastilles du site, logo rond compris. */
+.stop__projs { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 14px; }
+.proj {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 4px;
+  border: 1px solid rgb(var(--cream-rgb) / .22);
+  border-radius: 999px;
+  background: rgb(var(--navy-rgb) / .55);
+  font-family: var(--font-display);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.proj img, .proj__swame {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.proj b { font-weight: 600; }
+.proj span { color: rgb(var(--cream-rgb) / .55); font-weight: 500; }
+.proj span::before { content: "·"; color: var(--green); margin-right: 6px; }
+/* Swame n'a pas d'icône carrée : on cadre le « a » en bulle dans la vignette
+   de la page J&M (938 × 492), comme le site. */
+.proj__swame {
+  --b: 20px;
+  background: url("../../assets/jm/marques/swame.webp") no-repeat;
+  background-size: calc(var(--b) * 938 / 170) auto;
+  background-position: calc(var(--b) * -365 / 170) calc(var(--b) * -158 / 170);
+}
 
 /* ==========================================================================
    04 — LES PROJETS (le sommaire)

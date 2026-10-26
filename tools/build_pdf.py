@@ -67,6 +67,12 @@ CHROME_CANDIDATES = [
     '/Applications/Chromium.app/Contents/MacOS/Chromium',
     shutil.which('google-chrome') or '',
     shutil.which('chromium') or '',
+    # Windows : Chrome s'il est installé, sinon Edge, qui est livré avec le
+    # système et imprime de la même façon (même moteur, mêmes options).
+    os.path.expandvars(r'%ProgramFiles%\Google\Chrome\Application\chrome.exe'),
+    os.path.expandvars(r'%LocalAppData%\Google\Chrome\Application\chrome.exe'),
+    os.path.expandvars(r'%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe'),
+    os.path.expandvars(r'%ProgramFiles%\Microsoft\Edge\Application\msedge.exe'),
 ]
 
 # Le temps virtuel laissé à la page avant l'impression : chargement des images,

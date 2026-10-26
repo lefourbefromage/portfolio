@@ -157,7 +157,10 @@ site change, reprends le passage ici.
   s'imprime en rectangles d'encre ;
 - **Chrome ne rend pas la main sur macOS** une fois son travail fait : le script guette
   la fin (le DOM complet, puis « bytes written to file ») et l'arrête lui-même. Et sans
-  `--use-mock-keychain`, il attend en silence un accès au trousseau.
+  `--use-mock-keychain`, il attend en silence un accès au trousseau ;
+- **sous Windows**, `py tools/build_pdf.py` (avec `PYTHONIOENCODING=utf-8` si la sortie
+  est redirigée). Sans Chrome installé, le script prend **Edge**, livré avec le système :
+  même moteur, même rendu. Il faut Pillow (`py -m pip install --user pillow`).
 
 ## Limite connue
 
