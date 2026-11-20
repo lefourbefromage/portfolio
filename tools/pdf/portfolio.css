@@ -322,7 +322,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   letter-spacing: -.01em;
   text-transform: uppercase;
 }
-.cover__ghost { width: 843px; margin: -4px auto 0; }
+.cover__title { width: 522px; height: auto; }
+.cover__ghost { width: 604px; margin: -4px auto 0; }
 .cover__badges { display: flex; gap: 14px; margin-top: 14px; }
 .badge {
   font-family: var(--font-display);
