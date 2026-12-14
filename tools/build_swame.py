@@ -246,6 +246,7 @@ VIDEOS = {
     "demande-privee":  ("videos/02-demande-privee.webm",  10.4),
     "liquid-glass":    ("videos/03-liquid-glass.webm",    0.6),
     "visibilite":      ("videos/04-visibilite.webm",      5.2),
+    "virement":        ("videos/05-virement.webm",        3.2),
 }
 VIDEO_OUT = "refonte"
 VIDEO_W = 1400              # ≈ 700 px affichés en densité 2

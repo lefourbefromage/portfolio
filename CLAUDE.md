@@ -1642,12 +1642,14 @@ fan, 04 côté créateur, 05 la campagne ; puis un épilogue sur le rachat.
   - **LES COULEURS DE SWAME Y SONT EN CSS**, et c'est la seule entorse à la
     règle ci-dessous : ces cartes SONT des écrans de Swame. Les tokens
     (`--ui-*`) sont confinés à `.swm-ui` ; rien d'autre ne doit les lire ;
-- **quatre vidéos de micro-interactions SEMÉES dans la page**, chacune près de
+- **cinq vidéos de micro-interactions SEMÉES dans la page**, chacune près de
   ce qu'elle montre — demandé par Vincent, qui les voulait « par ci par là »
   plutôt qu'en grille : la barre en verre sous les principes (02), le
   déblocage SANS LÉGENDE à la place du lecteur de stories desktop, que Vincent
   a fait retirer, puis la demande privée (03), la visibilité d'un post après le
-  studio (04). Les trois blocs `.swm-clip--feature` (vidéo et texte côte à
+  studio (04), et le virement CENTRÉ sous les deux écrans du studio, son texte
+  dessous (`.swm-clip--center`) — demandé par Vincent, pour dire l'importance
+  du paiement pour un créateur. Les trois blocs `.swm-clip--feature` (vidéo et texte côte à
   côte) alternent de côté : la vidéo à gauche en 02 et 04, à droite en 03. Fournies
   par Vincent en .webm, elles sont servies en **MP4 seul** — deux fois plus
   léger que le .webm, lisible

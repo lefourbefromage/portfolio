@@ -6461,13 +6461,26 @@ html:has(.viewer[open]) { overflow-y: hidden; }
   align-items: center;
   margin-top: clamp(56px, 7vw, 110px);
 }
+/* Une vidéo CENTRÉE, son texte dessous et centré lui aussi : pour une vidéo
+   d'écran d'ordinateur, trop large pour partager une ligne avec un texte. */
+.swm-clip--center {
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 2vw, 30px);
+  margin-top: clamp(64px, 8vw, 130px);
+  text-align: center;
+}
+.swm-clip--center .swm-clip__media { width: min(100%, 1040px); }
+.swm-clip--center figcaption { max-width: 720px; }
 .swm-clip--reverse { grid-template-columns: 5fr 7fr; }
 .swm-clip--reverse .swm-clip__media { order: 2; }
-.swm-clip--feature figcaption {
+.swm-clip--feature figcaption,
+.swm-clip--center figcaption {
   margin: 0;
   font-size: clamp(16px, 1.32vw, 20px);
 }
-.swm-clip--feature figcaption strong {
+.swm-clip--feature figcaption strong,
+.swm-clip--center figcaption strong {
   margin-bottom: 10px;
   font-size: clamp(20px, 1.98vw, 30px);
 }
