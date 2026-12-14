@@ -5805,20 +5805,16 @@ html:has(.viewer[open]) { overflow-y: hidden; }
 .js-motion .swm-fan__card--5 { animation-delay: 330ms; }
 
 /* ---------- Les têtes de section ----------
-   Le titre à gauche, le texte à droite, calés sur leur ligne de base basse :
-   le texte se lit comme la légende du titre. Le numéro d'ordre est en vert,
-   comme les quatre œils de l'accueil. */
+   Le titre, puis son texte DESSOUS, dans une colonne de lecture. Ils ont été
+   côte à côte, le texte à droite : dès qu'il dépassait la hauteur du titre, il
+   montait au-dessus de lui et le titre flottait en bas d'un grand vide —
+   Vincent l'a fait passer dessous. Les œils numérotés (« 05. La campagne »)
+   ont été retirés dans le même mouvement, à sa demande. */
 .swm-head {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  align-items: end;
-  gap: clamp(20px, 5vw, 96px);
+  gap: clamp(16px, 1.8vw, 28px);
 }
-
-.swm-num {
-  font-family: var(--font-serif);
-  color: var(--green);
-}
+.swm-head__text { max-width: 760px; }
 
 .swm-head__text p {
   margin: 0;
@@ -5978,11 +5974,17 @@ html:has(.viewer[open]) { overflow-y: hidden; }
    Une fenêtre montre le HAUT d'un écran à rapport fixe ; la visionneuse ouvre
    l'écran entier. Le second est plus étroit et descend : la paire se lit
    comme une page et sa note. */
+/* L'écart avec la rangée des téléphones n'est pas celui d'une simple marge :
+   les téléphones descendent de leur `--drop` (jusqu'à 30 % de leur hauteur) et
+   le parallaxe rapproche encore les deux rangées en défilant — le dernier
+   téléphone monte de 40 px pendant que le profil descend de 24. Sans cette
+   marge, la seconde rangée arrivait collée à la première. */
 .swm-desk {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(20px, 3vw, 48px);
   align-items: start;
+  margin-top: clamp(72px, 10vw, 180px);
 }
 .swm-window {
   margin: 0;
@@ -5999,7 +6001,6 @@ html:has(.viewer[open]) { overflow-y: hidden; }
 }
 .swm-desk__main { --par-amp: -24px; }
 .swm-desk__side { margin-top: clamp(40px, 8vw, 140px); --par-amp: 50px; }
-.swm-desk__side img { aspect-ratio: 1440 / 1300; }
 
 /* ---------- Côté créateur : le studio ----------
    Cadre 1472 × 1240, et AUCUNE ROTATION : la révélation en `scatter` remet
@@ -6021,29 +6022,534 @@ html:has(.viewer[open]) { overflow-y: hidden; }
 .swm-studio__dash { left: 0;  top: 0;   width: 58%; --par-amp: -30px; --out-y: 50px; }
 .swm-studio__live { right: 0; top: 34%; width: 56%; --par-amp: 60px;  --out-x: 80px; --out-y: 40px; }
 
-/* ---------- La campagne : les visages ----------
-   Des colonnes et non une grille : portraits et carrés mêlés donnent des
-   hauteurs inégales, et c'est ce qui casse l'alignement. Pas de parallaxe
-   propre aux colonnes — `columns` les ferait sauter de l'une à l'autre — mais
-   une petite amplitude par vignette, alternée. */
-.swm-faces {
+/* ---------- Les micro-éléments ----------
+   Six composants du design system de Swame, reconstruits en vrais contrôles.
+
+   LES COULEURS DE SWAME SONT CONFINÉES ICI, et c'est la seule entorse de la page
+   à la règle « elles restent dans ses images » : ces cartes SONT des écrans de
+   Swame, au même titre qu'une capture, et les rejouer en crème et marine
+   mentirait sur le produit. Les tokens sont ceux du Figma (fiches « Composants
+   de base ») et ne sortent pas de `.swm-ui`. Rien d'autre sur le site ne doit
+   les lire.
+
+   Tout tient sans JS : case, radio, interrupteur et onglets sont des `<input>`
+   natifs restylés, la liste est un `<details>`. Le JS n'ajoute que la lecture
+   automatique, la glissière des onglets (`is-live`) et le retour du bouton. */
+.swm-ui {
+  --ui-orange: #ff5a1f;
+  --ui-orange-soft: #ffe4d9;
+  --ui-ink: #0d0d0f;
+  --ui-text: #1b1b1f;
+  --ui-muted: #6e6e76;
+  --ui-line: #d4d4d8;
+  --ui-surface: #f3f3f4;
+  --ui-card: #fff;
+  --ui-success: #18a058;
+  --ui-ease: cubic-bezier(.23, 1, .32, 1);
+  --ui-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+  /* Pas de `margin: 0` ici : la marge haute vient de `.swm-head + *`, et
+     l'écraser collait la grille au texte de la tête. */
   list-style: none;
   margin-bottom: 0;
-  columns: 5;
-  column-gap: clamp(10px, 1.4vw, 22px);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
 }
-.swm-faces li {
-  break-inside: avoid;
-  margin-bottom: clamp(10px, 1.4vw, 22px);
-  --par-amp: 18px;
+.swm-ui .visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
 }
-.swm-faces li:nth-child(even) { --par-amp: -18px; }
-.swm-faces img {
+.swm-ui__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(250px, 21vw, 300px);
+  padding: 24px;
+  border-radius: var(--swm-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  box-shadow: 0 30px 80px rgb(var(--ink-rgb) / .55);
+}
+.swm-ui__stage {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.swm-ui__stage--list { place-content: center start; justify-items: start; gap: 12px; padding-left: 8%; }
+.swm-ui__stage--rows { place-content: center stretch; justify-items: stretch; gap: 10px; }
+.swm-ui__stage--top { place-content: start center; }
+/* La scène de la liste réserve la hauteur du menu OUVERT (champ 42 + écart 6
+   + quatre options 160), sinon il débordait sous la carte. */
+.swm-ui__card[data-ui="select"] .swm-ui__stage { min-height: 214px; }
+.swm-ui :focus-visible { outline: 2px solid #3b9eff; outline-offset: 2px; }
+
+/* — L'interrupteur. Le pouce glisse avec un léger dépassement, et il s'étire
+     pendant l'appui : c'est ce qui le fait lire comme un objet qu'on pousse. */
+.swm-ui-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--ui-card);
+  cursor: pointer;
+}
+.swm-ui-row__text { display: grid; gap: 2px; }
+.swm-ui-row__text b { font-weight: 600; font-size: 14px; }
+.swm-ui-row__text small { font-size: 12px; color: var(--ui-muted); }
+.swm-ui-switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: 99px;
+  background: var(--ui-line);
+  cursor: pointer;
+  transition: background-color .25s ease;
+}
+.swm-ui-switch::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+  transition: translate .35s var(--ui-spring), width .2s var(--ui-ease);
+}
+.swm-ui-switch:checked { background: var(--ui-orange); }
+.swm-ui-switch:checked::before { translate: 16px 0; }
+.swm-ui-switch:active::before { width: 22px; }
+.swm-ui-switch:checked:active::before { translate: 12px 0; }
+
+/* — La case et la radio. La coche se TRACE (dasharray), la case éclot d'un
+     cran avec un ressort ; la radio fait grossir son point. */
+.swm-ui-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.swm-ui-choice--all { font-weight: 600; padding-bottom: 10px; border-bottom: 1px solid var(--ui-line); margin-bottom: 2px; }
+.swm-ui-check,
+.swm-ui-radio {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid #a8a8b0;
+  background: var(--ui-card);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, scale .35s var(--ui-spring);
+}
+.swm-ui-check { border-radius: 6px; }
+.swm-ui-check::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  -webkit-mask: var(--tick) center / 14px no-repeat;
+          mask: var(--tick) center / 14px no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .3s var(--ui-ease) .05s;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.swm-ui-check:checked,
+.swm-ui-check:indeterminate { background: var(--ui-orange); border-color: var(--ui-orange); }
+.swm-ui-check:checked::after {
+  clip-path: inset(0 0 0 0);
+  animation: swm-ui-tick .32s var(--ui-ease) .06s both;
+}
+/* La case éclot d'un cran quand on la coche, et la coche se trace de gauche à
+   droite. Ce sont des ANIMATIONS et non des transitions : une animation posée
+   par `:checked` se rejoue à chaque fois que la case le redevient. */
+.swm-ui-check:checked,
+.swm-ui-check:indeterminate { animation: swm-ui-pop .4s var(--ui-spring); }
+@keyframes swm-ui-pop { 0% { scale: .7; } 60% { scale: 1.12; } 100% { scale: 1; } }
+@keyframes swm-ui-tick { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.swm-ui-check:indeterminate::after {
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  clip-path: inset(0 0 0 0);
+}
+.swm-ui-check:active,
+.swm-ui-radio:active { scale: .86; }
+.swm-ui-radio { border-radius: 50%; }
+.swm-ui-radio::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #fff;
+  scale: 0;
+  transition: scale .35s var(--ui-spring);
+}
+.swm-ui-radio:checked { background: var(--ui-orange); border-color: var(--ui-orange); }
+.swm-ui-radio:checked::after { scale: 1; }
+
+/* Le prix ne s'ouvre que sur « Payant » : grille de 0fr à 1fr, la seule
+   manière d'animer une hauteur inconnue sans la mesurer. */
+.swm-ui-vis { gap: 10px; }
+/* Un `<p>` et `role="radiogroup"`, pas un `<fieldset>` : sa `<legend>` se
+   colle au bord haut quoi qu'on fasse, et la carte ne se centrait pas. */
+.swm-ui-vis__legend { margin: 0 0 4px; font-weight: 600; font-size: 14px; }
+.swm-ui-vis__price {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  opacity: 0;
+  transition: grid-template-rows .35s var(--ui-ease), opacity .25s ease;
+}
+.swm-ui-vis__price > div { overflow: hidden; display: grid; gap: 4px; padding-left: 30px; }
+.swm-ui-vis__price small { font-size: 12px; color: var(--ui-muted); }
+.swm-ui-vis:has([data-paid]:checked) .swm-ui-vis__price { grid-template-rows: 1fr; opacity: 1; }
+.swm-ui-field {
+  display: inline-block;
+  width: max-content;
+  padding: 7px 14px;
+  border: 1.5px solid var(--ui-orange);
+  border-radius: 99px;
+  background: var(--ui-card);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* — La liste déroulante. Le chevron se retourne, le menu se déplie depuis le
+     haut et ses options arrivent l'une après l'autre. */
+.swm-ui-select { position: relative; width: 230px; max-width: 100%; }
+.swm-ui-select summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1.5px solid transparent;
+  border-radius: 99px;
+  background: var(--ui-card);
+  box-shadow: inset 0 0 0 1px var(--ui-line);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color .2s ease;
+}
+.swm-ui-select summary::-webkit-details-marker { display: none; }
+.swm-ui-select[open] summary { border-color: var(--ui-ink); }
+.swm-ui-select summary svg {
+  width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: rotate .3s var(--ui-ease);
+}
+.swm-ui-select[open] summary svg { rotate: 180deg; }
+.swm-ui-select__menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 2;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--ui-card);
+  box-shadow: 0 12px 32px rgb(0 0 0 / .14), 0 0 0 1px rgb(0 0 0 / .05);
+  transform-origin: top;
+  animation: swm-ui-menu .3s var(--ui-ease);
+}
+.swm-ui-select__menu li { animation: swm-ui-item .3s var(--ui-ease) both; }
+.swm-ui-select__menu li:nth-child(2) { animation-delay: 30ms; }
+.swm-ui-select__menu li:nth-child(3) { animation-delay: 60ms; }
+.swm-ui-select__menu li:nth-child(4) { animation-delay: 90ms; }
+.swm-ui-select__menu button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.swm-ui-select__menu button:hover,
+.swm-ui-select__menu button.is-hot { background: var(--ui-surface); }
+.swm-ui-select__menu button[aria-current="true"] { font-weight: 600; }
+.swm-ui-select__menu button[aria-current="true"]::after {
+  content: "";
+  width: 14px; height: 14px;
+  background: var(--ui-orange);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@keyframes swm-ui-menu { from { opacity: 0; scale: 1 .9; translate: 0 -4px; } }
+@keyframes swm-ui-item { from { opacity: 0; translate: 0 -4px; } }
+
+/* — Les onglets pilule. Sans JS, l'onglet coché porte son fond ; avec,
+     `is-live` le retire et c'est une seule pilule qui glisse de l'un à l'autre
+     (le JS pose sa position et sa largeur, mesurées). */
+.swm-ui-tabs {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ui-card);
+}
+.swm-ui-tabs label { position: relative; z-index: 1; cursor: pointer; }
+.swm-ui-tabs input { position: absolute; opacity: 0; pointer-events: none; }
+.swm-ui-tabs label span {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ui-muted);
+  transition: color .25s ease;
+}
+.swm-ui-tabs input:checked + span { color: #fff; background: var(--ui-ink); }
+.swm-ui-tabs input:focus-visible + span { outline: 2px solid #3b9eff; outline-offset: 1px; }
+.swm-ui-tabs__pill { display: none; }
+.swm-ui-tabs.is-live input:checked + span { background: none; }
+.swm-ui-tabs.is-live .swm-ui-tabs__pill {
+  display: block;
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: var(--w, 0px);
+  translate: var(--x, 0px) 0;
+  border-radius: 99px;
+  background: var(--ui-ink);
+  transition: translate .4s var(--ui-spring), width .4s var(--ui-ease);
+}
+
+/* — Le bouton et le toast. Trois états posés par le JS sur `data-state` :
+     le libellé cède la place à un anneau qui tourne, puis à une coche ; le
+     toast monte du bas de la carte. */
+.swm-ui-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 200px;
+  height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ui-orange);
+  color: #fff;
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+  transition: scale .2s var(--ui-ease), background-color .3s ease, min-width .35s var(--ui-ease);
+}
+.swm-ui-btn:hover { background: #f0480c; }
+.swm-ui-btn:active { scale: .96; }
+.swm-ui-btn > * { grid-area: 1 / 1; transition: opacity .2s ease, scale .3s var(--ui-spring); }
+.swm-ui-btn__spin {
+  width: 18px; height: 18px;
+  border: 2px solid rgb(255 255 255 / .35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: swm-ui-spin .7s linear infinite;
+}
+.swm-ui-btn__done { display: inline-flex; align-items: center; gap: 8px; opacity: 0; scale: .6; }
+.swm-ui-btn__done svg,
+.swm-ui-toast__icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.swm-ui-btn[data-state="loading"] { pointer-events: none; min-width: 120px; }
+.swm-ui-btn[data-state="loading"] .swm-ui-btn__label { opacity: 0; }
+.swm-ui-btn[data-state="loading"] .swm-ui-btn__spin { opacity: 1; }
+.swm-ui-btn[data-state="done"] { background: var(--ui-ink); pointer-events: none; }
+.swm-ui-btn[data-state="done"] .swm-ui-btn__label { opacity: 0; }
+.swm-ui-btn[data-state="done"] .swm-ui-btn__done { opacity: 1; scale: 1; }
+@keyframes swm-ui-spin { to { rotate: 1turn; } }
+
+.swm-ui-toast {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 9px 16px 9px 9px;
+  border-radius: 99px;
+  background: var(--ui-ink);
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgb(0 0 0 / .25);
+  translate: -50% 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: translate .45s var(--ui-spring), opacity .25s ease;
+}
+.swm-ui-toast.is-shown { translate: -50% 0; opacity: 1; }
+.swm-ui-toast__icon {
+  display: grid; place-items: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--ui-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swm-ui *, .swm-ui *::before, .swm-ui *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  .swm-ui-btn__spin { animation: none; }
+}
+
+/* ---------- Les vidéos de micro-interactions ----------
+   Quatre captures semées dans la page, chacune près de ce qu'elle montre, sous
+   deux formes :
+   - `.swm-clip--feature` : la vidéo et son texte côte à côte, 7/5, et
+     `--reverse` met le texte à gauche. Une par section (02, 03, 04).
+     Elles alternent de côté d'une section à l'autre ;
+   - le déblocage, sans légende, à la place du lecteur de stories (03).
+   Filmées sur fond blanc : plaque arrondie et ombre des documents de la
+   refonte. Le bouton pause est fabriqué par le JS et posé dans
+   `.swm-clip__media` — sans JS, la vidéo garde ses contrôles natifs. */
+.swm-clip { margin: 0; }
+.swm-clip__media { position: relative; display: block; }
+.swm-motion__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--swm-radius);
+  box-shadow: 0 30px 80px rgb(var(--ink-rgb) / .55);
+}
+.swm-clip figcaption {
+  margin-top: 14px;
+  max-width: 34em;
+  font-size: clamp(15px, 1.06vw, 16px);
+  line-height: 1.5;
+  color: rgb(var(--cream-rgb) / .72);
+}
+.swm-clip figcaption strong {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(17px, 1.32vw, 20px);
+  color: var(--cream);
+}
+
+.swm-clip--feature {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(24px, 4vw, 72px);
+  align-items: center;
+  margin-top: clamp(56px, 7vw, 110px);
+}
+.swm-clip--reverse { grid-template-columns: 5fr 7fr; }
+.swm-clip--reverse .swm-clip__media { order: 2; }
+.swm-clip--feature figcaption {
+  margin: 0;
+  font-size: clamp(16px, 1.32vw, 20px);
+}
+.swm-clip--feature figcaption strong {
+  margin-bottom: 10px;
+  font-size: clamp(20px, 1.98vw, 30px);
+}
+
+/* Le bouton pause : une pastille d'encre dans le coin, discrète jusqu'au survol
+   ou au clavier. Obligatoire, pas décoratif : une animation qui boucle plus de
+   cinq secondes doit pouvoir s'arrêter (WCAG 2.2.2). */
+.swm-motion__toggle {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(var(--ink-rgb) / .62);
+  color: var(--cream);
+  cursor: pointer;
+  opacity: .55;
+  transition: opacity .18s ease;
+}
+.swm-clip__media:hover .swm-motion__toggle,
+.swm-motion__toggle:focus-visible,
+.swm-motion__toggle[aria-pressed="true"] { opacity: 1; }
+.swm-motion__toggle svg { width: 14px; height: 14px; fill: currentColor; }
+.swm-motion__toggle .is-play { display: none; }
+.swm-motion__toggle[aria-pressed="true"] .is-play { display: block; }
+.swm-motion__toggle[aria-pressed="true"] .is-pause { display: none; }
+
+/* ---------- La campagne : les visuels de promo ----------
+   L'affiche à gauche, sur toute la hauteur ; à droite le profil des réseaux
+   puis deux opérations côte à côte. Rien ne se chevauche, donc les amplitudes
+   de parallaxe sont libres — l'affiche est retenue, le reste passe devant.
+   Aucune rotation : c'est un `data-reveal="group"`. */
+.swm-promo {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(14px, 1.6vw, 24px);
+  align-items: start;
+}
+.swm-promo figure { margin: 0; }
+.swm-promo img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: var(--swm-radius);
 }
+.swm-promo figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgb(var(--cream-rgb) / .62);
+}
+.swm-promo__poster { --par-amp: -24px; }
+.swm-promo__side {
+  display: grid;
+  gap: clamp(28px, 3vw, 44px);
+}
+.swm-promo__social { position: relative; --par-amp: 30px; }
+/* L'avatar mord sur le bas de la bannière, comme sur un profil. Le filet
+   d'encre le détache de la bannière claire. */
+.swm-promo__avatars {
+  display: flex;
+  gap: 10px;
+  margin: calc(-1 * clamp(36px, 4.3vw, 65px)) 0 0 clamp(14px, 2vw, 28px);
+  position: relative;
+}
+.swm-promo .swm-promo__avatars img {
+  width: clamp(72px, 8.6vw, 130px);
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+}
+.swm-promo__ops {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 1.6vw, 24px);
+  align-items: start;
+}
+.swm-promo__ops figure { --par-amp: 50px; }
+.swm-promo__ops figure + figure { --par-amp: 80px; }
 
 /* ---------- L'épilogue ---------- */
 .swm-outro {
@@ -6061,7 +6567,6 @@ html:has(.viewer[open]) { overflow-y: hidden; }
   .swm-cover__text { max-width: none; }
   .swm-fan { width: min(100%, 560px); margin-inline: auto; }
 
-  .swm-head { grid-template-columns: 1fr; align-items: start; }
 
   .swm-docs { grid-template-columns: 1fr; }
   .swm-docs__flow { margin-top: 0; }
@@ -6082,7 +6587,11 @@ html:has(.viewer[open]) { overflow-y: hidden; }
   .swm-desk { grid-template-columns: 1fr; }
   .swm-desk__side { margin-top: 0; }
 
-  .swm-faces { columns: 3; }
+  .swm-promo { grid-template-columns: 1fr; }
+  .swm-clip--feature, .swm-clip--reverse { grid-template-columns: 1fr; }
+  .swm-ui { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .swm-clip--reverse .swm-clip__media { order: 0; }
+  .swm-promo__poster { width: min(100%, 520px); margin-inline: auto; }
 }
 
 @media (max-width: 620px) {
@@ -6091,5 +6600,6 @@ html:has(.viewer[open]) { overflow-y: hidden; }
   .swm-stats { grid-template-columns: 1fr; }
   .swm-stats li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgb(var(--cream-rgb) / .14); margin-top: 20px; }
   .swm-principles__list { grid-template-columns: 1fr; }
-  .swm-faces { columns: 2; }
+  .swm-promo__ops { grid-template-columns: 1fr; }
+  .swm-ui { grid-template-columns: 1fr; }
 }

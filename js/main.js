@@ -1284,6 +1284,198 @@
   addEventListener('scroll', () => { if (on) hide(); }, { passive: true });
 })();
 
+/* ---------- Les vidéos des micro-interactions (page Swame) ----------
+   Le HTML les écrit comme des vidéos ordinaires — affiche, contrôles natifs,
+   `preload="none"` — et c'est ce qui reste sans JS ou en mouvement réduit : on
+   les lance soi-même, rien ne bouge sans qu'on l'ait demandé. Ici on en fait
+   des boucles muettes qui jouent quand elles sont à l'écran et s'arrêtent
+   quand elles en sortent (rien ne se télécharge avant la première entrée).
+
+   Un `IntersectionObserver` suffit, contrairement à la révélation au scroll :
+   une vidéo sautée d'un coup de « sous l'écran » à « au-dessus » n'a jamais
+   joué, et il n'y a donc rien à rattraper.
+
+   Les contrôles natifs cèdent la place à un bouton pause (fabriqué ici, comme
+   tout le chrome) : une boucle de plus de cinq secondes doit pouvoir
+   s'arrêter. Une vidéo mise en pause à la main le reste, même si elle sort de
+   l'écran et y revient. */
+(function () {
+  const videos = document.querySelectorAll('.swm-motion__video');
+  if (!videos.length || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ICONS =
+    '<svg class="is-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>' +
+    '<svg class="is-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 3 1.5Z"/></svg>';
+
+  const shown = new WeakMap();
+  const sync = (v) => {
+    if (shown.get(v) && !v.dataset.held) v.play().catch(() => {});
+    else v.pause();
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) { shown.set(e.target, e.isIntersecting); sync(e.target); }
+  }, { threshold: 0.35 });
+
+  for (const v of videos) {
+    v.controls = false;
+    v.muted = true;               // l'attribut ne suffit pas à tous les navigateurs
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'swm-motion__toggle';
+    btn.setAttribute('aria-label', 'Pause');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = ICONS;
+    btn.addEventListener('click', () => {
+      const held = !v.dataset.held;
+      if (held) v.dataset.held = '1'; else delete v.dataset.held;
+      btn.setAttribute('aria-pressed', String(held));
+      sync(v);
+    });
+    v.after(btn);
+    io.observe(v);
+  }
+})();
+
+/* ---------- Les micro-éléments (page Swame) ----------
+   Six composants du design system, reconstruits en vrais contrôles. Le HTML
+   suffit à les faire marcher ; ici on ajoute trois choses :
+   - la LOGIQUE qui ne s'écrit pas en CSS : le « Tout sélectionner » à trois
+     états, le choix dans la liste, le retour du bouton ;
+   - la glissière des onglets, mesurée (les pilules n'ont pas la même largeur) ;
+   - la LECTURE AUTOMATIQUE : tant que la grille est à l'écran, chaque carte
+     rejoue son geste à son propre rythme, pour qu'on voie les animations sans
+     avoir à chercher. Dès qu'on touche une carte (pointeur, clavier), elle
+     s'arrête pour de bon : on ne reprend jamais la main à quelqu'un qui essaie.
+     Pas de lecture automatique en mouvement réduit — les contrôles restent. */
+(function () {
+  const grid = document.querySelector('.swm-ui');
+  if (!grid) return;
+  const card = (name) => grid.querySelector(`[data-ui="${name}"]`);
+
+  // — Les cases : le parent dit « tout », « rien » ou « en partie ».
+  const checks = card('checks');
+  const all = checks.querySelector('[data-all]');
+  const kids = [...checks.querySelectorAll('.swm-ui-check:not([data-all])')];
+  const syncAll = () => {
+    const n = kids.filter((k) => k.checked).length;
+    all.checked = n === kids.length;
+    all.indeterminate = n > 0 && n < kids.length;
+  };
+  all.addEventListener('change', () => { kids.forEach((k) => { k.checked = all.checked; }); syncAll(); });
+  kids.forEach((k) => k.addEventListener('change', syncAll));
+  syncAll();
+
+  // — La liste : choisir une option la pose dans le champ et referme.
+  const select = card('select').querySelector('details');
+  const value = select.querySelector('.swm-ui-select__value');
+  const options = [...select.querySelectorAll('.swm-ui-select__menu button')];
+  const choose = (b) => {
+    options.forEach((o) => { o.removeAttribute('aria-current'); o.classList.remove('is-hot'); });
+    b.setAttribute('aria-current', 'true');
+    value.textContent = b.textContent;
+    select.open = false;
+  };
+  options.forEach((b) => b.addEventListener('click', () => choose(b)));
+  // Seul un vrai clic ailleurs referme : les clics simulés des autres cartes,
+  // pendant la lecture automatique, ne doivent pas la fermer sous nos yeux.
+  document.addEventListener('click', (e) => {
+    if (e.isTrusted && select.open && !select.contains(e.target)) select.open = false;
+  });
+
+  // — Les onglets : une seule pilule, qui glisse sous l'onglet coché.
+  const tabs = card('tabs').querySelector('.swm-ui-tabs');
+  const pill = tabs.querySelector('.swm-ui-tabs__pill');
+  const tabInputs = [...tabs.querySelectorAll('input')];
+  const placePill = () => {
+    const on = tabInputs.find((i) => i.checked).nextElementSibling;
+    // Le `<label>` est positionné : c'est SA position qu'il faut lire, celle
+    // du `<span>` vaut toujours 0 dans son label.
+    pill.style.setProperty('--x', on.parentElement.offsetLeft + 'px');
+    pill.style.setProperty('--w', on.offsetWidth + 'px');
+  };
+  placePill();
+  tabs.classList.add('is-live');
+  tabInputs.forEach((i) => i.addEventListener('change', placePill));
+  addEventListener('resize', placePill);
+  document.fonts?.ready.then(placePill);
+
+  // — Le bouton : attente, succès, toast, puis retour au repos.
+  const btn = card('button').querySelector('.swm-ui-btn');
+  const toast = card('button').querySelector('.swm-ui-toast');
+  const toastText = toast.querySelector('.swm-ui-toast__text');
+  btn.addEventListener('click', () => {
+    if (btn.dataset.state !== 'idle') return;
+    btn.dataset.state = 'loading';
+    setTimeout(() => {
+      btn.dataset.state = 'done';
+      toastText.textContent = 'Contenu débloqué · dans ta bibliothèque';
+      toast.classList.add('is-shown');
+    }, 1100);
+    setTimeout(() => toast.classList.remove('is-shown'), 3300);
+    setTimeout(() => { btn.dataset.state = 'idle'; }, 3900);
+  });
+
+  // — La lecture automatique.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  let selectStep = 0;
+  const radios = [...card('radios').querySelectorAll('.swm-ui-radio')];
+  const switches = [...card('switch').querySelectorAll('.swm-ui-switch')];
+  const order = [1, 2, 0];                 // Fans seulement → Payant → Gratuit
+  const counters = {};
+  const at = (name) => (counters[name] = (counters[name] ?? -1) + 1);
+
+  // Chaque geste porte sa période (en temps de base de 0,6 s) et son départ :
+  // les cartes ne bougent jamais toutes ensemble.
+  const DEMOS = {
+    switch: { every: 4, from: 1, run: () => switches[at('switch') % 2].click() },
+    checks: { every: 3, from: 2, run: () => {
+      const i = at('checks') % 4;            // une case après l'autre, puis le parent
+      if (i < 3) kids[i].click(); else all.click();
+    } },
+    radios: { every: 5, from: 3, run: () => radios[order[at('radios') % 3]].click() },
+    select: { every: 2, from: 0, run: () => {
+      const s = selectStep++ % 4;
+      if (s === 0) select.open = true;
+      else if (s === 1 || s === 2) {
+        const cur = options.findIndex((o) => o.classList.contains('is-hot'));
+        options.forEach((o) => o.classList.remove('is-hot'));
+        const base = cur < 0 ? options.findIndex((o) => o.hasAttribute('aria-current')) : cur;
+        options[(base + 1) % options.length].classList.add('is-hot');
+      } else choose(options.find((o) => o.classList.contains('is-hot')) || options[0]);
+    } },
+    tabs: { every: 3, from: 1, run: () => {
+      const i = tabInputs.findIndex((t) => t.checked);
+      tabInputs[(i + 1) % tabInputs.length].click();
+    } },
+    button: { every: 9, from: 4, run: () => btn.click() },
+  };
+
+  const touched = new Set();
+  for (const name of Object.keys(DEMOS)) {
+    const el = card(name);
+    const stop = (e) => { if (e.isTrusted) touched.add(name); };
+    el.addEventListener('pointerdown', stop);
+    el.addEventListener('keydown', stop);
+  }
+
+  let tick = 0, timer = 0;
+  const step = () => {
+    tick++;
+    for (const [name, d] of Object.entries(DEMOS)) {
+      if (touched.has(name)) continue;
+      if (tick >= d.from && (tick - d.from) % d.every === 0) d.run();
+    }
+  };
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    if (e.isIntersecting) timer = setInterval(step, 600);
+  }, { threshold: 0.25 }).observe(grid);
+})();
+
 /* ---------- L'adresse de contact ---------- */
 // L'adresse n'est écrite en entier dans aucun fichier du site : le HTML n'en
 // porte que les deux moitiés, et le « @ » y est un contenu généré par le CSS.

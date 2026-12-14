@@ -1598,9 +1598,10 @@ ni celui de Beepz. Elle ne leur emprunte que des primitives — `.proj-title`,
 parallaxe, visionneuse, `.case-foot`). Tout le reste porte le préfixe `.swm-`.
 
 **LE RÉCIT, CHOISI PAR VINCENT : le lancement ET la refonte.** Couverture (le logo
-en titre, une fiche, un éventail de cinq cartes au format story), puis cinq temps
-numérotés, chacun une tête — titre à gauche, texte à droite — suivie de ce dont
-elle parle : 01 le lancement et ses chiffres, 02 la refonte (arborescence,
+en titre, une fiche, un éventail de cinq cartes au format story), puis cinq temps,
+chacun une tête — le titre, son texte DESSOUS, et pas d'œil numéroté : Vincent a
+fait retirer les deux, le texte à droite du titre et les « 05. La campagne » —
+suivie de ce dont elle parle : 01 le lancement et ses chiffres, 02 la refonte (arborescence,
 un des neuf parcours, design system et ses quatre principes en TEXTE), 03 côté
 fan, 04 côté créateur, 05 la campagne ; puis un épilogue sur le rachat.
 
@@ -1610,13 +1611,56 @@ fan, 04 côté créateur, 05 la campagne ; puis un épilogue sur le rachat.
 - **les chiffres (100K utilisateurs, 5K+ créateurs) viennent du CV** : s'ils
   changent là-bas, ils changent ici ;
 - **les couleurs de Swame restent dans ses images.** L'orange de la marque n'est
-  nulle part dans le CSS ; le logo est en crème, son point en rose ;
+  nulle part dans le CSS, sauf dans `.swm-ui` (les micro-éléments, ci-dessous) ; le logo est en crème, son point en rose ;
 - **AUCUNE ROTATION sur les pièces d'un `data-reveal="group"`** : l'état révélé
   remet `rotate` à `none`. L'éventail de la couverture en porte, mais il n'est
   pas révélé — il joue une animation de chargement (`swm-card-in`) ;
-- **LES VISUELS DE PROMO DE LA CAMPAGNE MANQUENT** : la page « Campaign Visual »
-  du Figma était vide. Leur place est marquée en commentaire dans la section 05 ;
-  Vincent doit les déposer dans `assets/swame/src/`.
+- **les visuels de promo** (affiche des Swame Awards, profil des réseaux et sa
+  variante d'Halloween, un concours, la vignette de « Let's Play ») viennent de
+  la page « Campaign Visual » du Figma, sources dans `assets/swame/src/promo/`.
+  **La page d'atterrissage de Let's Play n'est PAS reprise**, et c'est voulu :
+  ses photos et ses textes ne sont pas soft. Seule sa vignette l'est ;
+- **« Les détails font le tout », la section des micro-éléments**, entre la
+  refonte et le côté fan — demandée par Vincent : ce sont les petits éléments
+  qui rendent l'ensemble cohérent. Six composants des fiches « Composants de
+  base » du Figma (interrupteur, case, radio, liste déroulante, onglets,
+  bouton + toast) **RECONSTRUITS en vrais contrôles**, pas en images, en une
+  grille de trois sur deux. **Aucun texte autour des cartes** — ni libellé
+  au-dessus, ni légende dessous : Vincent les a fait retirer, les composants
+  se lisent seuls. Trois règles :
+  - **ils marchent sans JS** : case, radio, interrupteur et onglets sont des
+    `<input>` natifs restylés, la liste un `<details>`. Le JS (IIFE « Les
+    micro-éléments ») n'ajoute que le « Tout sélectionner » à trois états, le
+    choix dans la liste, la glissière mesurée des onglets et le retour du
+    bouton ;
+  - **ils s'animent seuls tant qu'ils sont à l'écran**, chaque carte à son
+    rythme (table `DEMOS`), et **une carte touchée s'arrête pour de bon** :
+    on ne reprend jamais la main à quelqu'un qui essaie. Rien en mouvement
+    réduit. Les clics simulés ne sont pas `isTrusted` — c'est ce qui les
+    distingue d'un vrai geste, et ce qui empêche la liste de se refermer
+    sous un clic simulé d'une autre carte ;
+  - **LES COULEURS DE SWAME Y SONT EN CSS**, et c'est la seule entorse à la
+    règle ci-dessous : ces cartes SONT des écrans de Swame. Les tokens
+    (`--ui-*`) sont confinés à `.swm-ui` ; rien d'autre ne doit les lire ;
+- **quatre vidéos de micro-interactions SEMÉES dans la page**, chacune près de
+  ce qu'elle montre — demandé par Vincent, qui les voulait « par ci par là »
+  plutôt qu'en grille : la barre en verre sous les principes (02), le
+  déblocage SANS LÉGENDE à la place du lecteur de stories desktop, que Vincent
+  a fait retirer, puis la demande privée (03), la visibilité d'un post après le
+  studio (04). Les trois blocs `.swm-clip--feature` (vidéo et texte côte à
+  côte) alternent de côté : la vidéo à gauche en 02 et 04, à droite en 03. Fournies
+  par Vincent en .webm, elles sont servies en **MP4 seul** — deux fois plus
+  léger que le .webm, lisible
+  partout — avec une affiche .webp, par `build_swame.py` (ffmpeg requis).
+  **Sans JS ou en mouvement réduit, ce sont des vidéos ordinaires** (affiche,
+  contrôles natifs, `preload="none"`) ; l'IIFE « Les vidéos des
+  micro-interactions » de `main.js` en fait des boucles muettes qui jouent à
+  l'écran, s'arrêtent hors champ, et pose un bouton pause (WCAG 2.2.2). La
+  visionneuse ne les ouvre pas : elle ne connaît que les images ;
+- **la section 05 finissait sur un mur de dix portraits de créateurs**, des
+  visages de maquette générés par IA. **Vincent l'a fait retirer** : la campagne
+  s'arrête aux visuels de promo. Ces visages restent dans les écrans et dans
+  l'éventail de la couverture, où ils jouent les utilisateurs de l'interface.
 
 **Les `.webp` sortent de `tools/build_swame.py`**, qui lit `assets/swame/src/`
 (écrans exportés en 2x par le connecteur Figma, photos de maquette en 1024 px).

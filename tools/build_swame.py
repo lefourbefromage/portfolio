@@ -10,6 +10,7 @@ D'OÙ VIENNENT LES SOURCES. Toutes sortent du fichier Figma « Swame-Main »,
 exportées par le connecteur Figma :
 
     src/screens/   les écrans, exportés à l'échelle 2 (1440 → 2880 px, 390 → 780)
+    src/promo/     les visuels de promo de la campagne, exportés à l'échelle 1
     src/raw/       les photos de créateurs, telles qu'elles sont posées dans les
                    écrans (1024 px en général) — ce sont des images de maquette,
                    soft / lifestyle, choisies par Vincent pour la campagne
@@ -32,6 +33,8 @@ c'est le CSS qui le décide (`object-fit`), et la visionneuse ouvre l'écran ent
 """
 
 import os
+import shutil
+import subprocess
 import sys
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -64,23 +67,19 @@ MANIFEST = {
     "fan/m-pourboire.webp": ("screens/m-pourboire.png", 260, CRISP, None),
     "fan/m-publier.webp":   ("screens/m-publier.png",   260, CRISP, None),
     "fan/profil.webp":      ("screens/profil-medias.png", 820, CRISP, None),
-    "fan/stories.webp":     ("screens/story.png",       640, CRISP, None),
 
     # Côté créateur : le Creator Studio et le studio de live.
     "createur/studio.webp": ("screens/studio.png",      960, CRISP, None),
     "createur/live.webp":   ("screens/live-studio.png", 820, CRISP, None),
 
-    # La campagne : les visages de la plateforme.
-    "campagne/v1.webp":  ("raw/p2.png",       420, SOFT, None),
-    "campagne/v2.webp":  ("raw/hc73748.jpg",  420, SOFT, None),
-    "campagne/v3.webp":  ("raw/p6.png",       420, SOFT, None),
-    "campagne/v4.webp":  ("raw/h49438e.png",  420, SOFT, None),
-    "campagne/v5.webp":  ("raw/p5.png",       420, SOFT, None),
-    "campagne/v6.webp":  ("raw/h1c7b74.jpg",  420, SOFT, None),
-    "campagne/v7.webp":  ("raw/p4.png",       420, SOFT, None),
-    "campagne/v8.webp":  ("raw/h8d1e67.png",  420, SOFT, None),
-    "campagne/v9.webp":  ("raw/p8.png",       420, SOFT, None),
-    "campagne/v10.webp": ("raw/h92efa8.jpg",  420, SOFT, None),
+    # La campagne : les visuels de promo (page « Campaign Visual » du Figma, et
+    # la vignette de « Let's Play »). Le texte y est gros et plat : CRISP.
+    "campagne/awards.webp":           ("promo/awards.jpg",           600, CRISP, None),
+    "campagne/banner.webp":           ("promo/banner.png",           830, CRISP, None),
+    "campagne/avatar.webp":           ("promo/avatar.png",           130, CRISP, None),
+    "campagne/avatar-halloween.webp": ("promo/avatar-halloween.png", 130, CRISP, None),
+    "campagne/giveaway.webp":         ("promo/giveaway.png",         420, CRISP, None),
+    "campagne/letsplay.webp":         ("promo/letsplay.png",         420, CRISP, None),
 }
 
 
@@ -229,6 +228,54 @@ def bubble_mark(size):
     return out
 
 
+# --- Les vidéos des micro-interactions ----------------------------------------
+# Quatre captures de 1600 × 1200 à 60 i/s, en VP9 et sans son, fournies par
+# Vincent. Chacune sort en DEUX fichiers :
+#   - un .mp4 H.264, SEUL format servi. Il se lit partout, et à CRF 26 il pèse
+#     deux fois moins que le .webm d'origine pour un texte d'interface aussi net
+#     (vérifié sur une capture agrandie). `faststart` place l'index en tête : la
+#     lecture démarre avant la fin du téléchargement ;
+#   - une affiche .webp, l'image qu'on voit avant la lecture, sans JS, ou en
+#     mouvement réduit. L'instant est choisi par vidéo : c'est celui qui dit le
+#     mieux ce que l'interaction montre.
+# Il faut ffmpeg dans le PATH ; sans lui, les vidéos sont sautées.
+
+VIDEOS = {
+    # nom de sortie : (source, instant de l'affiche en s)
+    "deblocage":       ("videos/01-deblocage.webm",       0.6),
+    "demande-privee":  ("videos/02-demande-privee.webm",  10.4),
+    "liquid-glass":    ("videos/03-liquid-glass.webm",    0.6),
+    "visibilite":      ("videos/04-visibilite.webm",      5.2),
+}
+VIDEO_OUT = "refonte"
+VIDEO_W = 1400              # ≈ 700 px affichés en densité 2
+
+
+def build_videos():
+    if not shutil.which("ffmpeg"):
+        print("\n  ffmpeg introuvable : vidéos sautées.")
+        return
+    print()
+    for name, (src, at) in VIDEOS.items():
+        path = os.path.join(SRC, src)
+        if not os.path.exists(path):
+            print(f"  {name:28s} source absente ({src}), ignoré")
+            continue
+        base = os.path.join(OUT, VIDEO_OUT, f"motion-{name}")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-an",
+                        "-vf", f"scale={VIDEO_W}:-2", "-c:v", "libx264",
+                        "-preset", "slow", "-crf", "26", "-pix_fmt", "yuv420p",
+                        "-movflags", "+faststart", base + ".mp4"], check=True)
+        tmp = base + ".poster.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(at), "-i", path,
+                        "-frames:v", "1", "-vf", f"scale={VIDEO_W}:-2", tmp], check=True)
+        Image.open(tmp).convert("RGB").save(base + ".webp", "WEBP", quality=CRISP, method=6)
+        os.remove(tmp)
+        sizes = "  ".join(f"{ext} {os.path.getsize(base + '.' + ext) / 1024:5.0f} Ko"
+                          for ext in ("mp4", "webp"))
+        print(f"  motion-{name:21s} {sizes}")
+
+
 def main():
     # Redirigée, la sortie est en cp1252 sous Windows, qui ne sait pas écrire « → ».
     sys.stdout.reconfigure(encoding="utf-8")
@@ -248,6 +295,7 @@ def main():
         for dst, have, want in short:
             print(f"  {dst:28s} {have} px pour {want} voulus")
 
+    build_videos()
     home_sources()
 
 

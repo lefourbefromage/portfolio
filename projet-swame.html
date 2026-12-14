@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Swame — Vincent Waldmann</title>
 <meta name="description" content="Swame, une plateforme de créateurs lancée de zéro à 100 000 utilisateurs : le design produit, la refonte et son design system, les écrans fan et créateur, et la campagne lifestyle.">
-<link rel="stylesheet" href="css/style.css?v=0.41">
+<link rel="stylesheet" href="css/style.css?v=0.42">
 
 <!-- L'icône du site : voir l'en-tête de `projet-jimizz.html` et CLAUDE.md,
      « L'icône et l'image de partage ». L'ordre compte, le SVG passe après l'ICO. -->
@@ -37,7 +37,7 @@
         data-exclude-hash="true"></script>
 
 <!-- Le voile de transition, en tête : voir l'en-tête de `js/veil.js`. -->
-<script src="js/veil.js?v=0.41"></script>
+<script src="js/veil.js?v=0.42"></script>
 
 <!-- Même amorce de motion que les trois autres pages projet. Si tu touches à
      l'une, touche aux autres. -->
@@ -165,7 +165,6 @@
   <section class="swm-wrap swm-block" aria-labelledby="swm-lancement">
     <div class="swm-head">
       <div class="swm-head__title">
-        <p class="proj-eyebrow"><span class="swm-num">01.</span> Le lancement</p>
         <h2 class="proj-title" id="swm-lancement" data-reveal="lines">
           <span class="proj-line"><span>De zéro à</span></span>
           <span class="proj-line"><span>cent mille</span></span>
@@ -194,7 +193,6 @@
   <section class="swm-wrap swm-block" aria-labelledby="swm-refonte">
     <div class="swm-head">
       <div class="swm-head__title">
-        <p class="proj-eyebrow"><span class="swm-num">02.</span> La refonte</p>
         <h2 class="proj-title" id="swm-refonte" data-reveal="lines">
           <span class="proj-line"><span>Remettre le produit</span></span>
           <span class="proj-line"><span>à plat</span></span>
@@ -219,7 +217,7 @@
          pose sur la page comme on poserait une feuille. -->
     <div class="swm-docs" data-viewer="La refonte de Swame">
       <figure class="swm-plate swm-docs__arbo" data-reveal>
-        <img src="assets/swame/refonte/arborescence.webp" width="2576" height="1747" loading="lazy" decoding="async"
+        <img src="assets/swame/refonte/arborescence.webp" width="2576" height="1274" loading="lazy" decoding="async"
              alt="L’arborescence de Swame : toutes les pages, de la connexion au studio de live, avec pour chacune le rôle qui y accède — créateur, fan ou les deux — et ses fonctionnalités clés.">
         <figcaption>L’arborescence&nbsp;: chaque page, et qui y accède.</figcaption>
       </figure>
@@ -261,13 +259,158 @@
         </li>
       </ol>
     </div>
+
+    <!-- LES VIDÉOS DE MICRO-INTERACTIONS sont semées dans la page, chacune près
+         de ce qu'elle montre : la barre en verre ici, le déblocage et la demande
+         privée côté fan, la visibilité côté créateur. Les trois blocs « vidéo +
+         texte » alternent : vidéo à gauche en 02 et 04, à droite en 03. Sans JS (ou en mouvement
+         réduit) ce sont des vidéos ordinaires, affiche et contrôles natifs ;
+         avec, l'IIFE « Les vidéos des micro-interactions » de main.js les lance
+         à l'écran, les arrête hors champ et pose un bouton pause. -->
+    <figure class="swm-clip swm-clip--feature" data-reveal>
+      <span class="swm-clip__media">
+        <video class="swm-motion__video" width="1600" height="1200" muted loop playsinline controls preload="none"
+               poster="assets/swame/refonte/motion-liquid-glass.webp"
+               aria-label="Sur mobile, la barre de navigation translucide passe du flux aux notifications puis aux messages, et le bouton « + » s’ouvre sur l’écran de publication.">
+          <source src="assets/swame/refonte/motion-liquid-glass.mp4" type="video/mp4">
+        </video>
+      </span>
+      <figcaption>
+        <strong>La barre en verre</strong>
+        <span>La navigation flotte au-dessus du flux, translucide, et glisse d’un onglet à l’autre. Le «&nbsp;+&nbsp;» orange, seule action de l’écran, ouvre la publication sans quitter la page.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ---------------- LES MICRO-ÉLÉMENTS ---------------- -->
+  <!-- Six composants du design system de Swame (page « Design System » du
+       Figma, fiches « Composants de base »), RECONSTRUITS en HTML et CSS : ce
+       sont de vrais contrôles, qu'on peut essayer. Ils marchent SANS JS — case,
+       radio, interrupteur et onglets sont des `<input>` natifs, la liste est un
+       `<details>` —, seul le bouton a besoin du script pour jouer son retour.
+       Avec JS, l'IIFE « Les micro-éléments » les fait s'animer seuls tant
+       qu'ils sont à l'écran ; dès qu'on touche une carte, elle s'arrête et
+       rend la main. Les couleurs de Swame sont confinées à `.swm-ui` (voir le
+       CSS). -->
+  <section class="swm-wrap swm-block" aria-labelledby="swm-details">
+    <div class="swm-head">
+      <div class="swm-head__title">
+        <h2 class="proj-title" id="swm-details" data-reveal="lines">
+          <span class="proj-line"><span>Les détails</span></span>
+          <span class="proj-line"><span>font le tout</span></span>
+        </h2>
+      </div>
+      <div class="swm-head__text" data-reveal="soft">
+        <p>
+          Une plateforme se juge à ses plus petits gestes. Chaque interrupteur,
+          chaque case, chaque liste suit les mêmes règles&nbsp;: une seule action
+          orange par écran, des pilules partout, un retour visible à chaque étape.
+          C’est ce qui rend l’ensemble cohérent, et complet. Ces composants sont
+          ceux du design system, reconstruits ici&nbsp;: ils s’animent seuls, et
+          répondent quand on les essaie.
+        </p>
+      </div>
+    </div>
+
+    <ul class="swm-ui" data-reveal="group" aria-label="Six composants du design system, à essayer">
+
+      <!-- L'interrupteur : un réglage qui s'applique tout de suite. -->
+      <li class="swm-ui__item">
+        <div class="swm-ui__card" data-ui="switch">
+          <div class="swm-ui__stage swm-ui__stage--rows">
+            <label class="swm-ui-row">
+              <span class="swm-ui-row__text"><b>Demandes privées</b><small>Les fans peuvent te commander une vidéo.</small></span>
+              <input type="checkbox" role="switch" class="swm-ui-switch" checked>
+            </label>
+            <label class="swm-ui-row">
+              <span class="swm-ui-row__text"><b>Pourboires en live</b><small>Un bouton cadeau sous ton direct.</small></span>
+              <input type="checkbox" role="switch" class="swm-ui-switch">
+            </label>
+          </div>
+        </div>
+      </li>
+
+      <!-- Les cases : des choix indépendants, et un parent qui sait dire « en partie ». -->
+      <li class="swm-ui__item">
+        <div class="swm-ui__card" data-ui="checks">
+          <div class="swm-ui__stage swm-ui__stage--list">
+            <label class="swm-ui-choice swm-ui-choice--all"><input type="checkbox" class="swm-ui-check" data-all> <span>Tout sélectionner</span></label>
+            <label class="swm-ui-choice"><input type="checkbox" class="swm-ui-check" checked> <span>Photos</span></label>
+            <label class="swm-ui-choice"><input type="checkbox" class="swm-ui-check"> <span>Vidéos</span></label>
+            <label class="swm-ui-choice"><input type="checkbox" class="swm-ui-check"> <span>Lives</span></label>
+          </div>
+        </div>
+      </li>
+
+      <!-- Les radios : un seul choix parmi cinq au plus. « Payant » ouvre le prix. -->
+      <li class="swm-ui__item">
+        <div class="swm-ui__card" data-ui="radios">
+          <div class="swm-ui__stage swm-ui__stage--list swm-ui-vis" role="radiogroup" aria-labelledby="swm-ui-vis-t">
+            <p class="swm-ui-vis__legend" id="swm-ui-vis-t">Qui peut voir ce post&nbsp;?</p>
+            <label class="swm-ui-choice"><input type="radio" name="swm-ui-vis" class="swm-ui-radio"> <span>Gratuit</span></label>
+            <label class="swm-ui-choice"><input type="radio" name="swm-ui-vis" class="swm-ui-radio" checked> <span>Fans seulement</span></label>
+            <label class="swm-ui-choice"><input type="radio" name="swm-ui-vis" class="swm-ui-radio" data-paid> <span>Payant</span></label>
+            <div class="swm-ui-vis__price">
+              <div><span class="swm-ui-field">12,00&nbsp;€</span><small>Tu toucheras 9,60&nbsp;€ par achat.</small></div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- La liste déroulante : un menu juste en dessous, au-delà de cinq options des onglets. -->
+      <li class="swm-ui__item">
+        <div class="swm-ui__card" data-ui="select">
+          <div class="swm-ui__stage swm-ui__stage--top">
+            <details class="swm-ui-select">
+              <summary><span class="swm-ui-select__value">30 derniers jours</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+              <ul class="swm-ui-select__menu">
+                <li><button type="button">7 derniers jours</button></li>
+                <li><button type="button" aria-current="true">30 derniers jours</button></li>
+                <li><button type="button">3 derniers mois</button></li>
+                <li><button type="button">Cette année</button></li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </li>
+
+      <!-- Les onglets pilule : un indicateur qui glisse d'un filtre à l'autre. -->
+      <li class="swm-ui__item">
+        <div class="swm-ui__card" data-ui="tabs">
+          <div class="swm-ui__stage">
+            <fieldset class="swm-ui-tabs">
+              <legend class="visually-hidden">Filtrer la recherche</legend>
+              <span class="swm-ui-tabs__pill" aria-hidden="true"></span>
+              <label><input type="radio" name="swm-ui-tab" checked><span>Tout</span></label>
+              <label><input type="radio" name="swm-ui-tab"><span>Créateurs</span></label>
+              <label><input type="radio" name="swm-ui-tab"><span>Posts</span></label>
+              <label><input type="radio" name="swm-ui-tab"><span>Médias</span></label>
+            </fieldset>
+          </div>
+        </div>
+      </li>
+
+      <!-- Le bouton : une seule action orange, le prix dans le libellé, un retour à chaque étape. -->
+      <li class="swm-ui__item">
+        <div class="swm-ui__card" data-ui="button">
+          <div class="swm-ui__stage">
+            <button type="button" class="swm-ui-btn" data-state="idle">
+              <span class="swm-ui-btn__label">Débloquer pour 12&nbsp;€</span>
+              <span class="swm-ui-btn__spin" aria-hidden="true"></span>
+              <span class="swm-ui-btn__done" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>Débloqué</span>
+            </button>
+            <p class="swm-ui-toast" role="status"><span class="swm-ui-toast__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="swm-ui-toast__text"></span></p>
+          </div>
+        </div>
+      </li>
+    </ul>
   </section>
 
   <!-- ---------------- 03 · CÔTÉ FAN ---------------- -->
   <section class="swm-block" aria-labelledby="swm-fan">
     <div class="swm-wrap swm-head">
       <div class="swm-head__title">
-        <p class="proj-eyebrow"><span class="swm-num">03.</span> Côté fan</p>
         <h2 class="proj-title" id="swm-fan" data-reveal="lines">
           <span class="proj-line"><span>Découvrir, s’abonner,</span></span>
           <span class="proj-line"><span>débloquer</span></span>
@@ -309,18 +452,38 @@
         <img src="assets/swame/fan/profil.webp" width="1640" height="2050" loading="lazy" decoding="async"
              alt="Le profil d’une créatrice sur ordinateur : sa couverture, sa bio, l’offre d’abonnement à −30 % le premier mois, puis la grille de ses médias, dont certains réservés aux fans.">
       </figure>
-      <figure class="swm-window swm-desk__side" data-parallax>
-        <img src="assets/swame/fan/stories.webp" width="1280" height="1387" loading="lazy" decoding="async"
-             alt="Le lecteur de stories sur ordinateur : la story en cours au centre, sur fond sombre, et les stories voisines de part et d’autre.">
+      <!-- La place du lecteur de stories est revenue à l'animation du
+           déblocage, à la demande de Vincent : sans légende, l'écran se lit seul. -->
+      <figure class="swm-clip swm-desk__side" data-parallax>
+        <span class="swm-clip__media">
+          <video class="swm-motion__video" width="1600" height="1200" muted loop playsinline controls preload="none"
+                 poster="assets/swame/refonte/motion-deblocage.webp"
+                 aria-label="Un post flouté marqué « Contenu exclusif » : on appuie sur « Débloquer pour 12 € », le flou se lève sur la photo et une notification confirme que le contenu est dans la bibliothèque.">
+            <source src="assets/swame/refonte/motion-deblocage.mp4" type="video/mp4">
+          </video>
+        </span>
       </figure>
     </div>
+
+    <figure class="swm-wrap swm-clip swm-clip--feature swm-clip--reverse" data-reveal>
+      <span class="swm-clip__media">
+        <video class="swm-motion__video" width="1600" height="1200" muted loop playsinline controls preload="none"
+               poster="assets/swame/refonte/motion-demande-privee.webp"
+               aria-label="Une conversation : le fan envoie une demande de vidéo personnalisée, la créatrice répond par un devis à 25 €, le fan l’accepte, et la vidéo livrée apparaît dans le fil.">
+          <source src="assets/swame/refonte/motion-demande-privee.mp4" type="video/mp4">
+        </video>
+      </span>
+      <figcaption>
+        <strong>La demande privée</strong>
+        <span>Le fan demande une vidéo, le créateur fixe son prix, et la commande se suit dans la conversation jusqu’à la livraison.</span>
+      </figcaption>
+    </figure>
   </section>
 
   <!-- ---------------- 04 · CÔTÉ CRÉATEUR ---------------- -->
   <section class="swm-block" aria-labelledby="swm-createur">
     <div class="swm-wrap swm-head">
       <div class="swm-head__title">
-        <p class="proj-eyebrow"><span class="swm-num">04.</span> Côté créateur</p>
         <h2 class="proj-title" id="swm-createur" data-reveal="lines">
           <span class="proj-line"><span>Un studio</span></span>
           <span class="proj-line"><span>pour en vivre</span></span>
@@ -349,13 +512,26 @@
              alt="Le studio de live en direct : le retour vidéo de la créatrice, l’objectif de la soirée à 82 %, les revenus en temps réel, les actions rapides et le chat avec les cadeaux des fans.">
       </div>
     </div>
+
+    <figure class="swm-wrap swm-clip swm-clip--feature" data-reveal>
+      <span class="swm-clip__media">
+        <video class="swm-motion__video" width="1600" height="1200" muted loop playsinline controls preload="none"
+               poster="assets/swame/refonte/motion-visibilite.webp"
+               aria-label="Sur mobile, au moment de publier, un panneau « Qui peut voir ce post ? » propose Gratuit, Fans seulement ou Payant ; on choisit Payant et on fixe le prix à 12 €.">
+          <source src="assets/swame/refonte/motion-visibilite.mp4" type="video/mp4">
+        </video>
+      </span>
+      <figcaption>
+        <strong>Qui peut voir ce post&nbsp;?</strong>
+        <span>Au moment de publier, le créateur choisit son public&nbsp;: tout le monde, ses abonnés, ou à l’unité, au prix qu’il fixe — et voit tout de suite ce qu’il touchera.</span>
+      </figcaption>
+    </figure>
   </section>
 
   <!-- ---------------- 05 · LA CAMPAGNE ---------------- -->
   <section class="swm-block" aria-labelledby="swm-campagne">
     <div class="swm-wrap swm-head">
       <div class="swm-head__title">
-        <p class="proj-eyebrow"><span class="swm-num">05.</span> La campagne</p>
         <h2 class="proj-title" id="swm-campagne" data-reveal="lines">
           <span class="proj-line"><span>Des gens,</span></span>
           <span class="proj-line"><span>pas des contenus</span></span>
@@ -366,31 +542,54 @@
           Pour faire connaître Swame au-delà de son public de départ, la campagne a
           misé sur un contenu soft et lifestyle&nbsp;: des créateurs dans leur
           quotidien, un café en terrasse, une séance de sport, un live depuis le
-          canapé. Montrer des personnes plutôt qu’un catalogue, c’est ce qui a
-          donné envie aux créateurs de nous rejoindre.
+          canapé. Puis des opérations pour faire vivre la communauté&nbsp;: les
+          Swame Awards, des concours, des formats où les fans ont leur mot à dire.
+          Montrer des personnes plutôt qu’un catalogue, c’est ce qui a donné envie
+          aux créateurs de nous rejoindre.
         </p>
       </div>
     </div>
 
-    <!-- LES VISUELS DE PROMO SE POSERONT ICI. Vincent doit les déposer dans
-         `assets/swame/src/` ; `build_swame.py` les prendra dans son manifeste,
-         sous `campagne/`. Les visages ci-dessous restent : ils sont la matière de
-         la campagne, les promos en sont la mise en forme. -->
+    <!-- Les visuels de promo, tirés de la page « Campaign Visual » du Figma et
+         de la vignette de « Let's Play ». L'affiche tient la colonne de gauche ;
+         à droite, le profil des réseaux (bannière + avatar, et sa variante
+         d'Halloween) puis deux opérations. La page d'atterrissage de Let's Play
+         n'y est PAS : ses textes et ses photos ne sont pas soft, et la page n'en
+         montre que la vignette. -->
+    <div class="swm-wrap swm-promo" data-reveal="group" data-viewer="La campagne de Swame">
+      <figure class="swm-promo__poster" data-parallax>
+        <img src="assets/swame/campagne/awards.webp" width="1200" height="1697" loading="lazy" decoding="async"
+             alt="L’affiche des Swame Awards 2024, illustrée dans un style pop aux couleurs vives : 20 000 € à gagner.">
+        <figcaption>Les Swame Awards, le rendez-vous annuel des créateurs.</figcaption>
+      </figure>
 
-    <!-- Dix visages en colonnes de hauteurs inégales — portraits en 4:5 et carrés
-         mêlés, c'est ce qui casse l'alignement d'une grille. -->
-    <ul class="swm-wrap swm-faces" data-reveal="group" data-viewer="Les visages de Swame">
-      <li data-parallax><img src="assets/swame/campagne/v1.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Une créatrice lit dans un fauteuil, près d’une fenêtre ouverte sur les toits de Paris."></li>
-      <li data-parallax><img src="assets/swame/campagne/v2.webp" width="840" height="840" loading="lazy" decoding="async" alt="Une créatrice à lunettes sourit dans un café, une tasse entre les mains."></li>
-      <li data-parallax><img src="assets/swame/campagne/v3.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Une créatrice de dos, en robe orange, marche au bord de l’eau au coucher du soleil."></li>
-      <li data-parallax><img src="assets/swame/campagne/v4.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Un couple de créateurs, enlacés et riant sur un canapé."></li>
-      <li data-parallax><img src="assets/swame/campagne/v5.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Une créatrice en tenue de yoga s’étire sur un tapis, dans un appartement lumineux."></li>
-      <li data-parallax><img src="assets/swame/campagne/v6.webp" width="840" height="840" loading="lazy" decoding="async" alt="Un créateur en bonnet orange, de nuit, dans une rue éclairée."></li>
-      <li data-parallax><img src="assets/swame/campagne/v7.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Une créatrice joue de la guitare électrique dans sa chambre, sous une lumière bleue."></li>
-      <li data-parallax><img src="assets/swame/campagne/v8.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Un créateur tatoué, assis dans son salon de tatouage."></li>
-      <li data-parallax><img src="assets/swame/campagne/v9.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Portrait d’une créatrice aux cheveux bouclés, dans la lumière dorée d’une fin d’après-midi."></li>
-      <li data-parallax><img src="assets/swame/campagne/v10.webp" width="840" height="840" loading="lazy" decoding="async" alt="Une créatrice sourit à l’objectif dans une rue arborée."></li>
-    </ul>
+      <div class="swm-promo__side">
+        <figure class="swm-promo__social" data-parallax>
+          <img class="swm-promo__banner" src="assets/swame/campagne/banner.webp" width="1500" height="500" loading="lazy" decoding="async"
+               alt="La bannière des réseaux sociaux de Swame : le logo sur un fond clair parcouru de courbes de niveau.">
+          <span class="swm-promo__avatars">
+            <img src="assets/swame/campagne/avatar.webp" width="260" height="260" loading="lazy" decoding="async"
+                 alt="L’avatar de Swame : la bulle du « a » en blanc sur un dégradé orange.">
+            <img src="assets/swame/campagne/avatar-halloween.webp" width="260" height="260" loading="lazy" decoding="async"
+                 alt="La variante d’Halloween de l’avatar : la bulle porte des cornes et une queue de diable, devant un cimetière brumeux.">
+          </span>
+          <figcaption>Le profil des réseaux, et sa version d’Halloween.</figcaption>
+        </figure>
+
+        <div class="swm-promo__ops">
+          <figure data-parallax>
+            <img src="assets/swame/campagne/giveaway.webp" width="840" height="926" loading="lazy" decoding="async"
+                 alt="Un visuel de concours avec une créatrice : une chaise gaming, des mangas et une carte cadeau à gagner.">
+            <figcaption>Des concours menés avec les créateurs.</figcaption>
+          </figure>
+          <figure data-parallax>
+            <img src="assets/swame/campagne/letsplay.webp" width="840" height="516" loading="lazy" decoding="async"
+                 alt="La vignette de « Let’s Play ! avec Chloé Chevalier », en lettres orange sur un fond clair.">
+            <figcaption>Let’s Play&nbsp;: les fans décident, par sondage, du programme d’une créatrice.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ---------------- L'ÉPILOGUE ---------------- -->
@@ -436,7 +635,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=0.41"></script>
+<script src="js/main.js?v=0.42"></script>
 
 </body>
 </html>
