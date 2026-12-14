@@ -92,6 +92,10 @@ QUALITY = {
     "logo-jm-left": CRISP,
     "logo-beepz-left": CRISP,
     "logo-jimizz-left": CRISP,
+    "logo-swame-left": CRISP,
+    "swm-phone": CRISP,
+    "swm-story": CRISP,
+    "swm-studio": CRISP,
 }
 
 

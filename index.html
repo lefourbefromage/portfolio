@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vincent Waldmann — Product / Designer</title>
 <meta name="description" content="Product designer depuis 2013. Douze ans à concevoir et intégrer des sites à très forte audience, du premier tracé à la mise en ligne.">
-<link rel="stylesheet" href="css/style.css?v=0.40">
+<link rel="stylesheet" href="css/style.css?v=0.41">
 
 <!-- L'ICÔNE DU SITE. Les trois fichiers sont à la RACINE du dépôt et non dans
      `assets/`, qui se range par page : ils n'appartiennent à aucune page, et
@@ -63,7 +63,7 @@
 <!-- LE VOILE DE TRANSITION, en tête et sur les quatre pages : sa moitié
      « arrivée » doit s'exécuter avant le premier rendu, sinon la page apparaît
      un instant à nu avant d'être recouverte. Voir l'en-tête de `js/veil.js`. -->
-<script src="js/veil.js?v=0.40"></script>
+<script src="js/veil.js?v=0.41"></script>
 
 <!-- L'ARRIVÉE SUR L'ACCUEIL, et elle se règle AVANT le premier rendu — d'où ce
      script en tête de page et non dans `main.js`, qui charge en bas. Même parti
@@ -571,6 +571,23 @@
       </li>
 
       <li class="projects__item">
+        <a class="pcard" href="projet-swame">
+          <img class="pcard__icon" src="assets/home/projects/logo-swame-left.webp" alt="" loading="lazy" decoding="async" width="220" height="220">
+          <span class="pcard__text">
+            <span class="pcard__name">Swame</span>
+            <span class="pcard__tag">Plateforme de créateurs</span>
+          </span>
+        </a>
+
+        <div class="pcluster pcluster--swame" aria-hidden="true">
+          <img class="pcluster__item pcluster__item--sw-studio" src="assets/home/projects/swm-studio.webp" alt="" loading="lazy" decoding="async" width="941" height="527">
+          <img class="pcluster__item pcluster__item--sw-phone"  src="assets/home/projects/swm-phone.webp"  alt="" loading="lazy" decoding="async" width="364" height="788">
+          <img class="pcluster__item pcluster__item--sw-story"  src="assets/home/projects/swm-story.webp"  alt="" loading="lazy" decoding="async" width="334" height="723">
+          <img class="pcluster__item pcluster__item--sw-photo"  src="assets/home/projects/swm-photo.webp"  alt="" loading="lazy" decoding="async" width="455" height="569">
+        </div>
+      </li>
+
+      <li class="projects__item">
         <a class="pcard" href="projet-jm">
           <!-- L'icône porte son fond de marque ET ses coins arrondis dans le PNG :
                `.pcard__icon` n'est plus qu'une boîte de dimension. -->
@@ -586,26 +603,6 @@
           <img class="pcluster__item pcluster__item--jm-tshirt" src="assets/home/projects/jm-tshirt.webp" alt="" loading="lazy" decoding="async" width="490" height="766">
           <img class="pcluster__item pcluster__item--jm-logo"   src="assets/home/projects/jm-logo.webp"   alt="" loading="lazy" decoding="async" width="490" height="518">
           <img class="pcluster__item pcluster__item--jm-toy"    src="assets/home/projects/jm-sextoy.webp" alt="" loading="lazy" decoding="async" width="490" height="535">
-        </div>
-      </li>
-
-      <li class="projects__item">
-        <a class="pcard" href="projet-jimizz">
-          <img class="pcard__icon" src="assets/home/projects/logo-jimizz-left.webp" alt="" loading="lazy" decoding="async" width="220" height="220">
-          <span class="pcard__text">
-            <span class="pcard__name">Jimizz</span>
-            <span class="pcard__tag">Jacquie et Michel Crypto</span>
-          </span>
-        </a>
-
-        <div class="pcluster pcluster--jimizz" aria-hidden="true">
-          <img class="pcluster__item pcluster__item--jz-coin1"  src="assets/home/projects/jmz-coin1.webp"  alt="" loading="lazy" decoding="async" width="278" height="287">
-          <img class="pcluster__item pcluster__item--jz-coin2"  src="assets/home/projects/jmz-coin2.webp"  alt="" loading="lazy" decoding="async" width="455" height="432">
-          <img class="pcluster__item pcluster__item--jz-rocket" src="assets/home/projects/jmz-rocket.webp" alt="" loading="lazy" decoding="async" width="395" height="858">
-          <img class="pcluster__item pcluster__item--jz-wallet" src="assets/home/projects/jmz-wallet.webp" alt="" loading="lazy" decoding="async" width="676" height="565">
-          <img class="pcluster__item pcluster__item--jz-stats"  src="assets/home/projects/jmz-stats.webp"  alt="" loading="lazy" decoding="async" width="703" height="589">
-          <img class="pcluster__item pcluster__item--jz-coin3"  src="assets/home/projects/jmz-coin3.webp"  alt="" loading="lazy" decoding="async" width="559" height="521">
-          <img class="pcluster__item pcluster__item--jz-coin4"  src="assets/home/projects/jmz-coin4.webp"  alt="" loading="lazy" decoding="async" width="668" height="633">
         </div>
       </li>
 
@@ -659,6 +656,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=0.40"></script>
+<script src="js/main.js?v=0.41"></script>
 </body>
 </html>

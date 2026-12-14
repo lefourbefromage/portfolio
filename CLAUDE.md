@@ -110,7 +110,7 @@ ignorées par git — 5,4 Mo que `skills-lock.json`, lui versionné, permet de r
 
 ## Les assets, rangés par contexte
 
-`assets/` ne contient plus que **quatre dossiers**, et rien en vrac à sa racine. Un
+`assets/` ne contient plus que **cinq dossiers**, et rien en vrac à sa racine. Un
 fichier se range d'après la PAGE qui le charge, pas d'après son format :
 
 ```
@@ -120,6 +120,7 @@ assets/
   jm/        projet-jm.html        hero/  sites/  marques/  jacquia/
                                    campagnes/  social/  frise/   + src/
   jimizz/    projet-jimizz.html    marque/  site/  app/  plateformes/       + src/
+  swame/     projet-swame.html     cover/  refonte/  fan/  createur/  campagne/  + src/
 ```
 
 Les sous-dossiers de `home/` sont les **sections de la page** : `hero/` porte le fond, le
@@ -1023,7 +1024,7 @@ Points à retenir si tu retouches la section :
 
 ## La section projets (`#projets`, « Ascensions récentes »)
 
-Trois projets — Beepz, Jacquie & Michel, Jimizz (J&M en deuxième place, demandé par Vincent) — en trois cartes à gauche, et à
+Trois projets — Beepz, Swame, Jacquie & Michel, dans cet ordre (demandé par Vincent le 14 décembre 2026 ; Swame a pris la place de Jimizz, dont la page reste en ligne et n'est plus atteinte que par le carnet de routes) — en trois cartes à gauche, et à
 droite **un seul emplacement** où trois groupements de visuels se superposent :
 survoler une carte fait entrer le sien. C'est la maquette de Vincent, intégrée
 telle quelle.
@@ -1161,7 +1162,7 @@ d'écran lit les trois cartes, pas leur illustration.
 **Les trois cartes sont des liens** (`projet-jm.html`, `projet-beepz.html`,
 `projet-jimizz.html`). Celle de Jimizz a longtemps été un `<div>` — pas d'ancre
 morte tant que la page n'existait pas, même règle que le bouton CV ; la page existe, la carte est un `<a>`, et rien d'autre n'a changé.
-La navigation entre pages projet boucle&nbsp;: J&M → Beepz → Jimizz → J&M.
+La navigation entre pages projet boucle&nbsp;: Beepz → Swame → J&M → Beepz. La page Jimizz, hors de la boucle, renvoie vers J&M.
 
 **Les trois icônes de marque portent leur fond ET leurs coins arrondis dans
 l'image** (`logo-jm-left`, `logo-beepz-left`, `logo-jimizz-left`, carrées).
@@ -1584,6 +1585,49 @@ tout le reste est en `loading="lazy"`, vérifié au moniteur réseau.
   y pique des croix de repérage tous les 66 px là où celles du carré sont tous les 52 —
   elles viennent du même autre relevé que la couverture J&M, qui n'est pas dans le dépôt.
   Sur 108 px de large aux trois quarts cachés, le carré du dépôt fait le travail.
+
+## La page Swame (`projet-swame.html`)
+
+Plateforme de créateurs (abonnements, contenus privés, pourboires, shows, lives),
+lancée par Vincent et un développeur, rachetée depuis par **Sheer**. Intégrée le
+14 décembre 2026 depuis le fichier Figma **« Swame-Main »** de Vincent.
+
+**UN DESSIN À ELLE, ET C'EST DEMANDÉ** : ni le gabarit `.proj-*` de J&M et Jimizz,
+ni celui de Beepz. Elle ne leur emprunte que des primitives — `.proj-title`,
+`.proj-eyebrow`, `.proj-line` — et les mécanismes communs (révélation,
+parallaxe, visionneuse, `.case-foot`). Tout le reste porte le préfixe `.swm-`.
+
+**LE RÉCIT, CHOISI PAR VINCENT : le lancement ET la refonte.** Couverture (le logo
+en titre, une fiche, un éventail de cinq cartes au format story), puis cinq temps
+numérotés, chacun une tête — titre à gauche, texte à droite — suivie de ce dont
+elle parle : 01 le lancement et ses chiffres, 02 la refonte (arborescence,
+un des neuf parcours, design system et ses quatre principes en TEXTE), 03 côté
+fan, 04 côté créateur, 05 la campagne ; puis un épilogue sur le rachat.
+
+- **le ton est celui d'une plateforme de créateurs** : la page ne parle pas de
+  contenu pour adultes, c'est une consigne. Toutes les images sont soft et
+  lifestyle, comme la campagne ;
+- **les chiffres (100K utilisateurs, 5K+ créateurs) viennent du CV** : s'ils
+  changent là-bas, ils changent ici ;
+- **les couleurs de Swame restent dans ses images.** L'orange de la marque n'est
+  nulle part dans le CSS ; le logo est en crème, son point en rose ;
+- **AUCUNE ROTATION sur les pièces d'un `data-reveal="group"`** : l'état révélé
+  remet `rotate` à `none`. L'éventail de la couverture en porte, mais il n'est
+  pas révélé — il joue une animation de chargement (`swm-card-in`) ;
+- **LES VISUELS DE PROMO DE LA CAMPAGNE MANQUENT** : la page « Campaign Visual »
+  du Figma était vide. Leur place est marquée en commentaire dans la section 05 ;
+  Vincent doit les déposer dans `assets/swame/src/`.
+
+**Les `.webp` sortent de `tools/build_swame.py`**, qui lit `assets/swame/src/`
+(écrans exportés en 2x par le connecteur Figma, photos de maquette en 1024 px).
+Entorse assumée aux autres `build_*` : la page est en grilles, donc les largeurs
+d'affichage sont dans le MANIFESTE du script, pas lues dans le CSS — si tu
+élargis une colonne, reprends son nombre là-bas. Il écrit aussi les sources PNG
+du groupement de l'accueil (`swm-*`, `logo-swame-left`) dans
+`assets/home/src/projects/` ; c'est ensuite `build_projects.py` qui les réduit.
+
+**La pastille Swame du carnet (étape 2023)** n'a pas été changée par
+l'intégration : elle pointe vers ce que Vincent y a mis.
 
 ## Les transitions de page
 

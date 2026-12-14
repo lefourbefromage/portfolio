@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "projet-beepz.html", "projet-jm.html", "projet-jimizz.html"]
+PAGES = ["index.html", "projet-beepz.html", "projet-jm.html", "projet-jimizz.html", "projet-swame.html"]
 ASSETS = ["css/style.css", "js/veil.js", "js/main.js"]
 
 # Seuls les attributs sont visés : les commentaires HTML citent `css/style.css`

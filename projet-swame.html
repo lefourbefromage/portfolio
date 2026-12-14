@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swame — Vincent Waldmann</title>
+<meta name="description" content="Swame, une plateforme de créateurs lancée de zéro à 100 000 utilisateurs : le design produit, la refonte et son design system, les écrans fan et créateur, et la campagne lifestyle.">
+<link rel="stylesheet" href="css/style.css?v=0.41">
+
+<!-- L'icône du site : voir l'en-tête de `projet-jimizz.html` et CLAUDE.md,
+     « L'icône et l'image de partage ». L'ordre compte, le SVG passe après l'ICO. -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- La carte de partage. URL ABSOLUES, c'est la seule entorse du site à la règle
+     des chemins relatifs : un robot de réseau social ne charge pas la page. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vincent Waldmann">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://vincentw.fr/projet-swame">
+<meta property="og:title" content="Swame — Vincent Waldmann">
+<meta property="og:description" content="Swame, une plateforme de créateurs lancée de zéro à 100 000 utilisateurs : le design produit, la refonte et son design system, les écrans fan et créateur, et la campagne lifestyle.">
+<meta property="og:image" content="https://vincentw.fr/social-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Vincent Waldmann, webdesigner &amp; intégrateur : le titre du site posé sur une carte topographique, entouré de stickers Figma, Adobe, HTML et Github.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://vincentw.fr/projet-swame">
+
+<!-- La mesure d'audience, comme sur les quatre autres pages : voir CLAUDE.md. -->
+<script defer src="https://cloud.umami.is/script.js"
+        data-website-id="4deed941-b997-4501-a1a0-e32246f48ac7"
+        data-domains="vincentw.fr"
+        data-exclude-hash="true"></script>
+
+<!-- Le voile de transition, en tête : voir l'en-tête de `js/veil.js`. -->
+<script src="js/veil.js?v=0.41"></script>
+
+<!-- Même amorce de motion que les trois autres pages projet. Si tu touches à
+     l'une, touche aux autres. -->
+<script>
+  (function () {
+    var html = document.documentElement;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    html.classList.add('js-motion');
+    setTimeout(function () {
+      if (html.dataset.motion !== 'ready') html.classList.remove('js-motion');
+    }, 2500);
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="./">
+    <span>Waldmann</span>
+    <span>Vincent</span>
+  </a>
+  <nav class="main-nav">
+    <a href="./#a-propos">À propos</a>
+    <a href="./#parcours">Parcours</a>
+    <a href="./#projets">Projets</a>
+  </nav>
+  <a href="./#contact" class="btn-contact">
+    Discutons
+    <svg class="btn-contact__arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Ouvrir le menu">
+    <svg class="menu-toggle__icon" viewBox="0 0 24 32" width="20" height="27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18.5 9C18.5 4.8 15.6 2.5 12 2.5 8 2.5 5.5 5.2 5.5 9.5l2.1 15.7c.5 2.8 2 4.3 4.5 4.3 2.7 0 4.5-1.8 4.9-4.5M16.6 10.4 18.5 9"/>
+      <g class="menu-toggle__gate">
+        <path d="M17 25 18.5 9"/>
+        <path d="M17.3 22.2 17.7 17.8" stroke-width="4.4"/>
+      </g>
+    </svg>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     LA PAGE SWAME
+
+     UN DESSIN À ELLE, ET C'EST DEMANDÉ : Vincent n'a voulu ni le gabarit
+     `.proj-*` de J&M et Jimizz, ni celui de Beepz. Elle n'emprunte au reste du
+     site que ses PRIMITIVES — `.proj-title`, `.proj-eyebrow` et `.proj-line` pour
+     les têtes, les `data-reveal`, `data-parallax` et `data-viewer`, et le pied
+     `.case-foot` — et tout ce qui lui est propre porte le préfixe `.swm-`.
+
+     LE RÉCIT EST « LES DEUX » : le lancement et ses chiffres en ouverture, puis
+     la refonte et ses livrables (arborescence, parcours, design system), puis le
+     produit des deux côtés — fan et créateur —, puis la campagne. Chaque temps
+     est une tête numérotée suivie de ce dont elle parle.
+
+     LE TON EST CELUI D'UNE PLATEFORME DE CRÉATEURS, et c'est une consigne : la
+     page ne parle pas de contenu pour adultes. Les images sont toutes soft et
+     lifestyle, comme la campagne.
+
+     TOUS LES .webp SORTENT DE `tools/build_swame.py`, depuis le fichier Figma
+     « Swame-Main » ; les originaux sont dans `assets/swame/src/`, hors dépôt.
+
+     LES VISUELS DE PROMO DE LA CAMPAGNE MANQUENT ENCORE : la page « Campaign
+     Visual » du Figma était vide à l'intégration. Leur place est marquée dans la
+     section 05.
+     ========================================================================== -->
+<main class="swm">
+
+  <!-- ---------------- LA COUVERTURE ----------------
+       À gauche le nom, l'accroche et la fiche ; à droite un ÉVENTAIL de cinq
+       cartes au format story, l'écran de story au centre. C'est le premier
+       principe du design system de Swame, « le média d'abord », mis en page :
+       la couverture montre des gens avant de montrer une interface.
+
+       Pas de `data-reveal` ici : la couverture est visible au chargement, elle
+       joue une ANIMATION (`@keyframes swm-card-in`) et non une transition. -->
+  <section class="swm-wrap swm-cover">
+    <div class="swm-cover__text">
+      <p class="proj-eyebrow">Plateforme de créateurs</p>
+
+      <!-- Le logo EST le titre : le mot est dessiné, et le `<span>` masqué le
+           dit au lecteur d'écran. Le tracé vient du Figma (src/logo.svg), en
+           `currentColor` pour prendre le crème du site. -->
+      <h1 class="swm-logo">
+        <span class="visually-hidden">Swame</span>
+        <svg viewBox="0 0 249 42" aria-hidden="true" focusable="false" fill="currentColor">
+          <path d="M11.7264 12.1308C11.7264 11.1199 12.1862 10.3423 13.0293 9.79798C13.8724 9.25364 14.8687 8.9426 16.1716 8.9426C19.0074 8.9426 21.0768 10.2645 22.3031 12.9084L30.7338 8.24274C29.2776 5.59885 27.2082 3.57704 24.679 2.09957C22.1498 0.699856 19.314 0 16.1716 0C12.0329 0 8.584 1.08866 5.82486 3.26599C2.98907 5.52108 1.6095 8.55379 1.6095 12.3641C1.6095 14.9303 2.29929 17.0298 3.67886 18.6628C4.98179 20.3736 6.66793 21.6178 8.584 22.3954C10.5001 23.173 12.4928 23.7951 14.4089 24.3394C16.3249 24.8838 18.0111 25.4281 19.3906 26.0502C20.6936 26.75 21.3834 27.6054 21.3834 28.6163C21.3834 30.8714 19.6206 31.9601 16.095 31.9601C12.1862 31.9601 9.73364 30.2493 8.584 26.9056L0 31.8046C2.83579 37.9477 8.20079 41.0582 16.095 41.0582C20.4636 41.0582 24.1425 39.9695 27.1316 37.7922C30.044 35.6926 31.5002 32.5822 31.5002 28.6163C31.5002 25.9724 30.8104 23.7951 29.5075 22.0066C28.1279 20.2181 26.4418 18.9739 24.5257 18.1962C22.6096 17.4964 20.6169 16.8743 18.7009 16.33C16.7848 15.8634 15.0986 15.3191 13.7957 14.6192C12.4161 13.9971 11.7264 13.1417 11.7264 12.1308Z"/>
+          <path d="M74.8804 24.9506L67.9059 1.00001H58.5555L51.581 24.8729L45.0664 1.00001H34.5663L46.7525 39.8809H56.1796L63.2307 16.3191L70.2819 39.8809H79.7089L91.8952 1.00001H81.3951L74.8804 24.9506Z"/>
+          <path d="M187.622 0C182.563 0 178.731 1.86628 176.202 5.59884C173.979 1.86628 170.454 0 165.779 0C160.95 0 157.424 1.71076 155.125 5.21004C155.125 5.21004 154.819 4.58794 154.512 3.88809C153.669 2.17733 151.906 1.08866 149.99 1.08866H145.238V39.9695H155.125V18.1185C155.125 15.2413 155.815 13.064 157.118 11.5865C158.421 10.109 160.107 9.33141 162.33 9.33141C164.399 9.33141 165.932 9.9535 167.081 11.2755C168.231 12.5974 168.768 14.3859 168.768 16.7188V39.9695H178.655V18.1185C178.655 15.2413 179.268 13.064 180.571 11.5865C181.797 10.109 183.56 9.33141 185.782 9.33141C187.852 9.33141 189.385 9.9535 190.534 11.2755C191.684 12.5974 192.22 14.3859 192.22 16.7188V39.9695H202.107V16.0189C202.107 11.1199 200.804 7.23184 198.198 4.35466C195.516 1.47747 191.99 0 187.622 0Z"/>
+          <path d="M247.787 24.6505C248.016 23.173 248.17 21.8511 248.17 20.5291C248.17 14.697 246.33 9.87575 242.728 5.9099C239.049 1.94405 234.374 0 228.779 0C222.878 0 217.972 1.94405 214.217 5.83214C210.461 9.79799 208.545 14.697 208.545 20.5291C208.545 26.439 210.461 31.338 214.294 35.2261C218.126 39.1142 223.184 41.0582 229.546 41.0582C236.903 41.0582 242.498 38.2588 246.254 32.7377L238.283 28.072C236.367 30.6381 233.454 31.9601 229.699 31.9601C223.797 31.9601 220.195 29.5495 218.892 24.6505H247.787ZM218.739 16.8743C219.275 14.3859 220.425 12.4419 222.188 11.0422C223.951 9.72022 226.097 9.02037 228.779 9.02037C231.002 9.02037 233.071 9.64246 234.834 10.9644C236.597 12.2864 237.746 14.2304 238.283 16.8743H218.739Z"/>
+          <path fill-rule="evenodd" d="M133.596 10.1839C133.697 10.3607 133.797 10.5404 133.894 10.7225C137.047 16.613 137.055 23.386 134.493 29.0459L136.521 32.837C137.444 34.5616 137.4 36.653 136.405 38.336C135.421 40.0012 133.571 41.0639 131.657 41.0501C127.45 41.0194 121.05 41.0426 116.842 41.0397C109.456 41.0347 102.16 37.3014 98.3995 30.2744C93.0817 20.3364 96.7164 7.88765 106.511 2.49217C112.402 -0.752542 119.186 -0.71244 124.817 1.99619C124.619 2.63127 124.513 3.30694 124.513 4.00786C124.513 7.69312 127.461 10.6849 131.093 10.6849C131.979 10.6849 132.824 10.5067 133.596 10.1839ZM126.431 33.6097C126.888 33.6102 127.311 33.3667 127.545 32.9692C127.778 32.5712 127.788 32.0777 127.57 31.6708C126.716 30.0755 126.71 28.1519 127.54 26.5743C129.469 22.846 129.59 18.2406 127.463 14.2652C124.073 7.92825 116.249 5.577 110.003 9.01724C103.758 12.4575 101.44 20.3953 104.831 26.7317C107.27 31.2892 112.057 33.6117 116.847 33.6147C119.53 33.6167 123.101 33.6083 126.431 33.6097Z"/>
+          <circle class="swm-logo__dot" cx="131.093" cy="4.009" r="3.95"/>
+        </svg>
+      </h1>
+
+      <p class="swm-cover__intro">
+        Une plateforme où les créateurs vendent leur contenu à leurs fans&nbsp;:
+        abonnements, contenus privés, pourboires, shows et lives. Je l’ai
+        dessinée du premier wireframe au rachat, de l’interface à la campagne qui
+        l’a fait connaître.
+      </p>
+
+      <dl class="swm-facts">
+        <div><dt>Rôle</dt><dd>Design produit, UI/UX, campagne marketing</dd></div>
+        <div><dt>Équipe</dt><dd>Un développeur et moi, puis le marketing pour les créateurs</dd></div>
+        <div><dt>Durée</dt><dd>Le projet entier, du lancement au rachat</dd></div>
+        <div><dt>Et après</dt><dd>Racheté par Sheer</dd></div>
+      </dl>
+    </div>
+
+    <!-- Décoratif : les photos sont des visages de maquette, et l'écran du centre
+         est repris plus bas, en grand et avec sa description. -->
+    <div class="swm-fan" aria-hidden="true">
+      <img class="swm-fan__card swm-fan__card--1" src="assets/swame/cover/c1.webp" width="500" height="889" decoding="async" alt="">
+      <img class="swm-fan__card swm-fan__card--2" src="assets/swame/cover/c2.webp" width="500" height="889" decoding="async" alt="">
+      <img class="swm-fan__card swm-fan__card--4" src="assets/swame/cover/c4.webp" width="500" height="889" decoding="async" alt="">
+      <img class="swm-fan__card swm-fan__card--5" src="assets/swame/cover/c5.webp" width="500" height="889" decoding="async" alt="">
+      <img class="swm-fan__card swm-fan__card--3" src="assets/swame/cover/c3.webp" width="580" height="1255" decoding="async" alt="">
+    </div>
+  </section>
+
+  <!-- ---------------- 01 · LE LANCEMENT ---------------- -->
+  <section class="swm-wrap swm-block" aria-labelledby="swm-lancement">
+    <div class="swm-head">
+      <div class="swm-head__title">
+        <p class="proj-eyebrow"><span class="swm-num">01.</span> Le lancement</p>
+        <h2 class="proj-title" id="swm-lancement" data-reveal="lines">
+          <span class="proj-line"><span>De zéro à</span></span>
+          <span class="proj-line"><span>cent mille</span></span>
+        </h2>
+      </div>
+      <div class="swm-head__text" data-reveal="soft">
+        <p>
+          Nous avons lancé Swame à deux&nbsp;: un développeur et moi. J’ai tenu
+          le design produit, l’UI/UX et les campagnes marketing sur toute la
+          durée du projet&nbsp;; une équipe marketing nous a rejoints en route pour
+          accompagner les créateurs, et leurs retours ont nourri le produit.
+        </p>
+      </div>
+    </div>
+
+    <!-- Les chiffres viennent du CV de Vincent. Si l'un change, il change aussi
+         dans `assets/home/about/cv-fr.pdf` et `cv-en.pdf`. -->
+    <ul class="swm-stats" data-reveal="group">
+      <li><strong>100K</strong><span>utilisateurs, partis de zéro</span></li>
+      <li><strong>5K+</strong><span>créateurs inscrits sur la plateforme</span></li>
+      <li><strong>2</strong><span>personnes pour la concevoir et la livrer</span></li>
+    </ul>
+  </section>
+
+  <!-- ---------------- 02 · LA REFONTE ---------------- -->
+  <section class="swm-wrap swm-block" aria-labelledby="swm-refonte">
+    <div class="swm-head">
+      <div class="swm-head__title">
+        <p class="proj-eyebrow"><span class="swm-num">02.</span> La refonte</p>
+        <h2 class="proj-title" id="swm-refonte" data-reveal="lines">
+          <span class="proj-line"><span>Remettre le produit</span></span>
+          <span class="proj-line"><span>à plat</span></span>
+        </h2>
+      </div>
+      <div class="swm-head__text" data-reveal="soft">
+        <p>
+          Avant de redessiner un écran, j’ai repris l’arborescence entière&nbsp;:
+          chaque page, qui y a accès — créateur, fan, ou les deux — et les
+          fonctionnalités décidées pour chacune. Puis neuf parcours, de
+          l’inscription à la gestion des revenus.
+        </p>
+        <p>
+          Une règle en est sortie&nbsp;: tout ce qui se paie se règle dans la page
+          où l’on est, jamais sur une page de paiement à part.
+        </p>
+      </div>
+    </div>
+
+    <!-- Les deux documents de travail. Ils sont sur fond blanc dans le Figma et
+         le restent : ce sont des pièces, pas des illustrations, et la plaque les
+         pose sur la page comme on poserait une feuille. -->
+    <div class="swm-docs" data-viewer="La refonte de Swame">
+      <figure class="swm-plate swm-docs__arbo" data-reveal>
+        <img src="assets/swame/refonte/arborescence.webp" width="2576" height="1747" loading="lazy" decoding="async"
+             alt="L’arborescence de Swame : toutes les pages, de la connexion au studio de live, avec pour chacune le rôle qui y accède — créateur, fan ou les deux — et ses fonctionnalités clés.">
+        <figcaption>L’arborescence&nbsp;: chaque page, et qui y accède.</figcaption>
+      </figure>
+
+      <figure class="swm-plate swm-docs__flow" data-reveal data-parallax>
+        <img src="assets/swame/refonte/userflow.webp" width="1120" height="1282" loading="lazy" decoding="async"
+             alt="Le parcours « Découverte, abonnement et paiements » : depuis le Flow ou la recherche, le fan ouvre un profil ou une publication, s’abonne, débloque un contenu ou envoie un pourboire, chaque paiement dans une vue intégrée.">
+        <figcaption>Un des neuf parcours&nbsp;: découvrir, s’abonner, payer.</figcaption>
+      </figure>
+
+      <figure class="swm-plate swm-plate--dark swm-docs__ds" data-reveal data-parallax>
+        <img src="assets/swame/refonte/design-system.webp" width="1400" height="1391" loading="lazy" decoding="async"
+             alt="La couverture du design system de Swame, version 1.0, desktop 1440 et mobile 390 : sept chapitres, des couleurs aux consignes pour les développeurs, et quatre principes.">
+        <figcaption>Le design system, en sept chapitres.</figcaption>
+      </figure>
+    </div>
+
+    <!-- Les quatre principes, tels que le design system les énonce. Ils sont du
+         TEXTE ici et non seulement dans l'image du dessus : c'est le propos du
+         design system, et un lecteur d'écran doit pouvoir le lire. -->
+    <div class="swm-principles">
+      <h3 class="swm-principles__title" data-reveal>Quatre principes pour deux rôles</h3>
+      <ol class="swm-principles__list" data-reveal="group">
+        <li>
+          <strong>Le média d’abord</strong>
+          <span>Photos et vidéos portent l’émotion. Fond blanc, peu de bordures, aucune couleur décorative autour.</span>
+        </li>
+        <li>
+          <strong>L’orange, c’est l’action</strong>
+          <span>Une seule action orange par écran&nbsp;: celle qui fait avancer le fan ou rapporte au créateur.</span>
+        </li>
+        <li>
+          <strong>Le bleu, c’est le direct</strong>
+          <span>Lives, liens et infos utiles. Jamais pour un bouton d’achat.</span>
+        </li>
+        <li>
+          <strong>Tout est pilule</strong>
+          <span>Boutons, champs, onglets et pastilles en arrondi complet. Les cartes, de 16 à 24&nbsp;px.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ---------------- 03 · CÔTÉ FAN ---------------- -->
+  <section class="swm-block" aria-labelledby="swm-fan">
+    <div class="swm-wrap swm-head">
+      <div class="swm-head__title">
+        <p class="proj-eyebrow"><span class="swm-num">03.</span> Côté fan</p>
+        <h2 class="proj-title" id="swm-fan" data-reveal="lines">
+          <span class="proj-line"><span>Découvrir, s’abonner,</span></span>
+          <span class="proj-line"><span>débloquer</span></span>
+        </h2>
+      </div>
+      <div class="swm-head__text" data-reveal="soft">
+        <p>
+          Le fan arrive sur le Flow, passe d’une story à l’autre, ouvre un profil.
+          Un abonnement, une photo, un pourboire&nbsp;: tout se règle dans une
+          modale ou un panneau, sans quitter ce qu’il regardait. L’interface
+          s’efface, le média passe devant.
+        </p>
+      </div>
+    </div>
+
+    <!-- Cinq écrans mobiles en RANGÉE DÉCALÉE : chacun descend d'un cran
+         différent, et c'est ce qui les fait lire comme une suite plutôt que comme
+         une grille. Le parallaxe creuse l'écart en défilant — les amplitudes sont
+         dans la règle de chaque écran. En mobile la rangée devient un rail qu'on
+         fait glisser au doigt. -->
+    <ul class="swm-phones" data-reveal="group" data-viewer="Swame sur mobile, côté fan">
+      <li data-parallax><img src="assets/swame/fan/m-flow.webp" width="520" height="1125" loading="lazy" decoding="async"
+           alt="Le Flow sur mobile : les stories des créateurs suivis en haut, dont deux en live, puis une publication réservée aux fans."></li>
+      <li data-parallax><img src="assets/swame/fan/m-story.webp" width="520" height="1125" loading="lazy" decoding="async"
+           alt="Une story en plein écran sur mobile : une créatrice au coucher du soleil, avec l’étiquette « Golden hour » et un champ pour lui répondre."></li>
+      <li data-parallax><img src="assets/swame/fan/m-messages.webp" width="520" height="1125" loading="lazy" decoding="async"
+           alt="La messagerie côté fan : la conversation avec une créatrice, un pourboire de 5 € envoyé, et deux photos floutées à débloquer pour 12 €."></li>
+      <li data-parallax><img src="assets/swame/fan/m-pourboire.webp" width="520" height="1125" loading="lazy" decoding="async"
+           alt="L’envoi d’un pourboire depuis la messagerie : un panneau qui monte du bas, des montants de 2 à 50 €, un petit mot et le bouton « Envoyer 5 € »."></li>
+      <li data-parallax><img src="assets/swame/fan/m-publier.webp" width="520" height="1125" loading="lazy" decoding="async"
+           alt="La publication d’un post sur mobile : le champ « Quoi de neuf ? », le réglage de visibilité « Fans seulement » et les types de contenu."></li>
+    </ul>
+
+    <!-- Deux écrans desktop, montrés par leur HAUT dans une fenêtre au rapport
+         fixe : la page n'a besoin que du premier écran, la visionneuse ouvre
+         l'écran entier. -->
+    <div class="swm-wrap swm-desk" data-reveal="group" data-viewer="Swame sur ordinateur, côté fan">
+      <figure class="swm-window swm-desk__main" data-parallax>
+        <img src="assets/swame/fan/profil.webp" width="1640" height="2050" loading="lazy" decoding="async"
+             alt="Le profil d’une créatrice sur ordinateur : sa couverture, sa bio, l’offre d’abonnement à −30 % le premier mois, puis la grille de ses médias, dont certains réservés aux fans.">
+      </figure>
+      <figure class="swm-window swm-desk__side" data-parallax>
+        <img src="assets/swame/fan/stories.webp" width="1280" height="1387" loading="lazy" decoding="async"
+             alt="Le lecteur de stories sur ordinateur : la story en cours au centre, sur fond sombre, et les stories voisines de part et d’autre.">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ---------------- 04 · CÔTÉ CRÉATEUR ---------------- -->
+  <section class="swm-block" aria-labelledby="swm-createur">
+    <div class="swm-wrap swm-head">
+      <div class="swm-head__title">
+        <p class="proj-eyebrow"><span class="swm-num">04.</span> Côté créateur</p>
+        <h2 class="proj-title" id="swm-createur" data-reveal="lines">
+          <span class="proj-line"><span>Un studio</span></span>
+          <span class="proj-line"><span>pour en vivre</span></span>
+        </h2>
+      </div>
+      <div class="swm-head__text" data-reveal="soft">
+        <p>
+          Pour le créateur, Swame est un outil de travail. Le Creator Studio réunit
+          ses revenus, ses fans, ses commandes de contenus privés et le planning de
+          ses shows. En live, il dispose ses blocs comme il l’entend, le chat, les
+          cadeaux et l’objectif de la soirée sous les yeux.
+        </p>
+      </div>
+    </div>
+
+    <!-- Deux écrans qui se CHEVAUCHENT, posés en pourcentage d'un cadre de
+         1472 × 1240 : le studio de live mord sur le bas du tableau de bord. Ce
+         contact est ce qui fait lire les deux comme un seul outil ; posés côte à
+         côte, ils se liraient comme deux captures. Le parallaxe reste sous le
+         recouvrement (voir la règle CSS). -->
+    <div class="swm-wrap">
+      <div class="swm-studio" data-reveal="group scatter" data-viewer="Le Creator Studio">
+        <img class="swm-studio__dash" data-parallax src="assets/swame/createur/studio.webp" width="1920" height="2159" loading="lazy" decoding="async"
+             alt="L’accueil du Creator Studio : revenus nets, fans abonnés, followers et visites sur trente jours, le graphe des revenus par source, les commandes à traiter, le solde disponible et les publications les plus performantes.">
+        <img class="swm-studio__live" data-parallax src="assets/swame/createur/live.webp" width="1640" height="1025" loading="lazy" decoding="async"
+             alt="Le studio de live en direct : le retour vidéo de la créatrice, l’objectif de la soirée à 82 %, les revenus en temps réel, les actions rapides et le chat avec les cadeaux des fans.">
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- 05 · LA CAMPAGNE ---------------- -->
+  <section class="swm-block" aria-labelledby="swm-campagne">
+    <div class="swm-wrap swm-head">
+      <div class="swm-head__title">
+        <p class="proj-eyebrow"><span class="swm-num">05.</span> La campagne</p>
+        <h2 class="proj-title" id="swm-campagne" data-reveal="lines">
+          <span class="proj-line"><span>Des gens,</span></span>
+          <span class="proj-line"><span>pas des contenus</span></span>
+        </h2>
+      </div>
+      <div class="swm-head__text" data-reveal="soft">
+        <p>
+          Pour faire connaître Swame au-delà de son public de départ, la campagne a
+          misé sur un contenu soft et lifestyle&nbsp;: des créateurs dans leur
+          quotidien, un café en terrasse, une séance de sport, un live depuis le
+          canapé. Montrer des personnes plutôt qu’un catalogue, c’est ce qui a
+          donné envie aux créateurs de nous rejoindre.
+        </p>
+      </div>
+    </div>
+
+    <!-- LES VISUELS DE PROMO SE POSERONT ICI. Vincent doit les déposer dans
+         `assets/swame/src/` ; `build_swame.py` les prendra dans son manifeste,
+         sous `campagne/`. Les visages ci-dessous restent : ils sont la matière de
+         la campagne, les promos en sont la mise en forme. -->
+
+    <!-- Dix visages en colonnes de hauteurs inégales — portraits en 4:5 et carrés
+         mêlés, c'est ce qui casse l'alignement d'une grille. -->
+    <ul class="swm-wrap swm-faces" data-reveal="group" data-viewer="Les visages de Swame">
+      <li data-parallax><img src="assets/swame/campagne/v1.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Une créatrice lit dans un fauteuil, près d’une fenêtre ouverte sur les toits de Paris."></li>
+      <li data-parallax><img src="assets/swame/campagne/v2.webp" width="840" height="840" loading="lazy" decoding="async" alt="Une créatrice à lunettes sourit dans un café, une tasse entre les mains."></li>
+      <li data-parallax><img src="assets/swame/campagne/v3.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Une créatrice de dos, en robe orange, marche au bord de l’eau au coucher du soleil."></li>
+      <li data-parallax><img src="assets/swame/campagne/v4.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Un couple de créateurs, enlacés et riant sur un canapé."></li>
+      <li data-parallax><img src="assets/swame/campagne/v5.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Une créatrice en tenue de yoga s’étire sur un tapis, dans un appartement lumineux."></li>
+      <li data-parallax><img src="assets/swame/campagne/v6.webp" width="840" height="840" loading="lazy" decoding="async" alt="Un créateur en bonnet orange, de nuit, dans une rue éclairée."></li>
+      <li data-parallax><img src="assets/swame/campagne/v7.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Une créatrice joue de la guitare électrique dans sa chambre, sous une lumière bleue."></li>
+      <li data-parallax><img src="assets/swame/campagne/v8.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Un créateur tatoué, assis dans son salon de tatouage."></li>
+      <li data-parallax><img src="assets/swame/campagne/v9.webp" width="840" height="1050" loading="lazy" decoding="async" alt="Portrait d’une créatrice aux cheveux bouclés, dans la lumière dorée d’une fin d’après-midi."></li>
+      <li data-parallax><img src="assets/swame/campagne/v10.webp" width="840" height="840" loading="lazy" decoding="async" alt="Une créatrice sourit à l’objectif dans une rue arborée."></li>
+    </ul>
+  </section>
+
+  <!-- ---------------- L'ÉPILOGUE ---------------- -->
+  <p class="swm-wrap swm-outro" data-reveal="soft">
+    Swame a depuis été racheté par Sheer, et le site n’est plus en ligne sous ce
+    nom. Ces pages en gardent la trace, tirées des maquettes du projet.
+  </p>
+
+  <nav class="case-foot" data-reveal data-stat="Fin de page" aria-label="Navigation entre projets">
+    <a class="case-foot__back" href="./#projets">
+      <svg class="case-back__arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" focusable="false">
+        <path d="M9 5H1M5 1L1 5L5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Tous les projets
+    </a>
+
+    <a class="case-foot__next" href="projet-jm">Projet suivant — Jacquie &amp; Michel</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="logo" href="./">
+      <span>Waldmann</span>
+      <span>Vincent</span>
+    </a>
+
+    <nav class="site-footer__nav">
+      <a href="./#a-propos">À propos</a>
+      <a href="./#parcours">Parcours</a>
+      <a href="./#projets">Projets</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+
+    <nav class="site-footer__nav" aria-label="Réseaux">
+      <a href="https://www.linkedin.com/in/vincent-waldmann-7989b893/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.behance.net/lefourbefromage" target="_blank" rel="noopener">Behance</a>
+      <a href="https://dribbble.com/LeFourbeFromage" target="_blank" rel="noopener">Dribbble</a>
+    </nav>
+
+    <p class="site-footer__note">© 2026 — Designé par un humain.</p>
+  </div>
+</footer>
+
+<script src="js/main.js?v=0.41"></script>
+
+</body>
+</html>

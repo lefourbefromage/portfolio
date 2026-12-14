@@ -1846,22 +1846,18 @@ a.pcard:hover { border-color: rgb(var(--cream-rgb) / .28); }
 .pcluster__item--bz-photo { left: 21.2%; top: 11.5%; width: 42.6%; z-index: 2; --rot: -2deg; --out-y: 54px; --out-r: -6deg; --d: 90ms; }
 .pcluster__item--bz-car   { left: 46.1%; top: 51.9%; width: 50.9%; z-index: 3; --out-x: 130px; --d: 170ms; }
 
-/* --- Jimizz : le décollage ---
-   Les trois pièces maîtresses se CHEVAUCHENT et forment une seule masse — la
-   fusée cabrée, la carte de portefeuille derrière elle, le graphe posé par-dessus
-   — et les pièces flottent autour, deux nettes au fond, deux floues devant. Une
-   version antérieure les avait posées côte à côte, sans contact : la composition
-   se lisait comme quatre éléments perdus au lieu d'un décollage.
+/* --- Swame : l'éventail ---
+   Le Creator Studio au fond, et trois cartes au format story qui s'ouvrent
+   devant lui en éventail — le téléphone, la story, une créatrice. Ils partent
+   tous ramassés vers le centre, droits, et gagnent leur place et leur angle :
+   c'est l'ouverture de la couverture de projet-swame.html, en petit.
 
-   La fusée est la seule pièce du site à porter une rotation à ce point marquée ;
-   elle vit dans `--rot` comme partout ailleurs, jamais dans un `transform`. */
-.pcluster__item--jz-coin1  { left: 0.0%;  top: 6.4%;  width: 18.3%; z-index: 1; --out-y: 60px; --d: 60ms; }
-.pcluster__item--jz-coin2  { left: 7.1%;  top: 49.2%; width: 30.0%; z-index: 1; --out-y: 70px; --d: 100ms; }
-.pcluster__item--jz-rocket { left: 10.3%; top: 5.8%;  width: 26.0%; z-index: 2; --rot: 22deg; --out-y: 90px; --out-s: .94; --d: 0ms; }
-.pcluster__item--jz-wallet { left: 39.7%; top: 14.8%; width: 44.5%; z-index: 3; --rot: -5deg; --out-s: .86; --out-r: -6deg; --d: 120ms; }
-.pcluster__item--jz-stats  { left: 22.4%; top: 46.9%; width: 46.3%; z-index: 4; --rot: -3deg; --out-s: .86; --out-r: 5deg; --d: 200ms; }
-.pcluster__item--jz-coin3  { left: 29.5%; top: 59.4%; width: 36.8%; z-index: 5; --out-y: 80px; --d: 140ms; }
-.pcluster__item--jz-coin4  { left: 58.0%; top: 39.1%; width: 44.0%; z-index: 5; --out-y: 76px; --d: 180ms; }
+   Le groupe a remplacé celui de Jimizz, dont la carte a quitté l'accueil (sa
+   page reste en ligne, accessible depuis le carnet de routes). */
+.pcluster__item--sw-studio { left: 30.0%; top: 8.0%;  width: 62.0%; z-index: 1; --rot: 2deg;  --out-x: -60px; --out-y: 30px; --out-s: .94; --d: 0ms; }
+.pcluster__item--sw-phone  { left: 8.0%;  top: 10.0%; width: 24.0%; z-index: 2; --rot: -5deg; --out-x: 90px;  --out-y: 40px; --out-r: 5deg;  --d: 80ms; }
+.pcluster__item--sw-story  { left: 63.0%; top: 28.0%; width: 22.0%; z-index: 3; --rot: 6deg;  --out-x: -90px; --out-y: 40px; --out-r: -6deg; --d: 150ms; }
+.pcluster__item--sw-photo  { left: 27.0%; top: 45.0%; width: 30.0%; z-index: 4; --rot: -3deg; --out-y: 70px;  --out-r: 4deg;  --out-s: .92; --d: 220ms; }
 
 /* Sans mouvement, on ne joue rien : les pièces sont posées, et le changement de
    carte est instantané. Même règle que le tas de photos de l'accueil. */
@@ -5668,4 +5664,432 @@ html:has(.viewer[open]) { overflow-y: hidden; }
   .viewer__img.is-swapping { animation: none; }
   .viewer__close, .viewer__nav { transition: none; }
   .viewer__close:hover, .viewer__nav:hover { scale: 1; }
+}
+
+/* ===========================================================================
+   LA PAGE SWAME
+   ===========================================================================
+   Un dessin à elle, demandé par Vincent : ni le gabarit `.proj-*` de J&M et
+   Jimizz, ni celui de Beepz. Elle ne leur emprunte que des PRIMITIVES — le
+   titre (`.proj-title`), l'œil (`.proj-eyebrow`), le cache des lignes
+   (`.proj-line`) — et les mécanismes communs : révélation, parallaxe,
+   visionneuse, pied de page. Tout ce qui suit lui appartient.
+
+   LES COULEURS DE SWAME RESTENT DANS SES IMAGES. L'orange de la marque est
+   partout dans les écrans, et nulle part dans ce CSS : la palette du site garde
+   ses quatre couleurs. Le logo est en crème. */
+
+.swm {
+  /* Le pas vertical entre deux temps de la page : un seul nombre. */
+  --swm-gap: clamp(96px, 10.6vw, 160px);
+  --swm-radius: clamp(14px, 1.4vw, 22px);
+  --par-gain: 1;
+  padding-bottom: clamp(40px, 5vw, 80px);
+}
+
+.swm > * + * { margin-top: var(--swm-gap); }
+
+/* Le cadre de 1472, comme partout : 1512 de conteneur moins 20 px par côté. */
+.swm-wrap {
+  max-width: 1512px;
+  margin-inline: auto;
+  padding-inline: clamp(14px, 2.6vw, 40px);
+  box-sizing: border-box;
+}
+
+/* ---------- La couverture ---------- */
+.swm-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  padding-top: clamp(32px, 4vw, 64px);
+}
+
+.swm-cover__text { max-width: 520px; }
+
+/* Le logo EST le titre de couverture, donc il sort du barème comme les deux
+   autres titres de couverture du site. Sa largeur tient sa taille. */
+.swm-logo {
+  margin: 6px 0 clamp(22px, 2.4vw, 36px);
+  width: clamp(200px, 26vw, 400px);
+  line-height: 0;
+  color: var(--cream);
+}
+.swm-logo svg { width: 100%; height: auto; }
+/* Le point du « a » prend la touche rose du site : c'est là que la marque met
+   son orange, et c'est le seul endroit où la page s'en souvient. */
+.swm-logo__dot { fill: var(--pink); }
+
+.swm-logo .visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.swm-cover__intro {
+  margin: 0;
+  font-size: clamp(16px, 1.32vw, 20px);
+  line-height: 1.5;
+  color: rgb(var(--cream-rgb) / .86);
+}
+
+/* La fiche : quatre lignes en deux colonnes, séparées par un filet. */
+.swm-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+  margin: clamp(28px, 3vw, 44px) 0 0;
+  padding-top: clamp(20px, 2vw, 28px);
+  border-top: 1px solid rgb(var(--cream-rgb) / .14);
+}
+.swm-facts dt {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--pink);
+}
+.swm-facts dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgb(var(--cream-rgb) / .8);
+}
+
+/* L'ÉVENTAIL : cinq cartes au format story, posées en pourcentage d'un cadre
+   de 760 × 600, l'écran de story au centre et devant. Comme partout sur le
+   site, la rotation vit dans `--rot` et jamais dans un `transform` — le
+   parallaxe, s'il venait un jour, écrirait dans `transform`. */
+.swm-fan {
+  position: relative;
+  aspect-ratio: 760 / 600;
+}
+
+.swm-fan__card {
+  position: absolute;
+  height: auto;
+  border-radius: var(--swm-radius);
+  rotate: var(--rot, 0deg);
+  box-shadow: 0 24px 60px rgb(var(--ink-rgb) / .6);
+}
+
+.swm-fan__card--1 { left: 1%;    top: 21%; width: 23%; --rot: -13deg; --in-x: 120%; }
+.swm-fan__card--2 { left: 17.5%; top: 9%;  width: 24%; --rot: -6deg;  --in-x: 70%; }
+.swm-fan__card--4 { left: 58.5%; top: 9%;  width: 24%; --rot: 6deg;   --in-x: -70%; }
+.swm-fan__card--5 { left: 76%;   top: 21%; width: 23%; --rot: 13deg;  --in-x: -120%; }
+/* L'écran du centre est plus haut que les photos (9:19,5 contre 9:16), donc
+   un peu plus étroit pour ne pas dominer : il doit lire comme la carte du
+   dessus d'un même paquet. */
+.swm-fan__card--3 {
+  left: 36.5%; top: 0; width: 27%;
+  border-radius: clamp(18px, 2vw, 32px);
+  --in-x: 0%;
+}
+
+/* Le paquet s'ouvre au chargement : chaque carte part du centre, droite, et
+   gagne sa place et son angle. Sous `.js-motion` seulement — sans JS et en
+   mouvement réduit, l'éventail est posé d'emblée. */
+@keyframes swm-card-in {
+  from { opacity: 0; translate: var(--in-x, 0) 8%; rotate: 0deg; }
+}
+.js-motion .swm-fan__card {
+  animation: swm-card-in .9s var(--ease-out) backwards;
+}
+.js-motion .swm-fan__card--3 { animation-delay: 120ms; }
+.js-motion .swm-fan__card--2,
+.js-motion .swm-fan__card--4 { animation-delay: 240ms; }
+.js-motion .swm-fan__card--1,
+.js-motion .swm-fan__card--5 { animation-delay: 330ms; }
+
+/* ---------- Les têtes de section ----------
+   Le titre à gauche, le texte à droite, calés sur leur ligne de base basse :
+   le texte se lit comme la légende du titre. Le numéro d'ordre est en vert,
+   comme les quatre œils de l'accueil. */
+.swm-head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(20px, 5vw, 96px);
+}
+
+.swm-num {
+  font-family: var(--font-serif);
+  color: var(--green);
+}
+
+.swm-head__text p {
+  margin: 0;
+  font-size: clamp(16px, 1.32vw, 20px);
+  line-height: 1.55;
+  color: rgb(var(--cream-rgb) / .86);
+}
+.swm-head__text p + p { margin-top: .8em; }
+
+/* Ce qui suit une tête s'en écarte d'un pas plus court que celui des temps. */
+.swm-head + * { margin-top: clamp(40px, 5vw, 80px); }
+
+/* ---------- Les chiffres ---------- */
+.swm-stats {
+  list-style: none;
+  margin-bottom: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgb(var(--cream-rgb) / .14);
+}
+.swm-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(20px, 2.4vw, 36px) clamp(12px, 2vw, 32px) 0 0;
+}
+.swm-stats li + li {
+  padding-left: clamp(12px, 2vw, 32px);
+  border-left: 1px solid rgb(var(--cream-rgb) / .14);
+}
+/* Au plafond des titres, 50 px : un chiffre est un titre, et le barème du
+   site ne connaît que deux exceptions, les deux titres de couverture. */
+.swm-stats strong {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.31vw, 50px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cream);
+}
+.swm-stats span {
+  font-size: clamp(15px, 1.19vw, 18px);
+  line-height: 1.4;
+  color: rgb(var(--cream-rgb) / .66);
+}
+
+/* ---------- Les plaques ----------
+   Une pièce de travail posée sur la page : arrondi, ombre, légende dessous.
+   Les documents de la refonte sont sur fond BLANC dans le Figma ; la plaque ne
+   les recolore pas, elle les cadre. */
+.swm-plate { margin: 0; }
+.swm-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--swm-radius);
+  box-shadow: 0 30px 80px rgb(var(--ink-rgb) / .55);
+}
+.swm-plate--dark img { outline: 1px solid rgb(var(--cream-rgb) / .1); outline-offset: -1px; }
+.swm-plate figcaption {
+  margin-top: 14px;
+  font-size: 15px;
+  color: rgb(var(--cream-rgb) / .6);
+}
+
+/* L'arborescence en pleine largeur, puis le parcours et le design system
+   côte à côte, décalés en hauteur. */
+.swm-docs {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 72px) clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+.swm-docs__arbo { grid-column: 1 / -1; }
+.swm-docs__flow { margin-top: clamp(40px, 6vw, 110px); --par-amp: 40px; }
+.swm-docs__ds   { --par-amp: -30px; }
+
+/* ---------- Les quatre principes ---------- */
+.swm-principles { margin-top: clamp(56px, 7vw, 110px); }
+.swm-principles__title {
+  margin: 0 0 clamp(20px, 2.4vw, 32px);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.98vw, 30px);
+  font-weight: 600;
+  color: var(--cream);
+}
+.swm-principles__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  counter-reset: swm-p;
+}
+.swm-principles__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(18px, 1.8vw, 26px);
+  border: 1px solid rgb(var(--cream-rgb) / .12);
+  border-radius: var(--swm-radius);
+  background: rgb(var(--navy-rgb) / .45);
+  counter-increment: swm-p;
+}
+.swm-principles__list li::before {
+  content: "0" counter(swm-p) ".";
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--green);
+}
+.swm-principles__list strong {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.32vw, 20px);
+  font-weight: 600;
+  color: var(--cream);
+}
+.swm-principles__list span {
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgb(var(--cream-rgb) / .7);
+}
+
+/* ---------- Côté fan : la rangée de téléphones ----------
+   Cinq écrans, chacun descendu d'un cran différent (`--drop`, en % de la
+   largeur d'une case pour suivre l'échelle) et parallaxé d'une amplitude
+   différente. Les écarts restent petits : ce sont cinq écrans d'une même
+   suite, pas un nuage. */
+.swm-phones {
+  list-style: none;
+  margin-bottom: 0;
+  padding: 0 clamp(14px, 2.6vw, 40px);
+  max-width: 1512px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 32px);
+  align-items: start;
+}
+.swm-phones li { margin-top: var(--drop, 0%); }
+.swm-phones li:nth-child(1) { --drop: 14%; --par-amp: 30px; }
+.swm-phones li:nth-child(2) { --drop: 0%;  --par-amp: 70px; }
+.swm-phones li:nth-child(3) { --drop: 24%; --par-amp: 20px; }
+.swm-phones li:nth-child(4) { --drop: 6%;  --par-amp: 60px; }
+.swm-phones li:nth-child(5) { --drop: 30%; --par-amp: 40px; }
+.swm-phones img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(16px, 2.2vw, 34px);
+  box-shadow: 0 24px 60px rgb(var(--ink-rgb) / .6);
+}
+
+/* ---------- Côté fan : deux fenêtres desktop ----------
+   Une fenêtre montre le HAUT d'un écran à rapport fixe ; la visionneuse ouvre
+   l'écran entier. Le second est plus étroit et descend : la paire se lit
+   comme une page et sa note. */
+.swm-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+.swm-window {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--swm-radius);
+  box-shadow: 0 30px 80px rgb(var(--ink-rgb) / .55);
+}
+.swm-window img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1440 / 1000;
+  object-fit: cover;
+  object-position: top;
+}
+.swm-desk__main { --par-amp: -24px; }
+.swm-desk__side { margin-top: clamp(40px, 8vw, 140px); --par-amp: 50px; }
+.swm-desk__side img { aspect-ratio: 1440 / 1300; }
+
+/* ---------- Côté créateur : le studio ----------
+   Cadre 1472 × 1240, et AUCUNE ROTATION : la révélation en `scatter` remet
+   `rotate` à `none` une fois la pièce posée, donc un angle de repos serait
+   effacé. Le tableau de bord au fond à gauche, le studio de live
+   devant à droite, qui mord sur lui d'environ 200 px de large et 420 de haut.
+   Les amplitudes (-30 et 60) font 180 px de dérive relative au pire, sous le
+   recouvrement : les deux restent en contact tout le long. */
+.swm-studio {
+  position: relative;
+  aspect-ratio: 1472 / 1240;
+}
+.swm-studio img {
+  position: absolute;
+  height: auto;
+  border-radius: var(--swm-radius);
+  box-shadow: 0 30px 80px rgb(var(--ink-rgb) / .6);
+}
+.swm-studio__dash { left: 0;  top: 0;   width: 58%; --par-amp: -30px; --out-y: 50px; }
+.swm-studio__live { right: 0; top: 34%; width: 56%; --par-amp: 60px;  --out-x: 80px; --out-y: 40px; }
+
+/* ---------- La campagne : les visages ----------
+   Des colonnes et non une grille : portraits et carrés mêlés donnent des
+   hauteurs inégales, et c'est ce qui casse l'alignement. Pas de parallaxe
+   propre aux colonnes — `columns` les ferait sauter de l'une à l'autre — mais
+   une petite amplitude par vignette, alternée. */
+.swm-faces {
+  list-style: none;
+  margin-bottom: 0;
+  columns: 5;
+  column-gap: clamp(10px, 1.4vw, 22px);
+}
+.swm-faces li {
+  break-inside: avoid;
+  margin-bottom: clamp(10px, 1.4vw, 22px);
+  --par-amp: 18px;
+}
+.swm-faces li:nth-child(even) { --par-amp: -18px; }
+.swm-faces img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--swm-radius);
+}
+
+/* ---------- L'épilogue ---------- */
+.swm-outro {
+  max-width: 910px;
+  margin-inline: auto;
+  text-align: center;
+  font-size: clamp(18px, 1.59vw, 24px);
+  line-height: 1.45;
+  color: rgb(var(--cream-rgb) / .86);
+}
+
+/* ---------- En mobile ---------- */
+@media (max-width: 900px) {
+  .swm-cover { grid-template-columns: 1fr; }
+  .swm-cover__text { max-width: none; }
+  .swm-fan { width: min(100%, 560px); margin-inline: auto; }
+
+  .swm-head { grid-template-columns: 1fr; align-items: start; }
+
+  .swm-docs { grid-template-columns: 1fr; }
+  .swm-docs__flow { margin-top: 0; }
+
+  .swm-principles__list { grid-template-columns: 1fr 1fr; }
+
+  /* La rangée devient un RAIL qu'on fait glisser : cinq téléphones de 70 px
+     n'auraient plus rien à montrer. La visionneuse distingue déjà un geste
+     d'un clic. */
+  .swm-phones {
+    grid-template-columns: repeat(5, 58vw);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .swm-phones li:nth-child(n) { scroll-snap-align: center; --drop: 0%; --par-amp: 0px; }
+
+  .swm-desk { grid-template-columns: 1fr; }
+  .swm-desk__side { margin-top: 0; }
+
+  .swm-faces { columns: 3; }
+}
+
+@media (max-width: 620px) {
+  .swm { --par-gain: .52; }
+  .swm-facts { grid-template-columns: 1fr; }
+  .swm-stats { grid-template-columns: 1fr; }
+  .swm-stats li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgb(var(--cream-rgb) / .14); margin-top: 20px; }
+  .swm-principles__list { grid-template-columns: 1fr; }
+  .swm-faces { columns: 2; }
 }
