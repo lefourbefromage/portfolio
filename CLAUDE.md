@@ -938,7 +938,7 @@ leur logo : le favicon de la démo (`vpn-free-icon.svg`, sur un disque sombre) e
 marqueur de son logo (`jacquia-icon.svg`, depuis le header de jacquia.com) ; tous les logos sont
 rognés en rond. Il ne reste aucun placeholder sur les pastilles.
 
-**Liens et visuels externes** : Swame ouvre son étude Behance, VPN.free la démo
+**Liens et visuels externes** : Swame ouvre sa maquette Figma (en attendant sa page), VPN.free la démo
 (vpnfree-self.vercel.app) ; son visuel est l'image Open Graph de la démo
 (`assets/home/projects/vpn-free.svg`) : l'image Open Graph de la démo (1200 × 630) en fond,
 assombrie (voile à 72 %), avec le logo blanc vpn.free centré (favicon.svg de la démo, variante sombre), JacquIA (2023) jacquia.com — tous dans un nouvel onglet
@@ -969,7 +969,7 @@ on zoomait.
   de ligne de titre : le logo est dans le visuel, demandé par Vincent. Une carte lit
   `data-name`, `data-image` et `data-tag` sur sa pastille (libellé : « Étude de cas » par défaut
 pour un projet avec page, « À venir » sans, « Prototype » pour VPN.free et TGP Creator,
-« Site en ligne » pour JacquIA et Straceo) ; sans image, un morceau de relief et
+« Site en ligne » pour JacquIA et Straceo, « Figma » pour Swame, dont le lien mène à sa maquette Figma en attendant sa page) ; sans image, un morceau de relief et
   l'initiale ;
 - **au repos**, la carte du dessus est presque droite et les autres dépassent derrière,
   tournées d'un côté puis de l'autre (table `REST` dans le JS) ; **au survol ou au
