@@ -1798,6 +1798,32 @@ du groupement de l'accueil (`swm-*`, `logo-swame-left`) dans
 **La pastille Swame du carnet (étape 2023)** n'a pas été changée par
 l'intégration : elle pointe vers ce que Vincent y a mis.
 
+## Le Playground (`playground.html`)
+
+Une page à part, demandée par Vincent le 15 décembre 2026 : ce qu'il fabrique en dehors
+des missions — Potion, Kaddy, son CodePen, et les tests à venir. **Le lien « Playground »
+est dans la nav du header et du footer des SIX pages** (et donc dans le menu mobile, qui
+clone la nav) ; sur la page elle-même il porte `aria-current="page"` et passe en crème.
+
+- **ce n'est pas une section de l'accueil** : sa tête est la tête commune, SANS numéro, et
+  dans le menu mobile son entrée porte un « + » à la place du numéro d'ordre (règle
+  `a[href$="playground"]`, à la fin du CSS) ;
+- **une carte = un `<li>` de `.play__grid`** — visuel 16:10, nom, une phrase, des puces :
+  le dessin de `.trail__card`, en plus grand. Pour ajouter un test, recopier un bloc. Tous
+  les liens sortent du site (`target="_blank" rel="noopener"`, `aria-label` qui le dit) ;
+- **les visuels sont des captures en 1440 × 900**, prises par Edge sans interface
+  (`msedge --headless=new --screenshot=…`), ramenées à 1120 × 700 en `.webp` dans
+  `assets/playground/`, sources dans son `src/`. **Kaddy est derrière une connexion** :
+  sa capture est celle de la page de connexion, et la carte le dit (« Sur connexion »).
+  **CodePen bloque les captures automatiques** : sa carte porte le placeholder
+  (`.play-card__media--ph`, relief et « </> ») en attendant un visuel de Vincent ;
+- **les textes (titre, chapô, phrases des cartes) sont provisoires**, à valider par lui ;
+- `tools/bump_version.py` connaît la page (`PAGES`).
+
+Les « quatre pages » dont parle le reste de ce fichier (en-tête, footer, voile, mesure
+d'audience, icônes) sont désormais six avec Swame et le Playground : tout ce qui vaut
+pour elles vaut pour lui.
+
 ## Les transitions de page
 
 Entre deux pages, **un panneau d'encre monte du bas, recouvre l'écran en portant un

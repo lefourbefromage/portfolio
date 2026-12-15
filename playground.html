@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playground — Vincent Waldmann</title>
+<meta name="description" content="Le playground de Vincent Waldmann : prototypes, projets personnels et essais d’intégration, en dehors des missions.">
+<link rel="stylesheet" href="css/style.css?v=0.46">
+
+<!-- L'icône du site : voir l'en-tête de `projet-jimizz.html` et CLAUDE.md,
+     « L'icône et l'image de partage ». L'ordre compte, le SVG passe après l'ICO. -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- La carte de partage. URL ABSOLUES, c'est la seule entorse du site à la règle
+     des chemins relatifs : un robot de réseau social ne charge pas la page. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vincent Waldmann">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://vincentw.fr/playground">
+<meta property="og:title" content="Playground — Vincent Waldmann">
+<meta property="og:description" content="Le playground de Vincent Waldmann : prototypes, projets personnels et essais d’intégration, en dehors des missions.">
+<meta property="og:image" content="https://vincentw.fr/social-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Vincent Waldmann, webdesigner &amp; intégrateur : le titre du site posé sur une carte topographique, entouré de stickers Figma, Adobe, HTML et Github.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://vincentw.fr/playground">
+
+<!-- La mesure d'audience, comme sur les autres pages : voir CLAUDE.md. -->
+<script defer src="https://cloud.umami.is/script.js"
+        data-website-id="4deed941-b997-4501-a1a0-e32246f48ac7"
+        data-domains="vincentw.fr"
+        data-exclude-hash="true"></script>
+
+<!-- Le voile de transition, en tête : voir l'en-tête de `js/veil.js`. -->
+<script src="js/veil.js?v=0.46"></script>
+
+<!-- Même amorce de motion que les pages projet. Si tu touches à l'une, touche
+     aux autres. -->
+<script>
+  (function () {
+    var html = document.documentElement;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    html.classList.add('js-motion');
+    setTimeout(function () {
+      if (html.dataset.motion !== 'ready') html.classList.remove('js-motion');
+    }, 2500);
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="./">
+    <span>Waldmann</span>
+    <span>Vincent</span>
+  </a>
+  <nav class="main-nav">
+    <a href="./#a-propos">À propos</a>
+    <a href="./#parcours">Parcours</a>
+    <a href="./#projets">Projets</a>
+    <a href="playground" aria-current="page">Playground</a>
+  </nav>
+  <a href="./#contact" class="btn-contact">
+    Discutons
+    <svg class="btn-contact__arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Ouvrir le menu">
+    <svg class="menu-toggle__icon" viewBox="0 0 24 32" width="20" height="27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18.5 9C18.5 4.8 15.6 2.5 12 2.5 8 2.5 5.5 5.2 5.5 9.5l2.1 15.7c.5 2.8 2 4.3 4.5 4.3 2.7 0 4.5-1.8 4.9-4.5M16.6 10.4 18.5 9"/>
+      <g class="menu-toggle__gate">
+        <path d="M17 25 18.5 9"/>
+        <path d="M17.3 22.2 17.7 17.8" stroke-width="4.4"/>
+      </g>
+    </svg>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     LE PLAYGROUND
+
+     Ce qui n'est pas une mission : prototypes, projets personnels, essais. Une
+     tête de section (la tête commune de l'accueil, sans numéro : ce n'est pas
+     une section de l'accueil), puis une grille de cartes.
+
+     UNE CARTE = UN <li>. Pour ajouter un test, recopie un bloc : le visuel en
+     16:10 (1120 × 700, dans `assets/playground/`, source dans son `src/`), le
+     nom, une phrase, une ou deux puces. Sans visuel, `.play-card__media--ph`
+     pose un morceau de relief et un texte à la place.
+
+     Tous les liens sortent du site : nouvel onglet, `rel="noopener"`, et un
+     `aria-label` qui le dit. Le voile de transition ne les intercepte pas.
+     ========================================================================== -->
+<main class="play">
+  <section class="section play__section" aria-labelledby="play-title">
+    <header class="section__head" data-reveal>
+      <p class="section__eyebrow">Playground</p>
+      <h1 class="section__title" id="play-title">Prototypes, essais et à-côtés</h1>
+      <p class="section__lede">Ce que je fabrique en dehors des missions&nbsp;: des projets personnels, des idées à tester, des bouts de code.</p>
+    </header>
+
+    <ul class="play__grid" data-reveal="group" data-stat="Playground">
+      <li>
+        <a class="play-card" href="https://potion-kka.pages.dev/" target="_blank" rel="noopener"
+           aria-label="Potion, prototype d’un jeu de cartes — ouvre un nouvel onglet">
+          <span class="play-card__media">
+            <img src="assets/playground/potion.webp" alt="" width="1120" height="700" decoding="async">
+          </span>
+          <span class="play-card__body">
+            <span class="play-card__name">Potion</span>
+            <span class="play-card__text">Le prototype en ligne d’un futur jeu de cartes physique&nbsp;: il sert à en tester les variantes avant l’impression.</span>
+            <span class="play-card__tags"><span class="play-card__tag">Prototype</span><span class="play-card__tag">Jeu de cartes</span></span>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="play-card" href="https://kaddy-lake.vercel.app/menu" target="_blank" rel="noopener"
+           aria-label="Kaddy, application de menus et de courses — ouvre un nouvel onglet">
+          <span class="play-card__media">
+            <img src="assets/playground/kaddy.webp" alt="" width="1120" height="700" decoding="async">
+          </span>
+          <span class="play-card__body">
+            <span class="play-card__name">Kaddy</span>
+            <span class="play-card__text">Une application de planification des menus et de gestion des courses, partagée en direct par tout un foyer.</span>
+            <span class="play-card__tags"><span class="play-card__tag">Application</span><span class="play-card__tag">Sur connexion</span></span>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="play-card" href="https://codepen.io/lefourbefromage" target="_blank" rel="noopener"
+           aria-label="Mon profil CodePen — ouvre un nouvel onglet">
+          <!-- Pas de capture : CodePen bloque les captures automatiques. À
+               remplacer par un visuel le jour où Vincent en fournit un. -->
+          <span class="play-card__media play-card__media--ph" aria-hidden="true">&lt;/&gt;</span>
+          <span class="play-card__body">
+            <span class="play-card__name">CodePen</span>
+            <span class="play-card__text">Des essais d’intégration et d’animation, en vrac.</span>
+            <span class="play-card__tags"><span class="play-card__tag">Code</span></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="play-card" href="https://github.com/lefourbefromage" target="_blank" rel="noopener"
+           aria-label="Mon profil GitHub — ouvre un nouvel onglet">
+          <span class="play-card__media">
+            <img src="assets/playground/github.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">
+          </span>
+          <span class="play-card__body">
+            <span class="play-card__name">GitHub</span>
+            <span class="play-card__text">Le code de mes projets personnels, dont celui de ce site.</span>
+            <span class="play-card__tags"><span class="play-card__tag">Code</span></span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="logo" href="./">
+      <span>Waldmann</span>
+      <span>Vincent</span>
+    </a>
+
+    <nav class="site-footer__nav">
+      <a href="./#a-propos">À propos</a>
+      <a href="./#parcours">Parcours</a>
+      <a href="./#projets">Projets</a>
+      <a href="./#contact">Contact</a>
+      <a href="playground" aria-current="page">Playground</a>
+    </nav>
+
+    <nav class="site-footer__nav" aria-label="Réseaux">
+      <a href="https://www.linkedin.com/in/vincent-waldmann-7989b893/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.behance.net/lefourbefromage" target="_blank" rel="noopener">Behance</a>
+      <a href="https://dribbble.com/LeFourbeFromage" target="_blank" rel="noopener">Dribbble</a>
+    </nav>
+
+    <p class="site-footer__note">© 2026 — Designé par un humain.</p>
+  </div>
+</footer>
+
+<script src="js/main.js?v=0.46"></script>
+
+</body>
+</html>

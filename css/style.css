@@ -6548,3 +6548,145 @@ html:has(.viewer[open]) { overflow-y: hidden; }
   .swm-promo__ops { grid-template-columns: 1fr; }
   .swm-ui { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   LE PLAYGROUND (`playground.html`)
+   ==========================================================================
+
+   Une tête de section — la tête commune, sans numéro — puis une grille de
+   cartes. Le dessin des cartes est celui de la pile du carnet de routes
+   (`.trail__card` : visuel 16:10, nom, puces), en plus grand et avec une
+   phrase. Aucune couleur hors palette.
+
+   Les cartes ne portent AUCUNE rotation : la grille est en
+   `data-reveal="group"`, dont l'état révélé remet `rotate` à `none`. */
+.play__section { padding-top: clamp(48px, 8vh, 110px); }
+
+.play__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+  max-width: 1180px;
+  margin: clamp(40px, 6vh, 72px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.play__grid > li { display: flex; }
+
+.play-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgb(var(--cream-rgb) / .14);
+  border-radius: 16px;
+  background: rgb(var(--navy-rgb) / .35);
+  color: var(--cream);
+  text-decoration: none;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.play-card:hover,
+.play-card:focus-visible {
+  border-color: rgb(var(--cream-rgb) / .5);
+  background: rgb(var(--navy-rgb) / .6);
+}
+
+.play-card:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+/* Même cadre que `.trail__card-media` : l'image est posée dedans en absolu,
+   elle ne peut pas le pousser. */
+.play-card__media {
+  position: relative;
+  flex: none;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.play-card__media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: scale .6s var(--ease-out);
+}
+
+.play-card:hover .play-card__media img { scale: 1.03; }
+
+/* Sans visuel : un morceau de relief et un texte — c'est un placeholder. */
+.play-card__media--ph {
+  display: grid;
+  place-items: center;
+  background: var(--navy) url("../assets/home/trail/relief.svg") 0 0 / 420px 420px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 700;
+  color: rgb(var(--cream-rgb) / .55);
+}
+
+.play-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.play-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.play-card__text {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgb(var(--cream-rgb) / .68);
+}
+
+.play-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.play-card__tag {
+  padding: 3px 10px;
+  border: 1px solid rgb(var(--cream-rgb) / .22);
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgb(var(--cream-rgb) / .75);
+}
+
+/* La page où l'on est, dans la nav du header et du footer. */
+.main-nav a[aria-current="page"],
+.site-footer__nav a[aria-current="page"] { color: var(--cream); }
+
+/* Dans le menu mobile, le Playground n'est pas une section de l'accueil : pas
+   de numéro d'ordre, un « + » à la place. */
+.menu-panel__nav a[href$="playground"] { counter-increment: none; }
+.menu-panel__nav a[href$="playground"]::before { content: "+"; }
+
+@media (max-width: 900px) {
+  .play__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .play__grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-card, .play-card__media img { transition: none; }
+  .play-card:hover .play-card__media img { scale: none; }
+}
