@@ -1071,11 +1071,18 @@ remplace pas ça par une `min-height` en `vw`, qui recopierait la géométrie de
 grille en deux endroits.
 
 **Le cadre de référence vaut 780 × 640**, et tout dedans est posé en pourcentage
-de ce cadre — même convention que le hero et le tas de photos. Seul **Beepz** garde
-les `left`/`top`/`width` déduits des tailles relatives des exports, ramenés dans le
-cadre par leur boîte englobante (94 % de remplissage). **J&M et Jimizz ont été
-recomposés à la main**, plus serrés et chevauchés, et leurs pourcentages ne se
-déduisent plus de rien : ce sont des valeurs de maquette.
+de ce cadre — même convention que le hero et le tas de photos. **Les trois
+groupements sont recomposés à la main**, serrés et chevauchés, et leurs pourcentages
+ne se déduisent de rien : ce sont des valeurs de maquette.
+
+**Beepz a été recomposé le 15 décembre 2026**, à la demande de Vincent : la landing
+desktop (le hero de la refonte, `beepz-landing`) au fond en haut à droite, le
+téléphone devant son bord gauche, la photo dessous, la voiture devant à droite.
+**Les bords sont ceux des deux autres groupements** — coins arrondis cuits dans
+l'alpha, aucun cadre : la photo portait un cadre crème de polaroïd à angles droits,
+le seul de la section. Ses sources étant perdues, `tools/build_beepz_home.py` les
+refait depuis les fichiers servis (copiés une fois en `orig-*.png` dans `src/`, pour
+que la passe reste idempotente) ; on enchaîne ensuite `build_projects.py`.
 
 **Serrer un groupe, c'est aussi changer les tailles relatives.** Sur J&M la
 tablette est passée de 1,86 fois la largeur de la photo à 1,43 — c'est ce rapport

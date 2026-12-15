@@ -1841,10 +1841,18 @@ a.pcard:hover { border-color: rgb(var(--cream-rgb) / .28); }
 .pcluster__item--jm-toy    { left: 24.8%; top: 45.9%; width: 32.3%; z-index: 4; --out-x: 10px;  --out-y: -28px; --out-r: -8deg; --out-s: .9;  --d: 210ms; }
 
 /* --- Beepz : l'arrivée par la droite ---
-   La voiture entre par le bord droit ; le téléphone et la photo montent. */
-.pcluster__item--bz-phone { left: 3.0%; top: 5.4%; width: 23.9%; z-index: 1; --rot: -3deg; --out-y: 40px; --d: 0ms; }
-.pcluster__item--bz-photo { left: 21.2%; top: 11.5%; width: 42.6%; z-index: 2; --rot: -2deg; --out-y: 54px; --out-r: -6deg; --d: 90ms; }
-.pcluster__item--bz-car   { left: 46.1%; top: 51.9%; width: 50.9%; z-index: 3; --out-x: 130px; --d: 170ms; }
+   La landing desktop au fond, en haut à droite ; le téléphone devant son bord
+   gauche, la photo sous lui, et la voiture qui entre par la droite au pied de la
+   landing. Quatre plans qui se chevauchent deux à deux, en diagonale du haut
+   droit vers le bas gauche — même lecture que le groupement de Swame.
+
+   Les bords sont ceux des deux autres groupements : coins arrondis cuits dans
+   l'alpha, aucun cadre. La photo a longtemps porté un cadre crème de polaroïd à
+   angles droits, le seul de la section ; tools/build_beepz_home.py le rogne. */
+.pcluster__item--bz-landing { left: 27.0%; top: 6.0%;  width: 68.0%; z-index: 1; --rot: 1.5deg; --out-x: -50px; --out-y: 30px; --out-s: .94; --d: 0ms; }
+.pcluster__item--bz-phone   { left: 6.0%;  top: 12.0%; width: 23.0%; z-index: 2; --rot: -4deg;  --out-x: 60px;  --out-y: 40px; --out-r: 4deg; --d: 80ms; }
+.pcluster__item--bz-photo   { left: 25.0%; top: 47.0%; width: 28.0%; z-index: 3; --rot: -2deg;  --out-y: 60px;  --out-r: -5deg; --out-s: .94; --d: 150ms; }
+.pcluster__item--bz-car     { left: 50.0%; top: 58.0%; width: 46.0%; z-index: 4; --out-x: 130px; --d: 220ms; }
 
 /* --- Swame : l'éventail ---
    Le Creator Studio au fond, et trois cartes au format story qui s'ouvrent
