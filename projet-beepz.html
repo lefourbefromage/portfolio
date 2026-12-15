@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beepz — Vincent Waldmann</title>
 <meta name="description" content="Étude de cas Beepz : place de marché automobile californienne. Un design système, appliqué et éprouvé sur la landing page et les emails.">
-<link rel="stylesheet" href="css/style.css?v=0.44">
+<link rel="stylesheet" href="css/style.css?v=0.45">
 
 <!-- L'ICÔNE DU SITE. Les trois fichiers sont à la RACINE du dépôt et non dans
      `assets/`, qui se range par page : ils n'appartiennent à aucune page, et
@@ -63,7 +63,7 @@
 <!-- LE VOILE DE TRANSITION, en tête et sur les quatre pages : sa moitié
      « arrivée » doit s'exécuter avant le premier rendu, sinon la page apparaît
      un instant à nu avant d'être recouverte. Voir l'en-tête de `js/veil.js`. -->
-<script src="js/veil.js?v=0.44"></script>
+<script src="js/veil.js?v=0.45"></script>
 
 <!-- La motion de la page, en trois lignes et AVANT le premier rendu.
 
@@ -148,11 +148,10 @@
 
       <div class="case-hero__grid">
         <div class="case-hero__text">
-          <!-- « Fiche de course » et non « Étude de cas » : en montagne, la fiche de course
-               décrit une voie — l'approche, les difficultés, le matériel. C'est exactement
-               ce que fait la page, et ça garde l'œil dans le registre du site, comme
-               « L'approche » juste en dessous. -->
-          <p class="case__eyebrow">Fiche de course</p>
+          <!-- « Étude de cas » : le vocabulaire des pages projet est celui du métier
+               (produit, UX, marketing), jamais celui de la montagne — demandé par
+               Vincent. La métaphore reste à l'accueil. -->
+          <p class="case__eyebrow">Étude de cas</p>
           <!-- La marque s'écrit « Beepz » : les capitales sont un effet de titre, elles
                viennent du CSS (`text-transform`) et pas du contenu. -->
           <h1 class="case-hero__title">Beepz</h1>
@@ -203,11 +202,11 @@
   </section>
 
   <!-- ======================================================================
-       L'APPROCHE — le contexte et le problème, avant toute image.
+       LE CONTEXTE — le client et le problème, avant toute image.
        ====================================================================== -->
   <section class="case-section" id="approche">
     <div class="case-head" data-reveal>
-      <p class="case__eyebrow">L’approche</p>
+      <p class="case__eyebrow">Le contexte</p>
       <h2 class="case__title">Ce qu’il y avait en arrivant</h2>
     </div>
 
@@ -280,7 +279,7 @@
       <a class="case-toc__item" href="#onboarding">
         <span class="case-toc__num">03</span>
         <span class="case-toc__label">L’onboarding</span>
-        <span class="case-toc__role">La montée</span>
+        <span class="case-toc__role">L’activation</span>
       </a>
       <a class="case-toc__item" href="#emails">
         <span class="case-toc__num">04</span>
@@ -420,7 +419,7 @@
 
         <p class="versant__stake" data-reveal>
           <span class="versant__stake-label">L’enjeu</span>
-          Rassurer les deux versants de la place de marché <em>en même temps</em>&nbsp;:
+          Rassurer les deux côtés de la place de marché <em>en même temps</em>&nbsp;:
           convaincre l’acheteur que le catalogue est fourni, et le vendeur qu’il y a des
           acheteurs qui l’attendent.
         </p>
@@ -501,7 +500,7 @@
         <div class="versant__head" data-reveal>
           <p class="versant__num">03</p>
           <h2 class="versant__title">L’onboarding</h2>
-          <p class="versant__role">La montée</p>
+          <p class="versant__role">L’activation</p>
         </div>
 
         <p class="versant__stake" data-reveal>
@@ -827,7 +826,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=0.44"></script>
+<script src="js/main.js?v=0.45"></script>
 
 </body>
 </html>

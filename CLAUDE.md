@@ -342,15 +342,23 @@ le reste se vérifie en remplaçant `window.umami.track` par un journal.
 ## Le portfolio PDF
 
 Pour les candidatures qui demandent un PDF : `python3 tools/build_pdf.py` produit
-`tools/pdf/out/Vincent-Waldmann-Portfolio.pdf`, 18 pages A4 paysage, ~7 Mo. **Ce n'est
+`tools/pdf/out/Vincent-Waldmann-Portfolio.pdf`, 19 pages A4 paysage, ~8 Mo. **Ce n'est
 pas une impression du site** — les révélations au scroll et le header collant
 la rendraient inutilisable — mais une page conçue pour ça, `tools/pdf/portfolio.html`,
 avec sa propre feuille (`portfolio.css`) et la palette, les polices et les compositions
 du site. Détails et pièges dans `tools/README.md`.
 
-- **ses textes sont ceux du site, recopiés** : quand un texte change sur une page, il
-  faut le reprendre là-bas aussi. Les seules phrases propres au PDF sont les libellés
-  (« La campagne JacquIA », « Au quotidien, sur les réseaux »…) ;
+- **il a été refait le 15 décembre 2026, PEU DE TEXTE, à la demande de Vincent** : cinq
+  projets dans cet ordre — Beepz, Swame, VPN.free, J&M, Jimizz —, chacun ouvert par le
+  même gabarit (la couverture des études de cas : nom, une phrase, plaques, fiche) et un
+  bouton « Voir l’étude de cas » vers sa page du site, puis des pages d’images. Les
+  phrases gardées sont celles du site, raccourcies ; À propos et le parcours reprennent
+  le profil et les chiffres du **CV** (`cv-fr.pdf`), pas les paragraphes du site ;
+- **VPN.free n’a pas de page sur le site** : ses captures viennent de la démo et vivent
+  dans `tools/pdf/img/`, le seul dossier d’images propre au PDF ;
+- **Straceo n’a pas de page** (seule sa connexion est publique, Vincent l’a fait
+  retirer) et **les quatre mises en scène des sites J&M non plus** — elles sont sous
+  porte NSFW sur le site. Les douze logos de marques restent ;
 - **le PDF ne doit jamais être commité** : il porte l'adresse de contact en clair.
   `tools/pdf/out/` est ignoré, et la source relit l'adresse dans `index.html` à
   l'impression, sans l'écrire ;
@@ -1182,6 +1190,18 @@ seule taille où elles ont besoin de tout leur jus.
 La ligne de sous-titre des cartes (`.pcard__tag`) est le **cinquième usage du
 Garamond italique**, demandé par la maquette.
 
+## Le vocabulaire des pages projet
+
+**PAS DE TERME DE MONTAGNE SUR LES PAGES PROJET**, demandé par Vincent le
+15 décembre 2026 : elles parlent le langage du métier — produit, UX/UI, marketing —
+parce que c'est là que lit un recruteur. L'œil des trois couvertures est donc
+« Étude de cas » (il a été « Fiche de course »), et sur Beepz « L'approche » est
+devenue « Le contexte », « La montée » (le rôle de l'onboarding) « L'activation »,
+« les deux versants de la place de marché » « les deux côtés ». « Parcours » reste :
+c'est le parcours utilisateur. La métaphore de la montagne vit à l'ACCUEIL (carnet
+de routes, ascensions récentes) et seulement là. Les noms de classes (`.topo`,
+`.versant`) ne se lisent pas, ils restent.
+
 ## La page Jacquie & Michel (`projet-jm.html`)
 
 Intégration de la maquette refaite par Vincent (1512 px de large ; le PNG n'est plus sur
@@ -1212,6 +1232,13 @@ par une seule page et le nom mentirait.
 Seuls l'en-tête, le pied, la navigation entre projets (`.case-foot`), les pastilles
 `.case-btn`, le système de révélation, le parallaxe et la visionneuse sont communs aux
 **trois** pages projet.
+
+**LA COUVERTURE DE J&M EST CELLE DE BEEPZ** (`.case-hero`), demandé par Vincent le
+15 décembre 2026 : le panneau `.proj-hero` de la maquette (œil « On dit merci qui ? »
+et liste des compétences) est parti, ses compétences sont dans la case « Livrables »
+de la fiche. Ses trois plaques sont la fresque, le Bitomètre et la bannière JacquIA —
+**aucune pièce sous porte NSFW**, la couverture se lisant avant qu'on ait rien choisi
+de découvrir. `.proj-hero` ne sert plus que Jimizz.
 
 **TOUTES LES SECTIONS DE CE DESSIN PORTENT LE CARRÉ TOPOGRAPHIQUE À GAUCHE**, et c'est une
 consigne. Elles sont quatre : « Douze ans dans la maison » et « Les campagnes marketing »
@@ -1600,28 +1627,112 @@ lancée par Vincent et un développeur, rachetée depuis par **Sheer**. Intégr�
 14 décembre 2026 depuis le fichier Figma **« Swame-Main »** de Vincent.
 
 **UN DESSIN À ELLE, ET C'EST DEMANDÉ** : ni le gabarit `.proj-*` de J&M et Jimizz,
-ni celui de Beepz. Elle ne leur emprunte que des primitives — `.proj-title`,
-`.proj-eyebrow`, `.proj-line` — et les mécanismes communs (révélation,
-parallaxe, visionneuse, `.case-foot`). Tout le reste porte le préfixe `.swm-`.
+ni celui de Beepz. Elle leur emprunte la couverture de Beepz, la tête de section
+de J&M (ci-dessous), des primitives — `.proj-title`, `.proj-eyebrow`,
+`.proj-line` — et les mécanismes communs (révélation, parallaxe, visionneuse,
+`.case-foot`). Tout le reste porte le préfixe `.swm-`.
 
-**LE RÉCIT, CHOISI PAR VINCENT : le lancement ET la refonte.** Couverture (le logo
-en titre, une fiche, un éventail de cinq cartes au format story), puis cinq temps,
-chacun une tête — le titre, son texte DESSOUS, et pas d'œil numéroté : Vincent a
-fait retirer les deux, le texte à droite du titre et les « 05. La campagne » —
-suivie de ce dont elle parle : 01 le lancement et ses chiffres, 02 la refonte (arborescence,
+**LE RÉCIT, CHOISI PAR VINCENT : le lancement ET la refonte.** Couverture, puis cinq temps,
+chacun une tête suivie de ce dont elle parle : 01 le lancement et ses chiffres (bloc RETIRÉ par Vincent le 15 décembre 2026, ses chiffres passés dans l'accroche de la couverture), 02 la refonte (arborescence,
 un des neuf parcours, design system et ses quatre principes en TEXTE), 03 côté
 fan, 04 côté créateur, 05 la campagne ; puis un épilogue sur le rachat.
 
+- **les six têtes de section sont celles de J&M**, demandé par Vincent le
+  15 décembre 2026 : le titre à gauche, le texte à droite, le carré topo
+  derrière — le HTML porte `.proj-block` et `.proj-intro`, les classes mêmes de
+  J&M, et rien n'est recopié en `.swm-`. Le texte garde sa typographie (Inter,
+  plusieurs paragraphes). Elles ont été côte à côte une première fois, et le
+  texte était passé dessous parce que le titre flottait en bas d'un grand vide ;
+  `.proj-intro` cale les deux colonnes en haut, c'est ce qui l'a fait revenir.
+  **Sur Swame seulement, le texte est ensuite CENTRÉ sur la hauteur du titre**
+  (`.swm-head .proj-intro { align-items: center }`), demandé par Vincent ; J&M
+  et Jimizz restent calés en haut.
+  Pas d'œil numéroté (« 05. La campagne ») : Vincent les a fait retirer. Les
+  têtes 03 à 05 sont aussi le `.swm-wrap`, d'où une règle qui recale leur carré
+  sur le bord du cadre ;
+- **AUCUNE LÉGENDE SOUS LES IMAGES**, demandé par Vincent : les plaques
+  (arborescence, parcours, design system) et les visuels de la campagne n'ont
+  plus de `<figcaption>`. Les seules qui restent sont les textes titrés des
+  vidéos côte à côte (`.swm-clip--feature`), qui sont du contenu, pas des
+  légendes ;
+- **le design system est un COLLAGE**, demandé par Vincent : cinq vues de la
+  page « Design System » du Figma (couverture, couleurs, icônes, typographie,
+  bouton), exportées à l'échelle 2 dans `assets/swame/src/ds/` et posées en
+  feuilles qui se chevauchent par `build_ds_collage()` (`DS_PIECES`). Il a
+  remplacé la seule couverture ;
+- **les quatre principes du design system** (section 02) ont été réécrits avec
+  Vincent le 15 décembre 2026 : **Médias, Hiérarchie, Feedback, Accessibilité**
+  (WCAG et RGAA). Le texte de « Médias » est de Vincent. Plus de numéro d'ordre.
+  Chaque carte porte en haut, bord à bord, une **illustration carrée** — un
+  téléphone recadré sur un fond pastel, d'après un exemple donné par Vincent —
+  produite par `build_swame.py`, jamais à la main ; les cadrages sont des
+  nombres du script :
+  - **Médias est une VIDÉO**, demandée par Vincent : trois stories de la même
+    créatrice qui défilent (`build_media_video()`, 4,8 s), la barre de
+    progression qui avance et la photo qui se resserre. L'écran de story est
+    recomposé (`_story_screen`) : le Figma n'en a qu'un, celui de Léa, déjà dans
+    Accessibilité. Les photos et leur cadrage sont dans `STORY_PHOTOS` ;
+  - **Feedback est une VIDÉO**, demandée par Vincent : le like d'une
+    publication, 3 s en boucle, dessinée image par image par
+    `build_like_video()` puis encodée par ffmpeg. **La publication est celle du
+    Figma** (écran `recherche`), découpée et non redessinée — demandé par
+    Vincent ; seule la photo change (une autre de la même série, raccourcie).
+    **Les deux cœurs pleins — le grand sur la photo, centré en largeur, et celui
+    de la ligne d'actions — sont LE PICTO**, demandé par Vincent : le cœur de
+    Lucide, la famille d'icônes de cette ligne, retracé en vecteur
+    (`_heart_mask()`) parce que les 44 px de l'export se pixellisent à 300. Elle passe par la mécanique
+    des autres vidéos de la page (`.swm-motion__video`, bouton pause, rien sans
+    JS ni en mouvement réduit) ; son affiche est l'état « aimé » ;
+  - Accessibilité met le bas du téléphone en haut du carré — la barre
+    d'onglets, ses cibles en pointillé — et la fiche de trois contrôles EN
+    DESSOUS, sur le fond, demandé par Vincent : posée sur l'écran, elle masquait
+    la photo. Les cibles sont en px de l'écran source (`A11Y_TARGETS`) et suivent
+    le cadrage toutes seules.
+
+  Police système pour ce que le script écrit : Inter n'existe ici qu'en woff2.
+
+  **Les textes des cartes disent l'INTENTION, pas le geste** — consigne de
+  Vincent : pourquoi le principe compte, jamais « un cœur qui bouge ». Le texte
+  de « Médias » est le sien.
+- **la couverture est celle de Beepz** (`.case-hero`, ses trois plaques et sa
+  fiche), demandé par Vincent le 15 décembre 2026. Elle a remplacé le
+  logo en titre et l'éventail de cinq portraits : les plaques montrent
+  l'INTERFACE — le profil et le Creator Studio en desktop, rognés en 16:10 par
+  `build_swame.py`, et le fil mobile devant ;
 - **le ton est celui d'une plateforme de créateurs** : la page ne parle pas de
   contenu pour adultes, c'est une consigne. Toutes les images sont soft et
   lifestyle, comme la campagne ;
-- **les chiffres (100K utilisateurs, 5K+ créateurs) viennent du CV** : s'ils
+- **la refonte (02) raconte le chemin de la discovery à la production**, dans
+  quelques termes de PM, sans en abuser — Vincent l'a voulu concis et l'a
+  fait alléger d'une première version qui les empilait ;
+- **« Simplifier le quotidien » est une VIDÉO AVANT / APRÈS**, demandée par
+  Vincent : à gauche un FAUX « avant », fixe, dessiné par `_vis_before()` — il
+  n'a jamais existé ; à droite la vidéo `04-visibilite.webm` rognée sur son
+  téléphone (le panneau s'ouvre, on choisit, il se ferme), montée par ffmpeg
+  dans `build_vis_before_after()`. L'« avant » tient la liste de Vincent, et
+  RIEN DE PLUS : texte du post, fichier en puce, trois boutons de type trop
+  petits, menu de tarification, prix et sa conversion en points (icône de
+  pièce, 1 point = 0,005 €), alerte, Annuler en rouge, Programmer, Publier.
+  **C'est une V1 « pas trop mal », pas une caricature** (Vincent) : dessin
+  propre — champs arrondis, une couleur d'accent — dont le défaut est d'être
+  tout à plat, avec des choix trop petits et deux devises. Une première
+  version en faisait trop (onglets, TVA, six cases, quatre couleurs). La vidéo
+  `motion-visibilite.*` est retirée. Le texte parle de charge cognitive et
+  de frictions, pas du panneau ;
+- **la composition du Creator Studio (04) a TROIS écrans** : le tableau de
+  bord, le live desktop et, demandé par Vincent, le même live en MOBILE, en
+  petit dans le coin libre en haut à droite (`.swm-studio__mobile`, exporté du
+  Figma, page « Livestream », « Live · Mobile · Studio · En direct »). Le cadre
+  (`aspect-ratio: 1472 / 965`) est borné par le bas du tableau de bord : il a
+  laissé 270 px de vide sous les écrans ;
+- **les chiffres (100K utilisateurs, 5K+ créateurs) sont dans l'accroche de la
+  couverture**, le bloc de chiffres ayant été retiré. Ils viennent du CV : s'ils
   changent là-bas, ils changent ici ;
 - **les couleurs de Swame restent dans ses images.** L'orange de la marque n'est
-  nulle part dans le CSS, sauf dans `.swm-ui` (les micro-éléments, ci-dessous) ; le logo est en crème, son point en rose ;
+  nulle part dans le CSS, sauf dans `.swm-ui` (les micro-éléments, ci-dessous) ;
 - **AUCUNE ROTATION sur les pièces d'un `data-reveal="group"`** : l'état révélé
-  remet `rotate` à `none`. L'éventail de la couverture en porte, mais il n'est
-  pas révélé — il joue une animation de chargement (`swm-card-in`) ;
+  remet `rotate` à `none`. Les plaques de la couverture en portent, mais elles
+  ne sont pas révélées — elles jouent l'animation de chargement de Beepz ;
 - **les visuels de promo** (affiche des Swame Awards, profil des réseaux et sa
   variante d'Halloween, un concours, la vignette de « Let's Play ») viennent de
   la page « Campaign Visual » du Figma, sources dans `assets/swame/src/promo/`.
@@ -1651,13 +1762,18 @@ fan, 04 côté créateur, 05 la campagne ; puis un épilogue sur le rachat.
     (`--ui-*`) sont confinés à `.swm-ui` ; rien d'autre ne doit les lire ;
 - **cinq vidéos de micro-interactions SEMÉES dans la page**, chacune près de
   ce qu'elle montre — demandé par Vincent, qui les voulait « par ci par là »
-  plutôt qu'en grille : la barre en verre sous les principes (02), le
+  plutôt qu'en grille : l’effet LiquidGlass sous les principes (02, son texte parle de la tendance, pas de la barre), le
   déblocage SANS LÉGENDE à la place du lecteur de stories desktop, que Vincent
   a fait retirer, puis la demande privée (03), la visibilité d'un post après le
-  studio (04), et le virement CENTRÉ sous les deux écrans du studio, son texte
-  dessous (`.swm-clip--center`) — demandé par Vincent, pour dire l'importance
-  du paiement pour un créateur. Les trois blocs `.swm-clip--feature` (vidéo et texte côte à
-  côte) alternent de côté : la vidéo à gauche en 02 et 04, à droite en 03. Fournies
+  studio (04), et le virement juste avant elle. **Ces deux derniers
+  alternent** — virement texte à gauche (`--reverse`), visibilité texte à
+  droite —, demandé par Vincent ; le virement a d'abord été centré, son texte
+  dessous (`.swm-clip--center`, qui reste dans le CSS). Les quatre blocs
+  `.swm-clip--feature` (vidéo et texte côte à côte) alternent de côté : la
+  vidéo à gauche en 02, à droite en 03, puis à droite et à gauche en 04. **Ils
+  tiennent dans la colonne des têtes** (`--proj-col`, 1288 px) et non dans tout
+  le cadre : à pleine largeur leur texte partait 66 px plus à gauche que les
+  titres, et Vincent les voyait décentrés. Fournies
   par Vincent en .webm, elles sont servies en **MP4 seul** — deux fois plus
   léger que le .webm, lisible
   partout — avec une affiche .webp, par `build_swame.py` (ffmpeg requis).
@@ -1668,8 +1784,8 @@ fan, 04 côté créateur, 05 la campagne ; puis un épilogue sur le rachat.
   visionneuse ne les ouvre pas : elle ne connaît que les images ;
 - **la section 05 finissait sur un mur de dix portraits de créateurs**, des
   visages de maquette générés par IA. **Vincent l'a fait retirer** : la campagne
-  s'arrête aux visuels de promo. Ces visages restent dans les écrans et dans
-  l'éventail de la couverture, où ils jouent les utilisateurs de l'interface.
+  s'arrête aux visuels de promo. Ces visages restent dans les écrans, où ils
+  jouent les utilisateurs de l'interface.
 
 **Les `.webp` sortent de `tools/build_swame.py`**, qui lit `assets/swame/src/`
 (écrans exportés en 2x par le connecteur Figma, photos de maquette en 1024 px).

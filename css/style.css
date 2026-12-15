@@ -2434,10 +2434,9 @@ a.contact__mail:hover { border-bottom-color: var(--pink); }
 }
 
 /* La même couverture, mais sans plaques : une seule colonne, et le texte gardé
-   à une largeur de lecture au lieu de s'étaler sur les 1512 px du cadre. C'est
-   l'état de `projet-jm.html` tant que ses visuels n'existent pas — retire le
-   modificateur dans le HTML le jour où les trois plaques arrivent, il n'y a rien
-   d'autre à défaire. */
+   à une largeur de lecture au lieu de s'étaler sur les 1512 px du cadre. Plus
+   aucune page ne s'en sert ; il reste pour une page projet qui n'aurait pas
+   encore ses visuels. */
 .case-hero__grid--solo { grid-template-columns: minmax(0, 1fr); }
 .case-hero__grid--solo .case-hero__text { max-width: 62ch; }
 
@@ -2463,6 +2462,23 @@ a.contact__mail:hover { border-bottom-color: var(--pink); }
 .plate--car  { z-index: 1; left:  0%; top:  4%; width: 56%; --rot: -4deg; }
 .plate--weekly { z-index: 2; left: 6%; top: 63%; width: 78%; --rot: -3deg; }
 .plate--app  { z-index: 3; left: 50%; top:  0%; width: 44%; --rot:  3deg; }
+
+/* Les mêmes trois plaques sur les pages Swame et J&M, qui ont repris cette
+   couverture. Même cadre de 620 × 500, mêmes règles : la pièce du fond à gauche,
+   la seconde en dessous, la plus petite devant à droite. Les hauteurs se
+   déduisent des rapports des fichiers — 16:10 pour les deux vues desktop de
+   Swame, 0,46 pour son mobile. */
+.plate--swm-desk   { z-index: 1; left:  0%; top:  6%; width: 70%; --rot: -4deg; }
+.plate--swm-studio { z-index: 2; left: 10%; top: 54%; width: 54%; --rot: -2deg; }
+.plate--swm-mobile { z-index: 3; left: 66%; top:  2%; width: 29%; --rot:  4deg;
+                     border-radius: clamp(14px, 1.6vw, 24px); }
+
+/* J&M : la fresque des vingt ans au fond, le Bitomètre dessous, la bannière
+   JacquIA devant. Trois pièces de la page, aucune sous porte NSFW : la
+   couverture se lit avant qu'on ait choisi de rien découvrir. */
+.plate--jm-frise   { z-index: 1; left:  0%; top:  8%; width: 62%; --rot: -4deg; }
+.plate--jm-bito    { z-index: 2; left:  8%; top: 52%; width: 50%; --rot: -2deg; }
+.plate--jm-jacquia { z-index: 3; left: 40%; top:  0%; width: 60%; --rot:  3deg; }
 
 .case-hero__title {
   font-family: var(--font-display);
@@ -4242,9 +4258,9 @@ a.case-foot__next:hover { color: var(--cream); }
    Un peu plus long qu'un bloc de texte : ce sont des images, elles arrivent de
    plus loin. */
 .js-motion .plate { animation-duration: .62s; }
-.js-motion .plate--car  { animation-delay: 140ms; }
-.js-motion .plate--life { animation-delay: 210ms; }
-.js-motion .plate--app  { animation-delay: 280ms; }
+.js-motion :is(.plate--car, .plate--swm-desk, .plate--jm-frise)        { animation-delay: 140ms; }
+.js-motion :is(.plate--weekly, .plate--swm-studio, .plate--jm-bito)    { animation-delay: 210ms; }
+.js-motion :is(.plate--app, .plate--swm-mobile, .plate--jm-jacquia)    { animation-delay: 280ms; }
 
 .js-motion .topo { animation-delay: 350ms; }
 
@@ -5705,124 +5721,35 @@ html:has(.viewer[open]) { overflow-y: hidden; }
   box-sizing: border-box;
 }
 
-/* ---------- La couverture ---------- */
-.swm-cover {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 72px);
-  padding-top: clamp(32px, 4vw, 64px);
-}
-
-.swm-cover__text { max-width: 520px; }
-
-/* Le logo EST le titre de couverture, donc il sort du barème comme les deux
-   autres titres de couverture du site. Sa largeur tient sa taille. */
-.swm-logo {
-  margin: 6px 0 clamp(22px, 2.4vw, 36px);
-  width: clamp(200px, 26vw, 400px);
-  line-height: 0;
-  color: var(--cream);
-}
-.swm-logo svg { width: 100%; height: auto; }
-/* Le point du « a » prend la touche rose du site : c'est là que la marque met
-   son orange, et c'est le seul endroit où la page s'en souvient. */
-.swm-logo__dot { fill: var(--pink); }
-
-.swm-logo .visually-hidden {
-  position: absolute;
-  width: 1px; height: 1px;
-  margin: -1px; padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.swm-cover__intro {
-  margin: 0;
-  font-size: clamp(16px, 1.32vw, 20px);
-  line-height: 1.5;
-  color: rgb(var(--cream-rgb) / .86);
-}
-
-/* La fiche : quatre lignes en deux colonnes, séparées par un filet. */
-.swm-facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px 28px;
-  margin: clamp(28px, 3vw, 44px) 0 0;
-  padding-top: clamp(20px, 2vw, 28px);
-  border-top: 1px solid rgb(var(--cream-rgb) / .14);
-}
-.swm-facts dt {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 17px;
-  color: var(--pink);
-}
-.swm-facts dd {
-  margin: 4px 0 0;
-  font-size: 15px;
-  line-height: 1.4;
-  color: rgb(var(--cream-rgb) / .8);
-}
-
-/* L'ÉVENTAIL : cinq cartes au format story, posées en pourcentage d'un cadre
-   de 760 × 600, l'écran de story au centre et devant. Comme partout sur le
-   site, la rotation vit dans `--rot` et jamais dans un `transform` — le
-   parallaxe, s'il venait un jour, écrirait dans `transform`. */
-.swm-fan {
-  position: relative;
-  aspect-ratio: 760 / 600;
-}
-
-.swm-fan__card {
-  position: absolute;
-  height: auto;
-  border-radius: var(--swm-radius);
-  rotate: var(--rot, 0deg);
-  box-shadow: 0 24px 60px rgb(var(--ink-rgb) / .6);
-}
-
-.swm-fan__card--1 { left: 1%;    top: 21%; width: 23%; --rot: -13deg; --in-x: 120%; }
-.swm-fan__card--2 { left: 17.5%; top: 9%;  width: 24%; --rot: -6deg;  --in-x: 70%; }
-.swm-fan__card--4 { left: 58.5%; top: 9%;  width: 24%; --rot: 6deg;   --in-x: -70%; }
-.swm-fan__card--5 { left: 76%;   top: 21%; width: 23%; --rot: 13deg;  --in-x: -120%; }
-/* L'écran du centre est plus haut que les photos (9:19,5 contre 9:16), donc
-   un peu plus étroit pour ne pas dominer : il doit lire comme la carte du
-   dessus d'un même paquet. */
-.swm-fan__card--3 {
-  left: 36.5%; top: 0; width: 27%;
-  border-radius: clamp(18px, 2vw, 32px);
-  --in-x: 0%;
-}
-
-/* Le paquet s'ouvre au chargement : chaque carte part du centre, droite, et
-   gagne sa place et son angle. Sous `.js-motion` seulement — sans JS et en
-   mouvement réduit, l'éventail est posé d'emblée. */
-@keyframes swm-card-in {
-  from { opacity: 0; translate: var(--in-x, 0) 8%; rotate: 0deg; }
-}
-.js-motion .swm-fan__card {
-  animation: swm-card-in .9s var(--ease-out) backwards;
-}
-.js-motion .swm-fan__card--3 { animation-delay: 120ms; }
-.js-motion .swm-fan__card--2,
-.js-motion .swm-fan__card--4 { animation-delay: 240ms; }
-.js-motion .swm-fan__card--1,
-.js-motion .swm-fan__card--5 { animation-delay: 330ms; }
-
 /* ---------- Les têtes de section ----------
-   Le titre, puis son texte DESSOUS, dans une colonne de lecture. Ils ont été
-   côte à côte, le texte à droite : dès qu'il dépassait la hauteur du titre, il
-   montait au-dessus de lui et le titre flottait en bas d'un grand vide —
-   Vincent l'a fait passer dessous. Les œils numérotés (« 05. La campagne »)
-   ont été retirés dans le même mouvement, à sa demande. */
-.swm-head {
-  display: grid;
-  gap: clamp(16px, 1.8vw, 28px);
+   LA MISE EN PAGE DE J&M, demandée par Vincent le 15 décembre 2026 : le titre
+   à gauche, le texte à droite, le carré topo derrière. Rien n'est recopié — le
+   HTML porte `.proj-block` (l'hôte du carré) et `.proj-intro` (la grille de
+   536fr / 680fr dans la colonne de 1288), les classes mêmes de J&M.
+
+   Elles ont été côte à côte une première fois, et Vincent avait fait passer le
+   texte dessous : le titre flottait alors en bas d'un grand vide dès que le
+   texte le dépassait. `.proj-intro` cale les deux colonnes EN HAUT, ce qui règle
+   ce défaut — c'est pour ça que la mise en page est revenue. Le texte garde sa
+   typographie à elle (Inter, plusieurs paragraphes), seule la grille change.
+   Les œils numérotés (« 05. La campagne »), eux, restent retirés. */
+.swm { --proj-col: min(1288px, 100%); }
+
+/* Les têtes 03 à 05 sont AUSSI le `.swm-wrap` (leur section est pleine largeur,
+   pour le rail de téléphones et la composition du studio) : leur boîte inclut
+   la marge du cadre, que `left: 0` et le `%` du carré compteraient. On la
+   retire des deux, pour que le carré tombe au même endroit que sur 01 à 02. */
+.swm-wrap.swm-head > .proj-block__topo {
+  --pad: clamp(14px, 2.6vw, 40px);
+  left: var(--pad);
+  width: clamp(190px, calc((100% - 2 * var(--pad)) * .2317), 341px);
 }
-.swm-head__text { max-width: 760px; }
+
+
+/* Le texte se CENTRE sur la hauteur du titre, demandé par Vincent : calé en
+   haut, il laissait un vide sous lui en face des trois lignes du titre. J&M
+   et Jimizz restent calés en haut. */
+.swm-head .proj-intro { align-items: center; }
 
 .swm-head__text p {
   margin: 0;
@@ -5834,40 +5761,6 @@ html:has(.viewer[open]) { overflow-y: hidden; }
 
 /* Ce qui suit une tête s'en écarte d'un pas plus court que celui des temps. */
 .swm-head + * { margin-top: clamp(40px, 5vw, 80px); }
-
-/* ---------- Les chiffres ---------- */
-.swm-stats {
-  list-style: none;
-  margin-bottom: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid rgb(var(--cream-rgb) / .14);
-}
-.swm-stats li {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: clamp(20px, 2.4vw, 36px) clamp(12px, 2vw, 32px) 0 0;
-}
-.swm-stats li + li {
-  padding-left: clamp(12px, 2vw, 32px);
-  border-left: 1px solid rgb(var(--cream-rgb) / .14);
-}
-/* Au plafond des titres, 50 px : un chiffre est un titre, et le barème du
-   site ne connaît que deux exceptions, les deux titres de couverture. */
-.swm-stats strong {
-  font-family: var(--font-display);
-  font-size: clamp(32px, 3.31vw, 50px);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--cream);
-}
-.swm-stats span {
-  font-size: clamp(15px, 1.19vw, 18px);
-  line-height: 1.4;
-  color: rgb(var(--cream-rgb) / .66);
-}
 
 /* ---------- Les plaques ----------
    Une pièce de travail posée sur la page : arrondi, ombre, légende dessous.
@@ -5916,24 +5809,37 @@ html:has(.viewer[open]) { overflow-y: hidden; }
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.6vw, 24px);
-  counter-reset: swm-p;
 }
+/* L'illustration occupe le haut de la carte, bord à bord : elle sort du
+   padding par une marge négative du même nombre, et l'arrondi de la carte la
+   rogne (`overflow: hidden`). Plus de numéro d'ordre : Vincent les a retirés. */
 .swm-principles__list li {
+  --pad: clamp(18px, 1.8vw, 26px);
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: clamp(18px, 1.8vw, 26px);
+  padding: var(--pad);
+  overflow: hidden;
   border: 1px solid rgb(var(--cream-rgb) / .12);
   border-radius: var(--swm-radius);
   background: rgb(var(--navy-rgb) / .45);
-  counter-increment: swm-p;
 }
-.swm-principles__list li::before {
-  content: "0" counter(swm-p) ".";
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 17px;
-  color: var(--green);
+.swm-principles__list > li > img,
+.swm-principles__media {
+  display: block;
+  width: calc(100% + 2 * var(--pad));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 8px;
+}
+/* La carte Feedback porte une VIDÉO (le like) : la boîte du média prend la
+   place de l'image, et la vidéo y perd l'habillage des grandes vidéos de la
+   page — ni 4:3, ni arrondi propre, ni ombre : c'est la carte qui cadre. */
+.swm-principles__media .swm-motion__video {
+  aspect-ratio: 1;
+  border-radius: 0;
+  box-shadow: none;
 }
 .swm-principles__list strong {
   font-family: var(--font-display);
@@ -6017,9 +5923,13 @@ html:has(.viewer[open]) { overflow-y: hidden; }
    devant à droite, qui mord sur lui d'environ 200 px de large et 420 de haut.
    Les amplitudes (-30 et 60) font 180 px de dérive relative au pire, sous le
    recouvrement : les deux restent en contact tout le long. */
+/* Le cadre est BORNÉ PAR SES ÉCRANS : le bas du tableau de bord tombe à 65 % de
+   sa largeur, d'où 1472 / 965. Il a fait 1472 / 1240, et laissait 270 px de
+   vide sous les écrans, avant même la marge du bloc suivant. Si tu bouges ou
+   agrandis un écran, recalcule-le. */
 .swm-studio {
   position: relative;
-  aspect-ratio: 1472 / 1240;
+  aspect-ratio: 1472 / 965;
 }
 .swm-studio img {
   position: absolute;
@@ -6028,7 +5938,17 @@ html:has(.viewer[open]) { overflow-y: hidden; }
   box-shadow: 0 30px 80px rgb(var(--ink-rgb) / .6);
 }
 .swm-studio__dash { left: 0;  top: 0;   width: 58%; --par-amp: -30px; --out-y: 50px; }
-.swm-studio__live { right: 0; top: 34%; width: 56%; --par-amp: 60px;  --out-x: 80px; --out-y: 40px; }
+.swm-studio__live { right: 0; top: 43.7%; width: 56%; --par-amp: 60px;  --out-x: 80px; --out-y: 40px; }
+/* Le live sur mobile, en petit dans le coin libre au-dessus du live desktop,
+   et mordant sur lui : c'est le même direct, vu depuis le téléphone. Devant
+   les deux autres, donc le plus rapide ; 50 px d'écart d'amplitude avec le
+   live pour ~110 px de recouvrement, sous la limite de la double dérive. */
+.swm-studio .swm-studio__mobile {     /* passe devant `.swm-studio img` */
+  right: 4%; top: 2%; width: 17%;
+  z-index: 1;
+  border-radius: clamp(14px, 1.8vw, 26px);
+  --par-amp: 110px; --out-x: 60px; --out-y: -40px;
+}
 
 /* ---------- Les micro-éléments ----------
    Six composants du design system de Swame, reconstruits en vrais contrôles.
@@ -6469,6 +6389,18 @@ html:has(.viewer[open]) { overflow-y: hidden; }
   align-items: center;
   margin-top: clamp(56px, 7vw, 110px);
 }
+/* Les blocs côte à côte tiennent dans LA COLONNE des têtes de section
+   (`--proj-col`, 1288 px) et non dans tout le cadre : sans ça le texte partait
+   du bord de la page, 66 px plus à gauche que les titres, et la paire ne
+   semblait pas centrée. Ceux qui sont aussi `.swm-wrap` gardent leur marge
+   intérieure en mobile, d'où la seconde règle. */
+.swm-clip--feature {
+  max-width: var(--proj-col);
+  margin-inline: auto;        /* `.swm-clip { margin: 0 }` l'annulerait */
+}
+.swm-wrap.swm-clip--feature {
+  max-width: calc(var(--proj-col) + 2 * clamp(14px, 2.6vw, 40px));
+}
 /* Une vidéo CENTRÉE, son texte dessous et centré lui aussi : pour une vidéo
    d'écran d'ordinateur, trop large pour partager une ligne avec un texte. */
 .swm-clip--center {
@@ -6584,11 +6516,6 @@ html:has(.viewer[open]) { overflow-y: hidden; }
 
 /* ---------- En mobile ---------- */
 @media (max-width: 900px) {
-  .swm-cover { grid-template-columns: 1fr; }
-  .swm-cover__text { max-width: none; }
-  .swm-fan { width: min(100%, 560px); margin-inline: auto; }
-
-
   .swm-docs { grid-template-columns: 1fr; }
   .swm-docs__flow { margin-top: 0; }
 
@@ -6617,9 +6544,6 @@ html:has(.viewer[open]) { overflow-y: hidden; }
 
 @media (max-width: 620px) {
   .swm { --par-gain: .52; }
-  .swm-facts { grid-template-columns: 1fr; }
-  .swm-stats { grid-template-columns: 1fr; }
-  .swm-stats li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgb(var(--cream-rgb) / .14); margin-top: 20px; }
   .swm-principles__list { grid-template-columns: 1fr; }
   .swm-promo__ops { grid-template-columns: 1fr; }
   .swm-ui { grid-template-columns: 1fr; }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jacquie &amp; Michel — Vincent Waldmann</title>
 <meta name="description" content="Douze ans en interne chez Jacquie &amp; Michel : les sites de la marque, ses campagnes et les visuels des réseaux sociaux.">
-<link rel="stylesheet" href="css/style.css?v=0.44">
+<link rel="stylesheet" href="css/style.css?v=0.45">
 
 <!-- L'ICÔNE DU SITE. Les trois fichiers sont à la RACINE du dépôt et non dans
      `assets/`, qui se range par page : ils n'appartiennent à aucune page, et
@@ -63,7 +63,7 @@
 <!-- LE VOILE DE TRANSITION, en tête et sur les quatre pages : sa moitié
      « arrivée » doit s'exécuter avant le premier rendu, sinon la page apparaît
      un instant à nu avant d'être recouverte. Voir l'en-tête de `js/veil.js`. -->
-<script src="js/veil.js?v=0.44"></script>
+<script src="js/veil.js?v=0.45"></script>
 
 <!-- Même amorce de motion que `projet-beepz.html`, et pour les mêmes raisons :
      la classe est posée AVANT le premier rendu, elle n'est pas posée du tout en
@@ -156,23 +156,32 @@
      ========================================================================== -->
 <main class="proj jm">
 
-  <!-- ---------------- LA COUVERTURE ---------------- -->
-  <!-- Pas de `data-reveal` ici : la couverture est visible au chargement, donc
-       elle joue une ANIMATION et non une transition au scroll — voir
-       `@keyframes proj-panel-in`. -->
-  <div class="proj-wrap">
-    <section class="proj-hero">
-      <span class="proj-hero__relief" aria-hidden="true"></span>
+  <!-- ---------------- LA COUVERTURE ----------------
+       La même que celle de Beepz, à la demande de Vincent : elle a remplacé le
+       panneau `.proj-hero` de la maquette (œil « On dit merci qui ? » et liste
+       des compétences, reprises ici dans la fiche). Les trois plaques sont des
+       pièces de la page, et aucune n'est sous porte NSFW. -->
+  <section class="case-hero">
+    <div class="case-hero__sky" aria-hidden="true">
+      <span class="case-hero__relief"></span>
+      <img class="case-hero__topo case-hero__topo--left" src="assets/home/about/topo-square-left.svg" alt="" decoding="async">
+      <img class="case-hero__topo case-hero__topo--right" src="assets/home/about/topo-square-right.svg" alt="" decoding="async">
+    </div>
 
-      <div class="proj-hero__grid">
-        <p class="proj-eyebrow proj-hero__eyebrow">On dit merci qui&nbsp;?</p>
+    <div class="case-hero__inner">
+      <a class="case-back" href="./#projets">
+        <svg class="case-back__arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" focusable="false">
+          <path d="M9 5H1M5 1L1 5L5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Tous les projets
+      </a>
 
-        <div class="proj-hero__text">
-          <!-- `.proj-line` est le CACHE, le span dedans est ce qui monte : un élément ne
-               peut pas se rogner lui-même et glisser en même temps. Les lignes sont
-               découpées à la main — sans JS, le titre s'affiche simplement d'un bloc. -->
-          <h1 class="proj-title proj-hero__title"><span class="proj-line"><span>Jacquie &amp; Michel</span></span></h1>
-          <p class="proj-text proj-hero__intro">
+      <div class="case-hero__grid">
+        <div class="case-hero__text">
+          <p class="case__eyebrow">Étude de cas</p>
+          <h1 class="case-hero__title">Jacquie &amp; Michel</h1>
+
+          <p class="case-hero__claim">
             J&amp;M est une marque française de contenu pour adultes fondée en
             1999, devenue l’un des sites X les plus populaires du pays grâce à son
             positionnement «&nbsp;amateur&nbsp;» et une stratégie marketing très
@@ -181,20 +190,36 @@
           </p>
         </div>
 
-        <!-- Les compétences, et pas une fiche de course : la version précédente
-             de cette page portait un tableau « Années / Durée / Contexte /
-             Rôles ». La maquette n'en garde que ce qu'on cherche vraiment ici. -->
-        <div class="proj-hero__skills">
-          <h2 class="proj-hero__skills-title">Skills</h2>
-          <ul class="proj-hero__skills-list">
-            <li>UI/UX</li>
-            <li>Intégration</li>
-            <li>Graphisme</li>
-          </ul>
+        <div class="case-hero__plates" data-viewer="Jacquie &amp; Michel en trois vues">
+          <img class="plate plate--jm-frise" src="assets/jm/frise/vingt-ans.webp" width="3022" height="1909" decoding="async"
+               alt="La fresque des vingt ans de Jacquie &amp; Michel : une frise chronologique illustrée, d’année en année.">
+          <img class="plate plate--jm-bito" src="assets/jm/campagnes/bitometre.webp" width="631" height="426" decoding="async"
+               alt="Le Bitomètre, une règle humoristique vendue sur la boutique Jacquie &amp; Michel : « La règle qui va clore les débats ».">
+          <img class="plate plate--jm-jacquia" src="assets/jm/jacquia/banner.webp" width="2918" height="1472" decoding="async"
+               alt="La bannière de JacquIA : « Devenez la voix-off de Jacquie &amp; Michel », avec le bouton pour lancer le test.">
         </div>
       </div>
-    </section>
-  </div>
+
+      <dl class="topo">
+        <div class="topo__cell">
+          <dt class="topo__term">Années</dt>
+          <dd class="topo__value">2013 – 2023</dd>
+        </div>
+        <div class="topo__cell">
+          <dt class="topo__term">Rôle</dt>
+          <dd class="topo__value">Lead Web Designer</dd>
+        </div>
+        <div class="topo__cell">
+          <dt class="topo__term">Lieu</dt>
+          <dd class="topo__value">Paris &amp; Pau</dd>
+        </div>
+        <div class="topo__cell topo__cell--wide">
+          <dt class="topo__term">Livrables</dt>
+          <dd class="topo__value">UI/UX<span class="topo__dot">·</span>Intégration<span class="topo__dot">·</span>Graphisme</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
 
   <!-- ---------------- LA BANDE PHOTOGRAPHIQUE ----------------
        Décorative : `alt=""`, donc la visionneuse ne l'ouvrira pas (son filtre
@@ -585,7 +610,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=0.44"></script>
+<script src="js/main.js?v=0.45"></script>
 
 </body>
 </html>
