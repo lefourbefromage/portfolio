@@ -170,10 +170,15 @@ def build_scenes() -> None:
 # de fichier les couvrent en densité 2 ; avec un encodage avec perte, c'est ce
 # qui ramène 1,3 Mo à quelques centaines de Ko.
 PARCOURS_W = 220
+#
+# Planifier et Cuisiner ont été remplacés le 20 décembre 2026 par deux
+# illustrations FIXES fournies par Vincent (l'ardoise du menu, le saladier) : une
+# source d'une seule image passe par le même chemin, et sort deux fichiers
+# identiques — l'« animé » et le fixe —, si bien que le HTML n'a pas bougé.
 PARCOURS = [
-    ("connexion-planifier-anime.webp", "planifier"),
+    ("connexion-planifier-v2.webp", "planifier"),
     ("connexion-simplifier-anime.webp", "acheter"),
-    ("connexion-cuisiner-anime.webp", "cuisiner"),
+    ("connexion-cuisiner-v2.webp", "cuisiner"),
 ]
 
 
@@ -195,7 +200,7 @@ def build_parcours() -> None:
         out = OUT / "parcours" / f"{name}.webp"
         out.parent.mkdir(parents=True, exist_ok=True)
         frames[0].save(out, "WEBP", save_all=True, append_images=frames[1:], duration=durations,
-                       loop=0, quality=72, method=4)
+                       loop=0, quality=72 if len(frames) > 1 else 84, method=4)
         fixe = OUT / "parcours" / f"{name}-fixe.webp"
         frames[0].save(fixe, "WEBP", quality=84, method=6)
         print(f"parcours/{name}.webp  {w}x{h} x{len(frames)}  {out.stat().st_size // 1024} Ko"

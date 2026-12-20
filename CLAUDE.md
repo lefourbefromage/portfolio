@@ -1822,8 +1822,10 @@ Tout porte le préfixe `.kdy-`.
   3.3, les rayons. Les quatre passages « à compléter » portent la pastille `.todo` ;
 - **sept scènes de la mascotte**, générées sur les prompts de cette intégration, dans
   `assets/kaddy/scenes/` ; le fond blanc est détouré par `build_kaddy.py` ;
-- **le parcours de la planche 01 joue les trois illustrations animées de l'app** (WebP
-  animés, 220 px, `assets/kaddy/parcours/`), et leur première image sous mouvement réduit ;
+- **le parcours de la planche 01 joue les trois illustrations de l'app** (WebP, 220 px,
+  `assets/kaddy/parcours/`), et leur première image sous mouvement réduit. **Planifier
+  (l'ardoise) et Cuisiner (le saladier) sont FIXES depuis le 20 décembre 2026**, fournies
+  par Vincent ; seul Acheter reste animé. Mêmes fichiers dans la scène de connexion ;
 - **la planche « Des animations qui expliquent »** rejoue quatre interactions de l'app en
   HTML et CSS (glisser une recette, la fête de fin de courses, le panneau de connexion, le
   bouton Partager) : chaque scène est un cadre 16:10 en `cqw`, le JS (IIFE « Les
