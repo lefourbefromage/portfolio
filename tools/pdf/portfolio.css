@@ -407,74 +407,80 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   inset: 0;
   z-index: -1;
 }
+/* LA CARTE. Le cadrage tient en trois nombres : le coin haut-gauche de la
+   fenêtre dans la carte de 7200 unités (`--map-x`, `--map-y`) et l'échelle
+   (`--map-s`). Le script en déduit le viewBox et la place des repères ; le
+   relief se cale dessus — la tuile du site fait 1400 unités, et son origine
+   est celle de la carte, donc le terrain tombe sous le tracé comme en ligne. */
+.trail-page {
+  --map-x: 1634;
+  --map-y: 3140;
+  --map-s: .4;
+}
 .trail-page .page__bg {
   background:
     linear-gradient(163deg, rgb(var(--navy-rgb) / .88), rgb(var(--ink-rgb) / .2) 70%),
-    url("../../assets/home/trail/relief.svg") 0 0 / 700px;
+    url("../../assets/home/trail/relief.svg")
+      calc(var(--map-x) * var(--map-s) * -1px) calc(var(--map-y) * var(--map-s) * -1px)
+      / calc(1400px * var(--map-s));
 }
-.trail-line {
+.map {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 268px;
-  height: 120px;
-  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
 }
-.trail-line path {
-  fill: none;
-  stroke: rgb(var(--cream-rgb) / .45);
-  stroke-width: 2;
-  stroke-dasharray: 2 9;
-  stroke-linecap: round;
-}
-.stops {
-  position: absolute;
-  left: var(--pad-x);
-  right: var(--pad-x);
-  top: 300px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 26px;
-}
-.stop { position: relative; padding-top: 58px; }
+/* Les deux traits du site : le chemin entier en crème, la partie parcourue en vert. */
+.map path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map__track { stroke: rgb(var(--cream-rgb) / .42); stroke-width: 2; }
+.map__done { stroke: var(--green); stroke-width: 4; }
+
+/* Une étape est un POINT de la carte : le repère s'y centre, la fiche se pose
+   à côté, du côté que dit `data-side`. */
+.stop { position: absolute; width: 0; height: 0; }
 .stop__pin {
   position: absolute;
-  top: var(--y, 0);
-  left: 0;
-  width: 18px;
-  height: 18px;
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
+  border: 2.5px solid var(--cream);
   background: var(--green);
-  box-shadow: 0 0 0 4px rgb(var(--ink-rgb) / .9), 0 0 0 5px rgb(var(--cream-rgb) / .35);
 }
-.stop--now .stop__pin { box-shadow: 0 0 0 4px rgb(var(--ink-rgb) / .9), 0 0 0 5px var(--green), 0 0 0 13px rgb(79 145 79 / .25); }
+/* L'étape en cours : le repère plein crème du site, et un halo vert. */
+.stop--now .stop__pin { background: var(--cream); box-shadow: 0 0 0 7px rgb(79 145 79 / .38); }
+.stop__card {
+  position: absolute;
+  width: 252px;
+  padding: 13px 16px 14px;
+  border-radius: 14px;
+  border: 1px solid rgb(var(--cream-rgb) / .16);
+  background: rgb(var(--ink-rgb) / .82);
+}
+.stop--now .stop__card { border-color: var(--green); }
+.stop[data-side="e"]  .stop__card { left: 24px; top: -30px; }
+.stop[data-side="w"]  .stop__card { right: 24px; top: -30px; }
+.stop[data-side="sw"] .stop__card { right: 24px; bottom: -8px; }
+.stop[data-side="ne"] .stop__card { left: 24px; bottom: -12px; }
+.stop[data-side="se"] .stop__card { left: 24px; top: 16px; }
+.stop[data-side="n"]  .stop__card { left: -55px; bottom: 36px; }
 .stop__year {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: 30px;
+  font-size: 26px;
   color: var(--green);
   line-height: 1;
 }
-.stop__role {
-  font-family: var(--font-display);
-  font-size: 18px;
-  line-height: 1.2;
-  margin-top: 10px;
-}
+.stop__role { font-family: var(--font-display); font-size: 17px; line-height: 1.2; margin-top: 7px; }
 /* L'entreprise en Garamond italique rose, comme dans la liste du site. */
-.stop__org {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 16px;
-  color: var(--pink);
-  margin-top: 6px;
-}
+.stop__org { font-family: var(--font-serif); font-style: italic; font-size: 15.5px; color: var(--pink); margin-top: 3px; }
 .stop__org span { color: var(--green); margin: 0 .35em; }
-.stop__note { font-size: 12.5px; line-height: 1.55; color: rgb(var(--cream-rgb) / .8); margin-top: 12px; }
+.stop__note { font-size: 12.5px; line-height: 1.5; color: rgb(var(--cream-rgb) / .8); margin-top: 8px; }
 
-/* Les projets de l'étape : les pastilles du site, logo rond compris. */
-.stop__projs { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 14px; }
+/* Les pastilles de projet : elles ne servent plus qu'à la case « Et aussi » du sommaire. */
 .proj {
   display: inline-flex;
   align-items: center;
@@ -487,25 +493,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: 12px;
   white-space: nowrap;
 }
-.proj img, .proj__swame {
-  display: block;
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  object-fit: cover;
-}
+.proj img { display: block; flex: none; width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 .proj b { font-weight: 600; }
 .proj span { color: rgb(var(--cream-rgb) / .55); font-weight: 500; }
 .proj span::before { content: "·"; color: var(--green); margin-right: 6px; }
-/* Swame n'a pas d'icône carrée : on cadre le « a » en bulle dans la vignette
-   de la page J&M (938 × 492), comme le site. */
-.proj__swame {
-  --b: 20px;
-  background: url("../../assets/jm/marques/swame.webp") no-repeat;
-  background-size: calc(var(--b) * 938 / 170) auto;
-  background-position: calc(var(--b) * -365 / 170) calc(var(--b) * -158 / 170);
-}
 
 /* ==========================================================================
    04 — LES PROJETS (le sommaire)
@@ -770,3 +761,106 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .contact__links { display: flex; justify-content: center; gap: 12px; margin-top: 40px; }
 .contact .cover__sticker { z-index: 1; }
+
+/* ==========================================================================
+   LA VERSION ALLÉGÉE (décembre 2026) : six projets, un même gabarit
+   d'ouverture, puis des pages d'images. Ce qui suit s'ajoute aux blocs
+   ci-dessus, dont il reprend les plaques, la fiche et les captures.
+   ========================================================================== */
+
+/* Le lien vers l'étude de cas, sous la phrase d'ouverture. */
+.cta { display: flex; gap: 10px; margin-top: 26px; }
+.title--long { font-size: 62px; }
+
+/* Le sommaire : six vignettes en 16:10, trois par rangée. */
+.index { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 26px; margin-top: 30px; }
+.index__item { display: block; }
+.index .shot { aspect-ratio: 16 / 10; }
+.index .shot img { object-position: top; }
+.index__row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.index__row > div { flex: 1; min-width: 0; }
+.index__icon { width: 38px; height: 38px; flex: none; }
+.index__icon--round { border-radius: 50%; object-fit: cover; }
+.index__name { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.2; }
+.index__tag { font-family: var(--font-serif); font-style: italic; font-size: 15px; color: rgb(var(--cream-rgb) / .72); }
+.index__row b { font-family: var(--font-display); font-size: 12.5px; font-weight: 600; color: rgb(var(--cream-rgb) / .7); }
+
+/* Les plaques des autres couvertures : mêmes positions que sur le site
+   (cadre 620 × 500). VPN.free reprend celles de Swame, même trio. */
+.plate--swm-desk   { z-index: 1; left:  0%; top:  6%; width: 70%; --rot: -4deg; }
+.plate--swm-studio { z-index: 2; left: 10%; top: 54%; width: 54%; --rot: -2deg; }
+.plates .plate--swm-mobile { z-index: 3; left: 66%; top:  2%; width: 29%; --rot:  4deg; border-radius: 18px; }
+.plate--jm-frise   { z-index: 1; left:  0%; top:  8%; width: 62%; --rot: -4deg; }
+.plate--jm-bito    { z-index: 2; left:  8%; top: 52%; width: 50%; --rot: -2deg; }
+.plate--jm-jacquia { z-index: 3; left: 40%; top:  0%; width: 60%; --rot:  3deg; }
+.plate--jmz-site   { z-index: 1; left:  0%; top:  4%; width: 66%; --rot: -4deg; }
+.plate--jmz-dash   { z-index: 2; left:  6%; top: 56%; width: 56%; --rot: -2deg; }
+/* L'écran du dashboard porte son ombre dans son alpha : ni filet ni arrondi. */
+.plates .plate--jmz-app { z-index: 3; left: 60%; top: -2%; width: 40%; --rot: 4deg; border: 0; border-radius: 0; }
+.plate--str-desk   { z-index: 1; left:  0%; top: 12%; width: 82%; --rot: -3deg; }
+.plates .plate--str-mobile { z-index: 2; left: 68%; top:  4%; width: 28%; --rot:  4deg; border-radius: 18px; }
+/* VPN.free porte une rangée de captures au pied : ses plaques sont plus petites. */
+.plates--low { width: 540px; justify-self: end; margin-top: -6px; }
+/* Ses deux plaques sont en 4:3 : la planche de marque au fond, l'accueil devant. */
+.plate--vpn-brand { z-index: 1; left:  0%; top:  0%; width: 66%; --rot: -4deg; }
+.plate--vpn-home  { z-index: 2; left: 36%; top: 30%; width: 64%; --rot:  3deg; }
+
+/* Deux colonnes d'images sous un titre. */
+.duo { display: grid; gap: 36px; margin-top: 22px; align-items: start; }
+.duo .label, .label--row { margin-bottom: 9px; }
+.label--row { margin-top: 20px; }
+.label--after { color: var(--green); }
+.duo .stake { margin-top: 18px; font-size: 14.5px; }
+.duo .swatches { margin-top: 16px; }
+.before { display: grid; grid-template-columns: 236px 1fr; gap: 24px; margin-top: 16px; align-items: end; }
+.duo .before .stake { margin: 0; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tiles img { border-radius: 10px; }
+
+/* Une rangée d'images à hauteur commune : la hauteur est donnée (`--h`),
+   chaque image garde sa largeur naturelle. */
+.strip { display: flex; gap: 12px; align-items: stretch; }
+.strip > img { height: var(--h); width: auto; max-width: none; border-radius: 10px; flex: none; }
+.strip--round > img { border: 1px solid rgb(var(--cream-rgb) / .12); }
+.strip > .shot { height: var(--h); aspect-ratio: 16 / 10; flex: none; }
+.strip > .strip__grow { flex: 1; aspect-ratio: auto; min-width: 0; }
+.strip__top img { object-position: top; }
+.strip--foot { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 84px; justify-content: space-between; }
+.pair { display: flex; gap: 36px; justify-content: space-between; }
+
+.mails { margin-top: 0; }
+.mails img { aspect-ratio: 1 / 1; }
+.jm-sites { margin-top: 24px; }
+.jm-campaign__note { margin-top: 34px; }
+.jm-social__grid--wide { grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 26px; }
+.jmz-phones { margin-top: 34px; }
+
+/* J&M, les marques : les douze logos à gauche, la fresque des vingt ans à droite. */
+.jm-two { display: grid; grid-template-columns: 1fr 400px; gap: 40px; margin-top: 26px; align-items: start; }
+.jm-two .jm-brands { grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 0; }
+.jm-two .label { margin-bottom: 9px; }
+.jm-two .stake { margin-top: 22px; font-size: 14.5px; }
+
+/* Jimizz, l'écosystème : les deux colonnes se centrent sur la hauteur de la page. */
+.jmz-universe { grid-template-columns: 420px 1fr; height: 100%; align-items: center; }
+
+/* La sixième case du sommaire : les projets sans page, en pastilles. */
+.index__more { align-self: start; padding: 4px 0 0 6px; }
+.index__more ul { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 12px; }
+.index__more .proj { font-size: 13px; padding: 5px 13px 5px 5px; }
+.index__more .proj img { width: 24px; height: 24px; }
+
+/* La variante sans J&M (`data-sans` est posé par le script de la page) : le
+   sommaire ne garde que ses quatre cartes, deux par rangée sur toute la
+   largeur, sans la case « Et aussi ». Les visuels passent en bandeau pour que
+   les deux rangées tiennent dans la page. */
+[data-sans~="jm"] .index { grid-template-columns: repeat(2, 1fr); gap: 22px 28px; }
+[data-sans~="jm"] .index .shot { aspect-ratio: 21 / 9; }
+[data-sans~="jm"] .index__more { display: none; }
+
+/* À propos, version courte : quatre chiffres du CV sous le chapô. */
+.about .lede { font-size: 20px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; margin-top: 44px; }
+.stats li { border-top: 1px solid rgb(var(--cream-rgb) / .18); padding-top: 14px; }
+.stats b { display: block; font-family: var(--font-display); font-size: 46px; font-weight: 700; line-height: 1; }
+.stats span { display: block; margin-top: 8px; font-family: var(--font-serif); font-style: italic; font-size: 17px; color: rgb(var(--cream-rgb) / .72); }

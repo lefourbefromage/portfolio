@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaddy — Vincent Waldmann</title>
+<meta name="description" content="Kaddy, une app qui transforme le menu de la semaine en liste de courses triée par rayon, partagée en temps réel : le problème, les décisions de design et ce qu’elles ont coûté.">
+<link rel="stylesheet" href="css/style.css?v=0.47">
+
+<!-- L'icône du site : voir l'en-tête de `projet-jimizz.html` et CLAUDE.md,
+     « L'icône et l'image de partage ». L'ordre compte, le SVG passe après l'ICO. -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- La carte de partage. URL ABSOLUES, c'est la seule entorse du site à la règle
+     des chemins relatifs : un robot de réseau social ne charge pas la page. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vincent Waldmann">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://vincentw.fr/projet-kaddy">
+<meta property="og:title" content="Kaddy — Vincent Waldmann">
+<meta property="og:description" content="Kaddy, une app qui transforme le menu de la semaine en liste de courses triée par rayon, partagée en temps réel : le problème, les décisions de design et ce qu’elles ont coûté.">
+<meta property="og:image" content="https://vincentw.fr/social-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Vincent Waldmann, webdesigner &amp; intégrateur : le titre du site posé sur une carte topographique, entouré de stickers Figma, Adobe, HTML et Github.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://vincentw.fr/projet-kaddy">
+
+<!-- La mesure d'audience, comme sur les autres pages : voir CLAUDE.md. -->
+<script defer src="https://cloud.umami.is/script.js"
+        data-website-id="4deed941-b997-4501-a1a0-e32246f48ac7"
+        data-domains="vincentw.fr"
+        data-exclude-hash="true"></script>
+
+<!-- Le voile de transition, en tête : voir l'en-tête de `js/veil.js`. -->
+<script src="js/veil.js?v=0.47"></script>
+
+<!-- L'amorce de motion des pages projet. Ici elle ne sert QU'À la couverture
+     commune (les plaques se posent au chargement) : le reste de la page n'a
+     aucune révélation au scroll, c'est voulu. -->
+<script>
+  (function () {
+    var html = document.documentElement;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    html.classList.add('js-motion');
+    setTimeout(function () {
+      if (html.dataset.motion !== 'ready') html.classList.remove('js-motion');
+    }, 2500);
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="./">
+    <span>Waldmann</span>
+    <span>Vincent</span>
+  </a>
+  <nav class="main-nav">
+    <a href="./#a-propos">À propos</a>
+    <a href="./#parcours">Parcours</a>
+    <a href="./#projets">Projets</a>
+    <a href="playground">Playground</a>
+  </nav>
+  <a href="./#contact" class="btn-contact">
+    Discutons
+    <svg class="btn-contact__arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Ouvrir le menu">
+    <svg class="menu-toggle__icon" viewBox="0 0 24 32" width="20" height="27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18.5 9C18.5 4.8 15.6 2.5 12 2.5 8 2.5 5.5 5.2 5.5 9.5l2.1 15.7c.5 2.8 2 4.3 4.5 4.3 2.7 0 4.5-1.8 4.9-4.5M16.6 10.4 18.5 9"/>
+      <g class="menu-toggle__gate">
+        <path d="M17 25 18.5 9"/>
+        <path d="M17.3 22.2 17.7 17.8" stroke-width="4.4"/>
+      </g>
+    </svg>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     LA PAGE KADDY
+
+     Les TEXTES sont ceux du case study de Vincent (`case-study/kaddy-case-
+     study-fr.md`), repris au mot près. Les `.todo` sont ses « à compléter ».
+
+     LA COUVERTURE est celle des autres pages projet (`.case-hero`). TOUT LE
+     RESTE EST À ELLE, et c'est demandé : ni la structure ni les animations des
+     autres pages. La page est une pile de PLANCHES (`.kdy-sheet`) — des
+     panneaux arrondis, clairs dans l'identité de Kaddy ou sombres dans celle
+     du site —, où les textes sont posés DANS les visuels : notes reliées aux
+     écrans, cartes d'interface recomposées en HTML, chiffres en grand.
+
+     Aucune révélation au scroll, aucun parallaxe. Les écrans s'ouvrent dans
+     la visionneuse (`data-viewer`), comme partout.
+
+     Les .webp sortent de `tools/build_kaddy.py`.
+     ========================================================================== -->
+
+<main class="kdy">
+
+  <!-- ---------------- LA COUVERTURE (commune) ---------------- -->
+  <section class="case-hero">
+    <div class="case-hero__sky" aria-hidden="true">
+      <span class="case-hero__relief"></span>
+      <img class="case-hero__topo case-hero__topo--left" src="assets/home/about/topo-square-left.svg" alt="" decoding="async">
+      <img class="case-hero__topo case-hero__topo--right" src="assets/home/about/topo-square-right.svg" alt="" decoding="async">
+    </div>
+
+    <div class="case-hero__inner">
+      <a class="case-back" href="./#projets">
+        <svg class="case-back__arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" focusable="false">
+          <path d="M9 5H1M5 1L1 5L5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Tous les projets
+      </a>
+
+      <div class="case-hero__grid">
+        <div class="case-hero__text">
+          <p class="case__eyebrow">Étude de cas</p>
+          <h1 class="case-hero__title">Kaddy</h1>
+          <p class="case-hero__claim">
+            Du menu de la semaine à la liste de courses, sans rien ressaisir.
+            Kaddy est une app web installable (PWA) qui transforme le menu de la
+            semaine en liste de courses triée par rayon.
+          </p>
+        </div>
+
+        <div class="case-hero__plates" data-viewer="Kaddy en trois vues">
+          <img class="plate plate--kdy-menu" src="assets/kaddy/cover/menu.webp" width="1760" height="1100" decoding="async"
+               alt="Le Menu de Kaddy sur ordinateur : la semaine en sept jours, midi et soir.">
+          <img class="plate plate--kdy-recettes" src="assets/kaddy/cover/recettes.webp" width="1320" height="825" decoding="async"
+               alt="Le catalogue des recettes du foyer, sur ordinateur.">
+          <img class="plate plate--kdy-courses" src="assets/kaddy/cover/courses.webp" width="720" height="1558" decoding="async"
+               alt="Mon Kaddy en mode courses sur téléphone, rayon par rayon.">
+        </div>
+      </div>
+
+      <dl class="topo">
+        <div class="topo__cell topo__cell--wide">
+          <dt class="topo__term">Rôle</dt>
+          <dd class="topo__value">Product Design<span class="topo__dot">·</span>Product Management<span class="topo__dot">·</span>UX/UI<span class="topo__dot">·</span>Design system<span class="topo__dot">·</span>Développement avec Claude Code</dd>
+        </div>
+        <div class="topo__cell">
+          <dt class="topo__term">Période</dt>
+          <dd class="topo__value">Octobre à décembre 2026</dd>
+        </div>
+        <div class="topo__cell">
+          <dt class="topo__term">Outils</dt>
+          <dd class="topo__value">Figma, Next.js, Firebase, Vercel, Claude Code</dd>
+        </div>
+        <div class="topo__cell">
+          <dt class="topo__term">Statut</dt>
+          <dd class="topo__value">Bêta test</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ---------------- LE RÉSULTAT, EN UNE PHRASE ----------------
+       La seule ligne de la page posée à même l'encre, entre la couverture et
+       la première planche : c'est la réponse avant la question. -->
+  <section class="kdy-result" aria-label="Le résultat">
+    <img class="kdy-result__scene" src="assets/kaddy/scenes/caddie.webp" width="1200" height="677" alt="" decoding="async">
+    <p class="kdy-label kdy-label--cream">Résultat</p>
+    <p class="kdy-result__text">
+      Les ingrédients du menu de mon foyer arrivent dans la liste de courses
+      <em>sans ressaisie</em>, depuis <span class="todo">à compléter : date</span>, et chaque
+      course prend environ <em>20&nbsp;minutes de moins</em>, selon mon estimation.
+    </p>
+  </section>
+
+  <!-- ======================= 01 · LE PROBLÈME ======================= -->
+  <section class="kdy-sheet kdy-sheet--paper" aria-labelledby="kdy-probleme">
+    <header class="kdy-head">
+      <p class="kdy-label"><span>01 / 09</span></p>
+      <h2 class="kdy-title" id="kdy-probleme">Le problème</h2>
+      <div class="kdy-head__text">
+        <p>
+          <strong>Le point de départ est mon foyer.</strong> Je suis l’utilisateur principal de Kaddy (n&nbsp;=&nbsp;1), rejoint en
+          décembre 2026 par quelques foyers testeurs. Je n’ai pas mené de recherche
+          utilisateur : ce qui suit vient de notre propre usage.
+        </p>
+      </div>
+    </header>
+
+    <!-- L'énoncé du problème, en bulle : c'est la mascotte qui le pense. -->
+    <figure class="kdy-quote">
+      <img class="kdy-quote__mascot" src="assets/kaddy/probleme/planifier.webp" width="300" height="199" alt="" loading="lazy" decoding="async">
+      <blockquote class="kdy-quote__bubble">
+        <p>
+          Dans mon foyer, planifier les repas et faire les courses demandait de
+          ressaisir chaque semaine les mêmes informations dans des outils qui ne se
+          parlaient pas, avec des oublis et des achats en double.
+        </p>
+      </blockquote>
+    </figure>
+
+    <!-- AVANT / AVEC. À gauche, le tableau des alternatives devenu un parcours
+         éclaté : une carte par outil, posées de travers et reliées par des
+         pointillés qui ne mènent nulle part. À droite, le parcours unique. -->
+    <div class="kdy-duo">
+      <div class="kdy-duo__before">
+        <p class="kdy-tag">Avant</p>
+        <h3 class="kdy-subtitle">Avant Kaddy, nous avons essayé quatre solutions, plus un outil maison.</h3>
+        <ul class="kdy-tools">
+          <li class="kdy-tool kdy-tool--1">
+            <span class="kdy-tool__logos"><img src="assets/kaddy/probleme/excel.svg" width="28" height="28" alt=""></span>
+            <strong>Un Excel partagé</strong>
+            <span class="kdy-tool__good">planifier les menus à deux</span>
+            <span class="kdy-tool__bad">aucun lien avec la liste : ingrédients et quantités ressaisis chaque semaine</span>
+          </li>
+          <li class="kdy-tool kdy-tool--2">
+            <span class="kdy-tool__logos"><img src="assets/kaddy/probleme/bring.webp" width="28" height="28" alt=""></span>
+            <strong>Bring</strong>
+            <span class="kdy-tool__good">une liste de courses partagée</span>
+            <span class="kdy-tool__bad">séparée du menu ; un outil maison ne reliait pas vraiment les deux</span>
+          </li>
+          <li class="kdy-tool kdy-tool--3">
+            <span class="kdy-tool__logos"><img src="assets/kaddy/probleme/jow.webp" width="28" height="28" alt=""></span>
+            <strong>Jow</strong>
+            <span class="kdy-tool__good">des menus tout faits</span>
+            <span class="kdy-tool__bad">les recettes se répètent au bout de deux semaines ; pensé pour le drive, alors que nous achetons chez le boucher et le primeur</span>
+          </li>
+          <li class="kdy-tool kdy-tool--4">
+            <span class="kdy-tool__logos">
+              <img src="assets/kaddy/probleme/hellofresh.svg" width="26" height="26" alt="">
+              <img class="kdy-tool__wordmark" src="assets/kaddy/probleme/quitoque.svg" width="84" height="14" alt="">
+            </span>
+            <strong>Les box repas</strong>
+            <span class="kdy-tool__good">des recettes variées et réussies</span>
+            <span class="kdy-tool__bad">trop chères pour un usage hebdomadaire : cuisiner nous-mêmes en nous en inspirant coûte environ trois fois moins, selon l’estimation de notre foyer</span>
+          </li>
+        </ul>
+        <p class="kdy-scatter">
+          <span class="kdy-scatter__logos" aria-hidden="true">
+            <img src="assets/kaddy/probleme/instagram.svg" width="22" height="22" alt="">
+            <img src="assets/kaddy/probleme/tiktok.svg" width="22" height="22" alt="">
+            <img src="assets/kaddy/probleme/youtube.svg" width="22" height="22" alt="">
+          </span>
+          Les recettes, elles, étaient dispersées entre Instagram, TikTok, YouTube et des captures d’écran.
+        </p>
+      </div>
+
+      <div class="kdy-duo__after">
+        <p class="kdy-tag kdy-tag--violet">Avec Kaddy</p>
+        <h3 class="kdy-subtitle">Un seul parcours.</h3>
+        <ol class="kdy-path">
+          <li style="--c: var(--k-lav)"><picture><source srcset="assets/kaddy/parcours/planifier-fixe.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/kaddy/parcours/planifier.webp" width="220" alt="" loading="lazy" decoding="async"></picture><span><strong>Planifier</strong>les repas de la semaine dans le Menu</span></li>
+          <li style="--c: var(--k-orange-doux)"><picture><source srcset="assets/kaddy/parcours/acheter-fixe.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/kaddy/parcours/acheter.webp" width="220" alt="" loading="lazy" decoding="async"></picture><span><strong>Acheter</strong>la liste qui en découle, cochée en magasin</span></li>
+          <li style="--c: var(--k-leg-fond)"><picture><source srcset="assets/kaddy/parcours/cuisiner-fixe.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/kaddy/parcours/cuisiner.webp" width="220" alt="" loading="lazy" decoding="async"></picture><span><strong>Cuisiner</strong>la recette et ses étapes, aux bonnes quantités</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="kdy-split">
+      <p class="kdy-statement">Chaque outil réglait une partie du problème, aucun ne le réglait en entier.</p>
+      <p class="kdy-prose">
+        D’où le positionnement : un outil personnel du foyer, pas une plateforme de
+        recettes. Le catalogue ne contient que les recettes du foyer.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================= 02 · POUR QUI ======================= -->
+  <section class="kdy-sheet kdy-sheet--lav" aria-labelledby="kdy-cible">
+    <header class="kdy-head">
+      <p class="kdy-label"><span>02 / 09</span></p>
+      <h2 class="kdy-title" id="kdy-cible">Pour qui, et ce que je visais</h2>
+      <div class="kdy-head__text">
+        <p>
+          <strong>La cible</strong> : des foyers qui aiment cuisiner, composent
+          eux-mêmes leurs menus et partagent les courses. L’ordinateur sert à
+          planifier la semaine et à gérer les recettes ; le téléphone sert en
+          magasin, souvent à deux.
+        </p>
+      </div>
+    </header>
+
+    <!-- L'ARCHITECTURE : l'icône, cinq branches, cinq espaces. Les fils sont un
+         SVG étiré (`preserveAspectRatio="none"`, trait non mis à l'échelle). -->
+    <figure class="kdy-archi" aria-label="L’architecture de l’app">
+      <img class="kdy-archi__icon" src="assets/kaddy/cible/icone.webp" width="128" height="128" alt="L’icône de Kaddy" loading="lazy" decoding="async">
+      <svg class="kdy-archi__wires" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="2">
+        <path d="M500 0 C500 60 100 40 100 110" stroke="#5442D0" vector-effect="non-scaling-stroke"/>
+        <path d="M500 0 C500 60 300 50 300 110" stroke="#A3AD5C" vector-effect="non-scaling-stroke"/>
+        <path d="M500 0 L500 110" stroke="#E05A29" vector-effect="non-scaling-stroke"/>
+        <path d="M500 0 C500 60 700 50 700 110" stroke="#D4C21E" vector-effect="non-scaling-stroke"/>
+        <path d="M500 0 C500 60 900 40 900 110" stroke="#5C8FB5" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <ul class="kdy-archi__cols">
+        <li style="--c: #fff; --d: #5442D0"><strong>Menu</strong><span>La semaine, midi et soir</span>
+          <ul><li>Calendrier · Liste</li><li>Reste</li><li>Bilan de la semaine</li></ul></li>
+        <li style="--c: var(--k-leg-fond); --d: #5C6230"><strong>Recettes</strong><span>Le catalogue du foyer</span>
+          <ul><li>Recherche</li><li>Fiche recette</li><li>Édition simple</li></ul></li>
+        <li style="--c: var(--k-orange-doux); --d: #E05A29"><strong>Mon Kaddy</strong><span>La liste qui suit le menu</span>
+          <ul><li>Préparer</li><li>Faire les courses</li><li>Récapituler</li></ul></li>
+        <li style="--c: var(--k-fec-fond); --d: #6E6800"><strong>Mon placard</strong><span>Ce qu’on a toujours chez soi</span>
+          <ul><li>Listing</li><li>Rappel automatique</li></ul></li>
+        <li style="--c: var(--k-lait-fond); --d: #3F6F96"><strong>Mon foyer</strong><span>Les membres et leurs réglages</span>
+          <ul><li>Gestion des rayons</li><li>Réglages du foyer</li><li>Code de partage</li></ul></li>
+      </ul>
+    </figure>
+
+    <!-- LES DEUX JOBS-TO-BE-DONE, chacun dans SON lieu : la maison et
+         l'ordinateur, le magasin et le téléphone. -->
+    <div class="kdy-jobs">
+      <p class="kdy-label kdy-jobs__label">Deux jobs-to-be-done</p>
+      <figure class="kdy-job kdy-job--home">
+        <img src="assets/kaddy/cible/planifier.webp" width="520" height="347" alt="" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="kdy-tag">À la maison · ordinateur</span>
+          <q>Quand je prépare la semaine, je veux composer les repas à partir des recettes du foyer, pour ne pas réfléchir chaque soir à quoi manger.</q>
+        </figcaption>
+      </figure>
+      <figure class="kdy-job kdy-job--shop">
+        <img src="assets/kaddy/cible/magasin.webp" width="520" height="347" alt="" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="kdy-tag">Au magasin · téléphone</span>
+          <q>Quand je suis au magasin, je veux savoir ce qu’il reste à prendre, en tenant compte de ce que l’autre vient de prendre, pour ne rien oublier et ne rien acheter deux fois.</q>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- OBJECTIFS ET PRINCIPES. Les objectifs portent un cercle POINTILLÉ :
+         ce sont des cibles, pas des résultats — le pointillé le dit. -->
+    <div class="kdy-aims">
+      <div class="kdy-aims__goals">
+        <h3 class="kdy-subtitle">Deux objectifs, qui restent des cibles</h3>
+        <p class="kdy-prose">tant que je ne les ai pas mesurés :</p>
+        <div class="kdy-targets">
+          <div class="kdy-target"><b>5<i>min</i></b><span>planifier le menu</span></div>
+          <div class="kdy-target kdy-target--text"><b>Varier</b><span>manger plus varié, grâce aux suggestions «&nbsp;Pas cuisinées depuis longtemps&nbsp;» proposées en remplissant un repas</span></div>
+        </div>
+      </div>
+      <div class="kdy-aims__rules">
+        <h3 class="kdy-subtitle">Trois principes produit</h3>
+        <p class="kdy-prose">ont tranché les arbitrages qui suivent :</p>
+        <ol class="kdy-rules">
+          <li><strong>La vitesse avant l’exhaustivité</strong>remplir un repas ou cocher un article doit tenir en un geste</li>
+          <li><strong>Le menu pilote la liste</strong></li>
+          <li><strong>Tout est partagé, en temps réel</strong>ce qu’un membre fait, les autres le voient aussitôt</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 03 · LES DÉCISIONS =======================
+       Une planche d'ouverture qui sert de sommaire, puis une planche par
+       décision. Les intertitres SONT les décisions : lus seuls, ils racontent. -->
+  <section class="kdy-sheet kdy-sheet--ink kdy-sheet--index" aria-labelledby="kdy-decisions">
+    <header class="kdy-head">
+      <p class="kdy-label kdy-label--cream"><span>03 / 09</span></p>
+      <h2 class="kdy-title" id="kdy-decisions">Les décisions</h2>
+    </header>
+    <ol class="kdy-toc">
+      <li><a href="#kdy-d1"><span>3.1</span><b>Fluidifier le process</b></a></li>
+      <li><a href="#kdy-d2"><span>3.2</span><b>Les ingrédients listés par rayon</b></a></li>
+      <li><a href="#kdy-d3"><span>3.3</span><b>Les quantités adaptées à chaque repas, et le principe du <em>Reste</em></b></a></li>
+      <li><a href="#kdy-d4"><span>3.4</span><b>Suivre les courses ensemble, en temps réel</b></a></li>
+    </ol>
+  </section>
+
+  <!-- ---------- 3.1 · Fluidifier le process ---------- -->
+  <section class="kdy-sheet kdy-sheet--paper kdy-decision" id="kdy-d1" aria-labelledby="kdy-d1-t">
+    <header class="kdy-dhead">
+      <p class="kdy-label"><span>3.1</span>Décision</p>
+      <h3 class="kdy-title" id="kdy-d1-t">Fluidifier le process</h3>
+      <p class="kdy-dhead__lede">Rien n’est saisi deux fois : les ingrédients sont calculés à partir du menu.</p>
+    </header>
+
+    <!-- L'écran, et les deux phrases de la décision posées DESSUS, reliées à
+         ce dont elles parlent. -->
+    <figure class="kdy-stage kdy-stage--laptop" data-viewer="Le Menu">
+      <div class="kdy-laptop">
+        <div class="kdy-laptop__screen">
+          <img src="assets/kaddy/decisions/menu-calendrier.webp" width="2200" height="1277" loading="lazy" decoding="async"
+               alt="Le Menu en vue Calendrier : sept jours, midi et soir, chaque repas avec ses plats.">
+        </div>
+        <div class="kdy-laptop__base"></div>
+      </div>
+      <p class="kdy-pin kdy-pin--d1a">Kaddy déduit les ingrédients des recettes prévues dans les 14&nbsp;repas de la semaine, puis les place dans la liste de courses.</p>
+      <p class="kdy-pin kdy-pin--d1b">Remplacer le dîner de jeudi met la liste à jour sans autre geste.</p>
+    </figure>
+
+    <div class="kdy-why">
+      <div><h4>La décision</h4>
+        <p>Kaddy déduit les ingrédients des recettes prévues dans les 14 repas de la semaine, puis les place dans la liste de courses. Le <em>Hors menu</em> (cotons-tiges, lessive) est l’exception, et il ne s’ajoute qu’à un seul endroit : Mon Kaddy. Ce qu’on modifie dans la liste, une quantité ou un article retiré, ne vaut que pour la semaine : la recette ne change pas.</p></div>
+      <div><h4>Options écartées</h4>
+        <ul class="kdy-struck"><li>Une liste libre tenue à côté du menu, comme avec Bring</li><li>une liste générée une fois, puis figée</li></ul></div>
+      <div><h4>Pourquoi</h4>
+        <p>La ressaisie était le point de friction commun à toutes nos alternatives. Quand le menu pilote la liste, remplacer le dîner de jeudi met la liste à jour sans autre geste. La liste n’est plus une seconde saisie : c’est une vue du menu.</p></div>
+      <div><h4>Ce que ça a coûté</h4>
+        <p>Chaque recette doit avoir ses ingrédients saisis une fois, avec une unité prise dans une liste fermée (g, cl, càs, pièce…), pour que les quantités s’additionnent. Un foyer testeur arrive avec un catalogue vide : c’est un vrai coût d’entrée, que le partage de recettes entre foyers, ajouté le 18 décembre, doit réduire.</p></div>
+    </div>
+
+    <!-- LE CAS LIMITE : une carte de repas recomposée, qui ne porte qu'un nom. -->
+    <aside class="kdy-edge">
+      <div class="kdy-edge__visual" aria-hidden="true">
+        <img class="kdy-edge__scene" src="assets/kaddy/scenes/restaurant.webp" width="1157" height="953" alt="" loading="lazy" decoding="async">
+        <div class="kdy-ui kdy-ui--meal">
+          <span class="kdy-ui__kicker">Jeudi · soir</span>
+          <strong>Indien</strong>
+          <span class="kdy-ui__meta">sans recette</span>
+        </div>
+        <div class="kdy-ui kdy-ui--flag">
+          <img src="assets/kaddy/decisions/a-completer.webp" width="300" height="223" alt="" loading="lazy" decoding="async">
+          <span>à compléter</span>
+        </div>
+      </div>
+      <div class="kdy-edge__text">
+        <h4 class="kdy-tag kdy-tag--orange">Le cas limite</h4>
+        <p><strong>Un soir au restaurant, ou un plat sans recette : le repas s’appelle simplement «&nbsp;Indien&nbsp;».</strong></p>
+        <p>Un plat sans recette n’apporte rien à la liste, mais il ne bloque jamais ni le menu ni la liste. Une recette sans ingrédients est signalée «&nbsp;à compléter&nbsp;» dans Recettes, jamais dans le Menu, où un plat peut légitimement n’être qu’un nom.</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ---------- 3.2 · Les rayons ----------
+       LA planche jaune. Le téléphone au centre, et les 27 rayons en mur, dans
+       l'ordre d'un supermarché : la décision se lit avant le texte. -->
+  <section class="kdy-sheet kdy-sheet--jaune kdy-decision" id="kdy-d2" aria-labelledby="kdy-d2-t">
+    <header class="kdy-dhead kdy-dhead--scene">
+      <p class="kdy-label"><span>3.2</span>Décision</p>
+      <h3 class="kdy-title" id="kdy-d2-t">Les ingrédients listés par rayon</h3>
+      <p class="kdy-dhead__lede">La liste est rangée en 27 rayons, dans l’ordre d’un supermarché français.</p>
+      <img class="kdy-dhead__scene" src="assets/kaddy/scenes/rayons.webp" width="1200" height="652" alt="" loading="lazy" decoding="async">
+    </header>
+
+    <div class="kdy-aisles-stage">
+      <figure class="kdy-aisles-stage__phone" data-viewer="Mon Kaddy en mode courses">
+        <div class="kdy-phone">
+          <img src="assets/kaddy/cover/courses.webp" width="720" height="1558" loading="lazy" decoding="async"
+               alt="Mon Kaddy en mode courses sur téléphone : les articles rangés par rayon, chacun avec sa couleur.">
+        </div>
+      </figure>
+      <div class="kdy-aisles-stage__wall">
+        <p class="kdy-bignum"><b>27</b><span>rayons, dans l’ordre d’un supermarché français</span></p>
+        <ol class="kdy-aisles">
+          <li style="--c:#FDD3C6"><img src="assets/kaddy/rayons/viandes-volailles.webp" alt="" loading="lazy" decoding="async"><span>Viandes &amp; volailles</span></li>
+          <li style="--c:#CDE0EE"><img src="assets/kaddy/rayons/poissonnerie.webp" alt="" loading="lazy" decoding="async"><span>Poissonnerie</span></li>
+          <li style="--c:#CFE6D3"><img src="assets/kaddy/rayons/fruits-legumes.webp" alt="" loading="lazy" decoding="async"><span>Fruits &amp; légumes</span></li>
+          <li style="--c:#FBE3B8"><img src="assets/kaddy/rayons/boulangerie.webp" alt="" loading="lazy" decoding="async"><span>Boulangerie</span></li>
+          <li style="--c:#F8EDC8"><img src="assets/kaddy/rayons/lait-oeufs.webp" alt="" loading="lazy" decoding="async"><span>Lait &amp; œufs</span></li>
+          <li style="--c:#E3ECF3"><img src="assets/kaddy/rayons/cremerie-yaourts.webp" alt="" loading="lazy" decoding="async"><span>Crémerie &amp; yaourts</span></li>
+          <li style="--c:#FCE0D0"><img src="assets/kaddy/rayons/desserts.webp" alt="" loading="lazy" decoding="async"><span>Desserts</span></li>
+          <li style="--c:#F5E6C0"><img src="assets/kaddy/rayons/fromages.webp" alt="" loading="lazy" decoding="async"><span>Fromages</span></li>
+          <li style="--c:#F9D3DD"><img src="assets/kaddy/rayons/charcuterie.webp" alt="" loading="lazy" decoding="async"><span>Charcuterie</span></li>
+          <li style="--c:#E8EBC9"><img src="assets/kaddy/rayons/produits-cuisines.webp" alt="" loading="lazy" decoding="async"><span>Produits cuisinés</span></li>
+          <li style="--c:#D2EFEC"><img src="assets/kaddy/rayons/surgeles.webp" alt="" loading="lazy" decoding="async"><span>Surgelés</span></li>
+          <li style="--c:#DDE6E1"><img src="assets/kaddy/rayons/conserves-legumes.webp" alt="" loading="lazy" decoding="async"><span>Conserves de légumes</span></li>
+          <li style="--c:#EFE3C2"><img src="assets/kaddy/rayons/plats-cuisines.webp" alt="" loading="lazy" decoding="async"><span>Plats cuisinés</span></li>
+          <li style="--c:#F5D5CA"><img src="assets/kaddy/rayons/assaisonnements-condiments.webp" alt="" loading="lazy" decoding="async"><span>Assaisonnements &amp; condiments</span></li>
+          <li style="--c:#F1E2CC"><img src="assets/kaddy/rayons/pates-riz-feculents.webp" alt="" loading="lazy" decoding="async"><span>Pâtes, riz &amp; féculents</span></li>
+          <li style="--c:#E0E8C8"><img src="assets/kaddy/rayons/aperitif.webp" alt="" loading="lazy" decoding="async"><span>Apéritif</span></li>
+          <li style="--c:#FCDDC2"><img src="assets/kaddy/rayons/produits-du-monde.webp" alt="" loading="lazy" decoding="async"><span>Produits du monde</span></li>
+          <li style="--c:#D8EDC9"><img src="assets/kaddy/rayons/bio-vegetal.webp" alt="" loading="lazy" decoding="async"><span>Bio &amp; végétal</span></li>
+          <li style="--c:#E6D6CC"><img src="assets/kaddy/rayons/boissons-chaudes.webp" alt="" loading="lazy" decoding="async"><span>Boissons chaudes</span></li>
+          <li style="--c:#F3D8EE"><img src="assets/kaddy/rayons/epicerie-sucree.webp" alt="" loading="lazy" decoding="async"><span>Épicerie sucrée</span></li>
+          <li style="--c:#F4EBDD"><img src="assets/kaddy/rayons/aide-cuisine.webp" alt="" loading="lazy" decoding="async"><span>Aide à la cuisine</span></li>
+          <li style="--c:#FAD6E8"><img src="assets/kaddy/rayons/friandises.webp" alt="" loading="lazy" decoding="async"><span>Friandises</span></li>
+          <li style="--c:#CFE9F5"><img src="assets/kaddy/rayons/boissons.webp" alt="" loading="lazy" decoding="async"><span>Boissons</span></li>
+          <li style="--c:#E6DAF7"><img src="assets/kaddy/rayons/hygiene.webp" alt="" loading="lazy" decoding="async"><span>Hygiène</span></li>
+          <li style="--c:#DCE7F7"><img src="assets/kaddy/rayons/entretien-nettoyage.webp" alt="" loading="lazy" decoding="async"><span>Entretien &amp; nettoyage</span></li>
+          <li style="--c:#E4E4EC"><img src="assets/kaddy/rayons/maison-loisirs.webp" alt="" loading="lazy" decoding="async"><span>Maison &amp; loisirs</span></li>
+          <li style="--c:#EAE5DE"><img src="assets/kaddy/rayons/autres.webp" alt="" loading="lazy" decoding="async"><span>Autres</span></li>
+        </ol>
+        <p class="kdy-pin kdy-pin--static">Dans chaque rayon, les articles sont triés par ordre alphabétique, sans tri manuel. L’ordre des rayons se règle une fois, pour tout le foyer.</p>
+      </div>
+    </div>
+
+    <div class="kdy-why">
+      <div><h4>Options écartées</h4>
+        <ul class="kdy-struck"><li>Regrouper les articles par recette, comme sur une fiche de box repas</li><li>laisser chacun trier ses articles à la main</li></ul></div>
+      <div><h4>Pourquoi</h4>
+        <p>En magasin, on avance rayon par rayon, une main sur le chariot. Un ordre stable permet de parcourir la liste sans la relire. Le tri manuel aurait ajouté une tâche chaque semaine, à l’opposé du principe de vitesse.</p></div>
+      <div class="kdy-why__wide"><h4>Ce que ça a coûté</h4>
+        <p>Une base de produits partagée par tous les foyers, chaque produit rattaché à son rayon, à maintenir. Mes 14 rayons de départ ne correspondaient pas à un vrai magasin : une semaine après le premier commit, je les ai découpés en 27 et j’ai reclassé tout le catalogue.</p></div>
+    </div>
+
+    <!-- Le cas limite, en interface : le rayon de fin de liste et le bandeau. -->
+    <aside class="kdy-edge kdy-edge--reverse">
+      <div class="kdy-edge__visual kdy-edge__visual--ui" aria-hidden="true">
+        <div class="kdy-ui kdy-ui--banner"><b>!</b>à régler avant les courses</div>
+        <div class="kdy-ui kdy-ui--aisle">
+          <div class="kdy-ui__aisle-head"><span>Ingrédients à classer</span><span>0 / 1</span></div>
+          <div class="kdy-ui__row"><span class="kdy-ui__box"></span><span>Un produit sans rayon<small>Choisir un rayon</small></span></div>
+        </div>
+      </div>
+      <div class="kdy-edge__text">
+        <h4 class="kdy-tag kdy-tag--orange">Le cas limite</h4>
+        <p>Un produit que Kaddy ne sait pas classer va dans <em>Ingrédients à classer</em>, en fin de liste, avec «&nbsp;Choisir un rayon&nbsp;». Le choix est enregistré pour le foyer et l’emporte ensuite sur la base de produits commune.</p>
+        <p>Avant les courses, un bandeau «&nbsp;à régler&nbsp;» rappelle ces produits sans rayon, ainsi qu’un produit demandé dans deux unités qui ne s’additionnent pas.</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ---------- 3.3 · Les quantités et le Reste ---------- -->
+  <section class="kdy-sheet kdy-sheet--paper kdy-decision" id="kdy-d3" aria-labelledby="kdy-d3-t">
+    <header class="kdy-dhead kdy-dhead--scene">
+      <p class="kdy-label"><span>3.3</span>Décision</p>
+      <h3 class="kdy-title" id="kdy-d3-t">Les quantités adaptées à chaque repas, et le principe du <em>Reste</em></h3>
+      <p class="kdy-dhead__lede">Chaque repas a son nombre de personnes : celui du foyer par défaut, modifiable repas par repas.</p>
+      <img class="kdy-dhead__scene" src="assets/kaddy/scenes/feta.webp" width="1200" height="753" alt="" loading="lazy" decoding="async">
+    </header>
+
+    <!-- Deux cartes d'interface qui se chevauchent — la recette ramenée à son
+         repas, le rayon où les quantités s'additionnent — et la règle écrite
+         entre les deux. -->
+    <!-- Les deux cartes sont REFAITES en HTML : les captures portaient leurs
+         propres bords et arrivaient rognées au ras du texte. Valeurs de l'écran. -->
+    <figure class="kdy-calc">
+      <div class="kdy-q kdy-calc__a" role="img" aria-label="Les ingrédients d’une recette, ramenés à 4 personnes.">
+        <div class="kdy-q__head">
+          <strong>Ingrédients</strong>
+          <span class="kdy-q__stepper"><i>−</i>4 pers.<i>+</i></span>
+        </div>
+        <ul class="kdy-q__list">
+          <li><span>Pain burger</span><span class="kdy-q__qty">4 pièces</span></li>
+          <li><span>Blanc de poulet</span><span class="kdy-q__qty">2 pièces</span></li>
+          <li><span>Mayonnaise</span></li>
+          <li><span>Oignons rouges</span><span class="kdy-q__qty">1 pièce</span></li>
+          <li><span>Patate douce</span><span class="kdy-q__qty">6 pièces</span></li>
+          <li><span>Chapelure</span></li>
+        </ul>
+      </div>
+      <div class="kdy-q kdy-q--aisle kdy-calc__b" role="img" aria-label="Le rayon Viandes et volailles : le blanc de poulet additionne quatre recettes.">
+        <div class="kdy-q__head">
+          <img src="assets/kaddy/rayons/viandes-volailles.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <strong>Viandes &amp; volailles</strong>
+          <span class="kdy-q__count">2 / 2</span>
+        </div>
+        <ul class="kdy-q__list">
+          <li class="is-done"><span class="kdy-q__box"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><s>Blanc de poulet</s><small>Fajitas · Quinoa poulet brocolis · Burger poulet curry pané &amp; Frites de patate douce · Gnochi crème de courgette</small></span><span class="kdy-q__qty">12 pièces</span></li>
+          <li class="is-done"><span class="kdy-q__box"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><s>Rumsteck</s><small>Boeuf aux oignons</small></span><span class="kdy-q__qty">300 g</span></li>
+        </ul>
+      </div>
+      <p class="kdy-pin kdy-pin--calc">Les quantités de la liste additionnent les recettes, chacune ramenée au nombre de personnes de son repas.</p>
+      <div class="kdy-reste" aria-hidden="true">
+        <span class="kdy-reste__card">Repas d’origine<small>+ les personnes du reste</small></span>
+        <svg viewBox="0 0 60 24" width="60" height="24"><path d="M58 12H4M12 4 4 12l8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="kdy-reste__card kdy-reste__card--reste">Reste</span>
+      </div>
+    </figure>
+
+    <div class="kdy-why">
+      <div><h4>La décision</h4>
+        <p>Les quantités de la liste additionnent les recettes, chacune ramenée au nombre de personnes de son repas. Un <em>Reste</em> ajoute ses personnes au repas où le plat est cuisiné, jamais une seconde fois.</p></div>
+      <div><h4>Options écartées</h4>
+        <ul class="kdy-struck"><li>Reprendre les quantités de la recette telles quelles</li><li>compter un reste comme un repas à part entière</li></ul></div>
+      <div><h4>Pourquoi</h4>
+        <p>Une même semaine mêle des repas pour des nombres de personnes différents et des restes. Sans ce calcul, chaque liste aurait demandé un calcul de tête, ou des achats en double. Le nombre de personnes se change sur le repas, pas sur la recette : la recette garde sa base, le repas porte le contexte.</p></div>
+      <div><h4>Ce que ça a coûté</h4>
+        <p>Un modèle de données plus complexe : un repas contient plusieurs plats, et chaque reste garde un lien vers le repas d’origine. La carte d’origine n’affiche pas les personnes du reste, pour éviter de les compter deux fois à l’œil.</p></div>
+    </div>
+
+    <!-- Le cas limite de la feta, en deux temps : lundi, jeudi. -->
+    <aside class="kdy-edge">
+      <div class="kdy-edge__visual kdy-edge__visual--ui" aria-hidden="true">
+        <div class="kdy-ui kdy-ui--day">
+          <span class="kdy-ui__kicker">Lundi</span>
+          <div class="kdy-ui__row is-done"><span class="kdy-ui__box"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/></svg></span><span><s>Feta</s></span><span class="kdy-ui__qty">200 g</span></div>
+        </div>
+        <div class="kdy-ui kdy-ui--day kdy-ui--later">
+          <span class="kdy-ui__kicker">Jeudi · une recette en plus</span>
+          <div class="kdy-ui__row"><span class="kdy-ui__box"></span><span>Feta<small>reste à acheter</small></span><span class="kdy-ui__qty">200 g</span></div>
+        </div>
+      </div>
+      <div class="kdy-edge__text">
+        <h4 class="kdy-tag kdy-tag--orange">Les cas limites</h4>
+        <p>Une recette prévue deux fois compte deux fois, chacune à son nombre de personnes.</p>
+        <p>Plus délicat : les courses en deux fois. Exemple : 200&nbsp;g de feta pris lundi, puis une recette ajoutée jeudi qui en demande 200&nbsp;g de plus. Une coche garde ce qui a été pris : la feta revient décochée, avec seulement les 200&nbsp;g qui restent à acheter, comme une ligne ordinaire.</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ---------- 3.4 · Le temps réel ----------
+       Planche sombre : deux téléphones, la maison et le magasin, et le fil
+       qui les relie. L'alerte est recomposée en HTML par-dessus le second. -->
+  <section class="kdy-sheet kdy-sheet--ink kdy-decision" id="kdy-d4" aria-labelledby="kdy-d4-t">
+    <header class="kdy-dhead kdy-dhead--scene">
+      <p class="kdy-label kdy-label--cream"><span>3.4</span>Décision</p>
+      <h3 class="kdy-title" id="kdy-d4-t">Suivre les courses ensemble, en temps réel</h3>
+      <p class="kdy-dhead__lede">À deux en magasin, chacun sur son téléphone, une coche doit apparaître presque instantanément chez l’autre.</p>
+      <img class="kdy-dhead__scene" src="assets/kaddy/scenes/sync.webp" width="1200" height="500" alt="" loading="lazy" decoding="async">
+    </header>
+
+    <figure class="kdy-sync" data-viewer="Les courses à deux">
+      <div class="kdy-sync__side">
+        <span class="kdy-tag kdy-tag--cream">À la maison</span>
+        <div class="kdy-phone"><img src="assets/kaddy/cover/courses.webp" width="720" height="1558" loading="lazy" decoding="async"
+             alt="Mon Kaddy sur le téléphone resté à la maison."></div>
+      </div>
+      <div class="kdy-sync__wire" aria-hidden="true">
+        <svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 20 H200" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8" vector-effect="non-scaling-stroke"/></svg>
+        <span>presque instantanément</span>
+      </div>
+      <div class="kdy-sync__side">
+        <span class="kdy-tag kdy-tag--cream">En magasin</span>
+        <div class="kdy-phone kdy-phone--toast">
+          <img src="assets/kaddy/decisions/courses-coton.webp" width="720" height="1558" loading="lazy" decoding="async"
+               alt="Mon Kaddy en magasin : un article ajouté depuis la maison arrive dans la liste.">
+          <span class="kdy-ui kdy-ui--toast" aria-hidden="true">1 nouvel article : Cotons-tiges<b>Voir</b></span>
+        </div>
+      </div>
+    </figure>
+
+    <div class="kdy-why kdy-why--cream">
+      <div><h4>La décision</h4>
+        <p>J’ai fait de cette vitesse la priorité de l’architecture, et je l’ai écrite telle quelle dans la spécification : la vitesse de synchronisation passe avant le hors ligne.</p></div>
+      <div><h4>Options écartées</h4>
+        <ul class="kdy-struck"><li>Un seul document pour toute la liste, où deux coches au même moment se seraient disputé la même écriture</li><li>un vrai mode hors ligne, qui enregistre d’abord sur le téléphone et réconcilie ensuite</li></ul>
+        <p>Il est devenu un bonus : Kaddy garde une copie locale des données, sans en faire une promesse.</p></div>
+      <div><h4>Pourquoi</h4>
+        <p>Le scénario à éviter en magasin, c’est deux personnes qui prennent le même article. Une coche qui arrive en retard le provoque.</p></div>
+      <div><h4>Ce que ça a coûté</h4>
+        <p>Aucune garantie dans un magasin mal couvert par le réseau. Et un modèle où chaque article coché est son propre document, plus nombreux à lire et à écrire.</p></div>
+    </div>
+
+    <aside class="kdy-edge kdy-edge--cream">
+      <div class="kdy-edge__text kdy-edge__text--full">
+        <h4 class="kdy-tag kdy-tag--orange">Le cas limite</h4>
+        <p><strong>Un article ajouté pendant les courses par un membre resté à la maison.</strong> Plutôt que de le glisser en silence dans la liste, Kaddy affiche «&nbsp;1 nouvel article : Cotons-tiges&nbsp;» avec «&nbsp;Voir&nbsp;», qui fait défiler jusqu’à la ligne, mise en évidence par une étiquette «&nbsp;nouveau&nbsp;».</p>
+        <p>L’alerte ne bloque jamais la liste, et les lecteurs d’écran entendent la même phrase. Elle ne signale que ce qui arrive d’ailleurs : rien pour un article que j’ajoute moi-même, ni pour un article qui quitte la liste.</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ======================= 04 · CE QUE J'AI LAISSÉ DE CÔTÉ ======================= -->
+  <section class="kdy-sheet kdy-sheet--paper" aria-labelledby="kdy-cote">
+    <header class="kdy-head">
+      <p class="kdy-label"><span>04 / 09</span></p>
+      <h2 class="kdy-title" id="kdy-cote">Ce que j’ai laissé de côté, et pourquoi</h2>
+      <img class="kdy-head__scene" src="assets/kaddy/scenes/carton.webp" width="1200" height="722" alt="" loading="lazy" decoding="async">
+    </header>
+    <div class="kdy-later">
+      <article class="kdy-later__card">
+        <span class="kdy-stamp">Plus tard</span>
+        <h3>Plusieurs foyers par compte</h3>
+        <p>Le modèle de données le permet déjà, mais rien ne presse avec une poignée de foyers testeurs. Pour l’instant, un compte rejoint un seul foyer.</p>
+      </article>
+      <article class="kdy-later__card">
+        <span class="kdy-stamp">Plus tard</span>
+        <h3>La suppression de compte</h3>
+        <p>Reportée tant que les testeurs viennent de mon entourage, nécessaire avant d’ouvrir Kaddy au-delà.</p>
+      </article>
+      <article class="kdy-later__constraints">
+        <h3>Deux contraintes ont pesé</h3>
+        <p class="kdy-chips"><span>une seule personne</span><span>un hébergement gratuit</span><span class="is-soft">Firebase Spark</span><span class="is-soft">Vercel Hobby</span></p>
+        <p>Sans Cloud Functions, les opérations du foyer passent par des routes Vercel ; sans stockage de fichiers gratuit, les photos des recettes sont dans la base.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================= 05 · DU PROTOTYPE AU PRODUIT ======================= -->
+  <section class="kdy-sheet kdy-sheet--lav" aria-labelledby="kdy-v2">
+    <header class="kdy-head">
+      <p class="kdy-label"><span>05 / 09</span></p>
+      <h2 class="kdy-title" id="kdy-v2">Du prototype au produit</h2>
+      <div class="kdy-head__text">
+        <p>La première version n’était qu’un prototype, testé par mon seul foyer. Pour en faire un produit que d’autres foyers peuvent utiliser, je l’ai redessiné entièrement dans Figma, puis recodé écran par écran en décembre 2026 : c’est la V2. Deux changements de fond accompagnent ce passage.</p>
+      </div>
+    </header>
+
+    <!-- Les deux changements, en V1 → V2 : ce qui était, ce qui est. -->
+    <div class="kdy-shift">
+      <div class="kdy-shift__row">
+        <div class="kdy-shift__from"><span class="kdy-tag">Prototype</span><p>Une page «&nbsp;Liste de courses&nbsp;» préparait la liste<br>+ Mon Kaddy servait à cocher</p></div>
+        <svg class="kdy-shift__arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h42M36 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="kdy-shift__to">
+          <span class="kdy-tag kdy-tag--violet">V2</span>
+          <h3>La liste de courses a rejoint Mon Kaddy.</h3>
+          <ol class="kdy-steps3"><li>préparer la liste</li><li>faire les courses</li><li>récapituler avant de terminer</li></ol>
+          <p><span class="todo">à compléter : ce que l’usage a montré</span>, alors j’ai fusionné les deux pages. Mon Kaddy se déroule désormais en trois temps : préparer la liste, faire les courses, récapituler avant de terminer.</p>
+        </div>
+      </div>
+      <div class="kdy-shift__row">
+        <div class="kdy-shift__from"><span class="kdy-tag">Prototype</span><p>Un mot de passe partagé pour tout le foyer</p></div>
+        <svg class="kdy-shift__arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h42M36 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="kdy-shift__to">
+          <span class="kdy-tag kdy-tag--violet">V2</span>
+          <h3>Un compte par personne a remplacé le mot de passe du foyer.</h3>
+          <p>Pour un prototype réservé à mon foyer, un mot de passe partagé suffisait. Pour ouvrir Kaddy à des foyers testeurs qui s’inscrivent seuls, j’ai donné à chaque membre son propre compte. Un code foyer de 8 caractères, valable 7 jours, sert à inviter les autres membres.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Le tunnel d'inscription, et le code foyer en grand posé dessus. -->
+    <figure class="kdy-signup" data-viewer="Le tunnel d’inscription">
+      <div class="kdy-browser">
+        <span class="kdy-browser__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <img src="assets/kaddy/produit/inscription.webp" width="1160" height="720" loading="lazy" decoding="async"
+             alt="Le tunnel d’inscription : l’e-mail, et le code foyer si on en a reçu un.">
+      </div>
+      <div class="kdy-code" aria-hidden="true">
+        <span class="kdy-code__label">Code foyer</span>
+        <span class="kdy-code__cells"><i>7</i><i>Q</i><i>4</i><i>M</i><b>-</b><i>X</i><i>2</i><i>K</i><i>P</i></span>
+        <span class="kdy-code__meta">8 caractères · valable 7 jours</span>
+      </div>
+    </figure>
+
+    <p class="kdy-prose kdy-prose--center">
+      Chaque foyer reste entièrement séparé des autres : recettes, menu, liste et
+      coches. La seule exception est choisie par le foyer : partager ses recettes,
+      qu’un autre foyer copie alors dans son propre catalogue : le positionnement
+      ne change pas. L’option est désactivée par défaut.
+    </p>
+  </section>
+
+  <!-- ======================= 06 · LES DÉTAILS =======================
+       Deux planches : le design system (claire), puis les téléphones (jaune),
+       où chaque détail est posé à côté de l'écran qui le montre. -->
+  <section class="kdy-sheet kdy-sheet--paper" aria-labelledby="kdy-details">
+    <header class="kdy-head">
+      <p class="kdy-label"><span>06 / 09</span></p>
+      <h2 class="kdy-title" id="kdy-details">Les détails</h2>
+      <div class="kdy-head__text">
+        <p><strong>Un design system en tokens</strong> : couleurs, arrondis, tailles de texte et durées d’animation sont des variables ; aucune couleur, aucun arrondi ni aucune taille de texte n’est écrit en dur.</p>
+      </div>
+    </header>
+
+    <div class="kdy-ds">
+      <div class="kdy-ds__type">
+        <span class="kdy-ds__aa" aria-hidden="true">Aa</span>
+        <p><strong>Trois familles typographiques, chacune son rôle</strong></p>
+        <dl>
+          <div><dt class="kdy-ds__bricolage">Bricolage Grotesque</dt><dd>les titres</dd></div>
+          <div><dt>Figtree</dt><dd>le texte</dd></div>
+          <div><dt class="kdy-ds__mono">IBM Plex Mono</dt><dd>les dates et les quantités</dd></div>
+        </dl>
+      </div>
+      <div class="kdy-ds__colors">
+        <ul class="kdy-swatches" aria-label="La palette">
+          <li style="--c:#1A2148" class="is-dark">encre<br>#1A2148</li>
+          <li style="--c:#5442D0" class="is-dark is-wide">violet<br>#5442D0</li>
+          <li style="--c:#E4DFFE">lavande<br>#E4DFFE</li>
+          <li style="--c:#FEE031">jaune<br>#FEE031</li>
+          <li style="--c:#DDE3B8">légumes</li>
+          <li style="--c:#FAF6C2">féculents</li>
+          <li style="--c:#FCE1D3">protéines</li>
+          <li style="--c:#E3F0F8">laitiers</li>
+        </ul>
+        <p class="kdy-pin kdy-pin--static"><strong>Le violet est réservé à l’action et à l’état</strong> : focus, case cochée, jour en cours, lien. Le décor utilise des tons pastel.</p>
+      </div>
+      <div class="kdy-ds__comp" aria-hidden="true">
+        <span class="kdy-ui-btn kdy-ui-btn--jaune">Lancer les courses</span>
+        <span class="kdy-ui-btn kdy-ui-btn--ink">Ajouter au menu</span>
+        <span class="kdy-ui-btn">Recettes</span>
+        <div class="kdy-ui__row is-done"><span class="kdy-ui__box"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/></svg></span><span><s>Blanc de poulet</s></span><span class="kdy-ui__qty">12 pièces</span></div>
+      </div>
+      <div class="kdy-ds__a11y">
+        <div class="kdy-target44" aria-hidden="true"><span>44 × 44</span><i>24</i></div>
+        <p><strong>L’accessibilité</strong> : des cibles de 44 × 44 px (32 px pour les lignes des menus «&nbsp;…&nbsp;»), au-dessus du minimum WCAG 2.2 AA de 24 px (critère 2.5.8) ; un focus visible partout ; une alternative à chaque animation. J’ai assombri les textes de 11 et 12 px pour atteindre un contraste de 4,5:1. Aucun audit complet n’a encore été mené.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kdy-sheet kdy-sheet--jaune kdy-phones-sheet" aria-label="Les détails, écran par écran">
+    <p class="kdy-phones-sheet__title">Pensé pour <em>une main</em>, en magasin</p>
+    <div class="kdy-trio" data-viewer="Kaddy sur téléphone">
+      <figure class="kdy-trio__item">
+        <div class="kdy-phone"><img src="assets/kaddy/details/menu.webp" width="720" height="1558" loading="lazy" decoding="async" alt="Le Menu sur téléphone."></div>
+        <figcaption class="kdy-note"><strong>Une mascotte au crayon et à la gouache</strong> accompagne chaque titre de page et les états vides.</figcaption>
+      </figure>
+      <figure class="kdy-trio__item">
+        <div class="kdy-phone"><img src="assets/kaddy/cover/courses.webp" width="720" height="1558" loading="lazy" decoding="async" alt="Mon Kaddy en mode courses sur téléphone."></div>
+        <figcaption class="kdy-note"><strong>Les erreurs se rattrapent</strong> : «&nbsp;Tout décocher&nbsp;» s’annule pendant quelques secondes.
+          <span class="kdy-ui kdy-ui--snack" aria-hidden="true">Tout décoché<b>Annuler</b></span></figcaption>
+      </figure>
+      <figure class="kdy-trio__item">
+        <div class="kdy-phone"><img src="assets/kaddy/details/placard.webp" width="720" height="1558" loading="lazy" decoding="async" alt="Mon placard sur téléphone."></div>
+        <figcaption class="kdy-note"><strong><em>Mon placard</em> plutôt qu’un stock</strong> : ce que le foyer a toujours chez lui sort de la liste, sans quantités. «&nbsp;Plus assez&nbsp;» le remet dans la liste. J’ai écarté un inventaire avec quantités.</figcaption>
+      </figure>
+    </div>
+    <div class="kdy-end">
+      <img src="assets/kaddy/details/termine.webp" width="480" height="320" alt="" loading="lazy" decoding="async">
+      <div>
+        <span class="kdy-ui kdy-ui--done" aria-hidden="true">Tout est dans le caddie&nbsp;!</span>
+        <p><strong>La fin se voit</strong> : la coche qui complète la liste affiche «&nbsp;Tout est dans le caddie&nbsp;!&nbsp;», puis le récapitulatif.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Les interactions : quatre scènes rejouées en boucle, du HTML et du CSS
+       calqués sur Kaddy (mêmes durées, mêmes courbes). Le JS ne pose que
+       `is-playing` quand une scène est à l'écran ; sans JS ou en mouvement
+       réduit, chaque scène reste sur son état de départ, lisible. Elles sont
+       décoratives (aria-hidden) : le texte de chaque carte dit ce qu'elles
+       montrent. Textes provisoires, à valider par Vincent. -->
+  <section class="kdy-sheet kdy-sheet--lav kdy-motion" aria-labelledby="kdy-motion-t">
+    <h2 class="kdy-motion__title" id="kdy-motion-t">Des animations <em>qui expliquent</em></h2>
+    <p class="kdy-motion__lede">Dans Kaddy, une animation montre un changement d’état, jamais un décor. Quatre d’entre elles, rejouées ici.</p>
+    <ul class="kdy-motion__grid">
+      <li class="kdy-demo">
+        <div class="kdy-demo__stage kdy-drag" aria-hidden="true">
+          <p class="kdy-drag__h">Cette semaine</p>
+          <span class="kdy-drag__day" style="top:20%">lun.<b>15</b></span>
+          <span class="kdy-drag__day" style="top:46%">mar.<b>16</b></span>
+          <span class="kdy-drag__day" style="top:72%">mer.<b>17</b></span>
+          <span class="kdy-drag__meal" style="top:20%"><b>Bœuf aux oignons</b><i>2 pers.</i></span>
+          <span class="kdy-drag__meal kdy-drag__empty" style="top:46%">+ Ajouter</span>
+          <span class="kdy-drag__meal" style="top:72%"><b>Gnocchi, crème de courgette</b><i>3 pers.</i></span>
+          <span class="kdy-drag__meal kdy-drag__placed" style="top:46%"><b>Fajitas</b><i>4 pers.</i></span>
+          <div class="kdy-drag__panel"><p>Recettes</p></div>
+          <span class="kdy-drag__row kdy-drag__src" style="top:26%"><i class="is-p"></i>Fajitas</span>
+          <span class="kdy-drag__row" style="top:44%"><i class="is-l"></i>Quinoa poulet brocolis</span>
+          <span class="kdy-drag__row" style="top:62%"><i class="is-f"></i>Burger poulet curry</span>
+          <span class="kdy-drag__row kdy-drag__ghost" style="top:26%"><i class="is-p"></i>Fajitas</span>
+          <svg class="kdy-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.6 3.6 6.9-2.7 1.4-3.6-6.9L5.5 18.6z" fill="#1A2148" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="kdy-demo__text"><strong>Glisser une recette dans un repas.</strong> La carte se soulève et penche avec la vitesse du geste ; tout le repas devient la zone de dépôt.</p>
+      </li>
+      <li class="kdy-demo">
+        <div class="kdy-demo__stage kdy-fin" aria-hidden="true">
+          <p class="kdy-fin__h">Courses</p>
+          <span class="kdy-fin__count"><span>11 / 12</span><span>12 / 12</span></span>
+          <div class="kdy-fin__aisle">
+            <p class="kdy-fin__head">Fruits &amp; légumes</p>
+            <span class="kdy-fin__row is-done"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><s>Avocats</s><b>2 pièces</b></span>
+            <span class="kdy-fin__row is-done"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><s>Citrons verts</s><b>3 pièces</b></span>
+            <span class="kdy-fin__row kdy-fin__last"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><s>Coriandre</s><b>1 botte</b></span>
+          </div>
+          <div class="kdy-fin__fete">
+            <span class="kdy-fin__stage"><span class="kdy-fin__burst"><i style="--a:0deg;--d:16cqw;--r:0deg;--c:#9C90FC"></i><i style="--a:27deg;--d:22cqw;--r:67deg;--c:#fff"></i><i style="--a:40deg;--d:28cqw;--r:134deg;--c:#F87A56"></i><i style="--a:67deg;--d:16cqw;--r:201deg;--c:#5A9868"></i><i style="--a:80deg;--d:22cqw;--r:268deg;--c:#3E78B2"></i><i style="--a:107deg;--d:28cqw;--r:335deg;--c:#5442D0"></i><i style="--a:120deg;--d:16cqw;--r:42deg;--c:#9C90FC"></i><i style="--a:147deg;--d:22cqw;--r:109deg;--c:#fff"></i><i style="--a:160deg;--d:28cqw;--r:176deg;--c:#F87A56"></i><i style="--a:187deg;--d:16cqw;--r:243deg;--c:#5A9868"></i><i style="--a:200deg;--d:22cqw;--r:310deg;--c:#3E78B2"></i><i style="--a:227deg;--d:28cqw;--r:17deg;--c:#5442D0"></i><i style="--a:240deg;--d:16cqw;--r:84deg;--c:#9C90FC"></i><i style="--a:267deg;--d:22cqw;--r:151deg;--c:#fff"></i><i style="--a:280deg;--d:28cqw;--r:218deg;--c:#F87A56"></i><i style="--a:307deg;--d:16cqw;--r:285deg;--c:#5A9868"></i><i style="--a:320deg;--d:22cqw;--r:352deg;--c:#3E78B2"></i><i style="--a:347deg;--d:28cqw;--r:59deg;--c:#5442D0"></i></span><img src="assets/kaddy/details/termine.webp" width="480" height="320" alt="" loading="lazy" decoding="async"></span>
+            <p>Tout est dans le caddie&nbsp;!</p>
+          </div>
+          <svg class="kdy-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.6 3.6 6.9-2.7 1.4-3.6-6.9L5.5 18.6z" fill="#1A2148" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="kdy-demo__text"><strong>Terminer les courses.</strong> La dernière coche fait la fête : la mascotte et des confettis aux couleurs des rayons, avant le récapitulatif.</p>
+      </li>
+      <li class="kdy-demo">
+        <div class="kdy-demo__stage kdy-cx" aria-hidden="true">
+          <img class="kdy-cx__scribble kdy-cx__scribble--l" src="assets/kaddy/interactions/gribouillis-gauche.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+          <img class="kdy-cx__scribble kdy-cx__scribble--r" src="assets/kaddy/interactions/gribouillis-droite.webp" width="480" height="320" alt="" loading="lazy" decoding="async">
+          <div class="kdy-cx__pitch">
+            <span class="kdy-cx__badge">Bienvenue sur <b>Kaddy</b></span>
+            <p class="kdy-cx__tagline">On mange quoi ce soir&nbsp;?</p>
+            <p class="kdy-cx__lede">Le menu de la semaine, la liste de courses qui suit, partagée en direct avec le foyer.</p>
+          </div>
+          <ul class="kdy-cx__cards">
+            <li class="kdy-cx__card is-1"><span class="kdy-cx__art"><img class="kdy-cx__still" src="assets/kaddy/parcours/planifier-fixe.webp" width="220" alt="" loading="lazy" decoding="async"><img class="kdy-cx__anim" src="assets/kaddy/parcours/planifier.webp" width="220" alt="" loading="lazy" decoding="async"></span><span class="kdy-cx__label"><b>Planifier</b> le menu</span></li>
+            <li class="kdy-cx__card is-2"><span class="kdy-cx__art"><img class="kdy-cx__still" src="assets/kaddy/parcours/acheter-fixe.webp" width="220" alt="" loading="lazy" decoding="async"><img class="kdy-cx__anim" src="assets/kaddy/parcours/acheter.webp" width="220" alt="" loading="lazy" decoding="async"></span><span class="kdy-cx__label"><b>Simplifier</b> les courses</span></li>
+            <li class="kdy-cx__card is-3"><span class="kdy-cx__art"><img class="kdy-cx__still" src="assets/kaddy/parcours/cuisiner-fixe.webp" width="220" alt="" loading="lazy" decoding="async"><img class="kdy-cx__anim" src="assets/kaddy/parcours/cuisiner.webp" width="220" alt="" loading="lazy" decoding="async"></span><span class="kdy-cx__label"><b>Cuisiner</b> sereinement</span></li>
+          </ul>
+        </div>
+        <p class="kdy-demo__text"><strong>Le panneau de connexion.</strong> Toutes les 4 secondes, la mise en avant passe à la carte suivante, et seule l’illustration de la carte active s’anime.</p>
+      </li>
+      <li class="kdy-demo">
+        <div class="kdy-demo__stage kdy-share" aria-hidden="true">
+          <p class="kdy-share__h">Menu</p>
+          <p class="kdy-share__nav">‹&nbsp; Cette semaine &nbsp;›</p>
+          <span class="kdy-share__btn kdy-share__btn--ghost">Recettes</span>
+          <span class="kdy-share__btn kdy-share__go">
+            <span class="kdy-share__icon">
+              <svg class="kdy-share__arrow" viewBox="0 0 24 24"><path d="M5.22181 4.86964C6.30256 4.77408 9.53385 4.63766 10.2447 5.43777C10.3946 5.90718 10.4069 5.68625 10.2309 6.12446C9.12121 6.97377 4.87802 6.66154 3.30916 6.64009C3.52779 10.3007 3.69419 16.8893 3.54844 20.3862C7.94293 20.3653 12.6743 20.3029 17.0537 20.4378C17.0399 18.3112 16.9231 15.4936 17.359 13.4663C17.7068 13.2971 17.7179 13.2545 18.1056 13.3197C19.2468 14.1476 19.5259 21.7689 17.7755 21.9504C15.0008 22.2382 4.94682 22.8053 2.64368 21.7882C1.13119 20.2394 1.39793 7.94895 2.28342 5.54465C2.49654 4.96647 4.65393 4.90539 5.22181 4.86964Z"/><path d="M19.0584 1.71009C20.6699 1.63983 22.8946 1.16898 22.3529 3.69176C22.049 5.1036 21.8758 12.1628 20.2423 12.3163C19.2482 11.9145 18.6321 10.966 17.9598 10.1227C14.5869 11.4504 12.9795 12.6135 10.4839 15.1764C9.93802 15.8627 9.66714 16.3727 8.84219 16.6325C7.87974 16.4673 8.00201 15.389 8.15187 14.5966C8.85038 10.9219 10.6901 7.49502 13.733 5.24951C10.9803 2.66896 11.7847 1.99737 15.1837 1.88613C16.4487 1.84474 17.7879 1.76496 19.0584 1.71009ZM20.7166 3.3852C20.4815 3.36321 20.4182 3.34863 20.1831 3.36238C18.2238 3.43278 16.2286 3.52537 14.272 3.57225C14.6996 4.01362 15.5508 4.69306 15.5563 5.35304C15.5577 5.60136 9.11452 11.7831 10.1952 13.4051L10.7877 12.7833C13.0922 10.5705 15.0929 9.11579 18.2993 8.37576C18.9978 8.94899 19.2688 9.23105 19.8737 9.91014C19.981 9.16618 20.8926 3.75165 20.7166 3.3852Z" fill-rule="evenodd"/></svg>
+              <svg class="kdy-share__check" viewBox="0 0 24 24"><path d="M18.8576 5.1578C19.2677 4.74778 19.932 4.74785 20.342 5.1578C20.7521 5.56785 20.7521 6.23212 20.342 6.64218C16.7947 10.1896 13.7302 14.0427 10.5354 18.2359C10.3486 18.4811 10.0629 18.6317 9.75511 18.648C9.44745 18.6642 9.1483 18.5449 8.93675 18.3209C7.23098 16.5148 5.75328 14.9394 4.0803 13.3648C3.65805 12.9674 3.63801 12.3027 4.03538 11.8805C4.43282 11.4582 5.09748 11.4381 5.51976 11.8355C6.95449 13.1859 8.24728 14.5363 9.61546 15.983C12.5633 12.1426 15.4905 8.52495 18.8576 5.1578Z"/></svg>
+              <i class="kdy-share__fly"></i>
+            </span>
+            <span class="kdy-share__labels"><span>Partager</span><span>Image copiée</span></span>
+          </span>
+          <div class="kdy-share__week"><span class="kdy-share__day"><b>lun.</b>15<i class="is-p"></i><i class="is-l"></i></span><span class="kdy-share__day"><b>mar.</b>16<i class="is-f"></i><i></i></span><span class="kdy-share__day"><b>mer.</b>17<i class="is-l"></i><i class="is-p"></i></span><span class="kdy-share__day"><b>jeu.</b>18<i></i><i class="is-f"></i></span><span class="kdy-share__day"><b>ven.</b>19<i class="is-p"></i><i class="is-l"></i></span><span class="kdy-share__day"><b>sam.</b>20<i class="is-f"></i><i class="is-p"></i></span><span class="kdy-share__day"><b>dim.</b>21<i class="is-l"></i><i></i></span></div>
+          <svg class="kdy-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.6 3.6 6.9-2.7 1.4-3.6-6.9L5.5 18.6z" fill="#1A2148" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="kdy-demo__text"><strong>Partager le menu.</strong> La semaine part en image : une petite fiche s’envole du bouton, qui confirme «&nbsp;Image copiée&nbsp;» pendant 3 secondes. Une animation conçue pour ce case study, puis ajoutée à l’app.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ======================= 07 · RÉSULTATS ======================= -->
+  <section class="kdy-sheet kdy-sheet--ink" aria-labelledby="kdy-resultats">
+    <header class="kdy-head">
+      <p class="kdy-label kdy-label--cream"><span>07 / 09</span></p>
+      <h2 class="kdy-title" id="kdy-resultats">Résultats, et comment je les mesurerai</h2>
+      <div class="kdy-head__text">
+        <p><strong>Les faits.</strong> Relevés dans l’app pour mon foyer : en moyenne 9 repas saisis par semaine sur les 14 possibles, et 30 recettes dans le catalogue. La base de produits partagée compte 569 produits pré-enregistrés, chacun déjà rangé dans l’un des 27 rayons.</p>
+      </div>
+    </header>
+
+    <ul class="kdy-nums">
+      <li class="kdy-nums__big" style="--c: var(--k-jaune)"><b>20<i>min</i></b><span><strong>Le temps gagné.</strong> Faire les courses me prend environ 20 minutes de moins qu’avant Kaddy, selon mon estimation.</span></li>
+      <li style="--c: var(--k-lav)"><b>9<i>/14</i></b><span>repas saisis en moyenne chaque semaine</span></li>
+      <li style="--c: var(--k-leg-fond)"><b>30</b><span>recettes dans le catalogue du foyer</span></li>
+      <li style="--c: var(--k-orange-doux)"><b>569</b><span>produits pré-enregistrés, déjà rangés par rayon</span></li>
+      <li style="--c: var(--k-lait-fond)"><b>27</b><span>rayons, dans l’ordre d’un supermarché français</span></li>
+    </ul>
+
+    <div class="kdy-split kdy-split--cream">
+      <p class="kdy-statement">Les objectifs restent des cibles.</p>
+      <p class="kdy-prose">Je n’ai pas encore chronométré la planification d’une semaine : les 5 minutes sont une cible, pas un résultat.</p>
+    </div>
+
+    <!-- Le Bilan de la semaine, recomposé en HTML d'après l'écran de Kaddy :
+         la capture portait son propre cadre, qui doublait l'arrondi de la
+         figure. Les valeurs sont celles de l'écran (données de démonstration). -->
+    <figure class="kdy-bilan">
+      <div class="kdy-bilan__card">
+        <div class="kdy-bilan__week">
+          <p class="kdy-bilan__kicker">Bilan de la semaine</p>
+          <p class="kdy-bilan__verdict">Belle semaine variée&nbsp;!<br>Un peu court en fruits.</p>
+          <div class="kdy-bilan__meals">
+            <span>Repas prévus</span><b>9/14</b>
+            <i style="--v: 64.3%"></i>
+          </div>
+          <dl class="kdy-bilan__stats">
+            <div><dt>9</dt><dd>différents</dd></div>
+            <div><dt>0</dt><dd>restes</dd></div>
+            <div><dt>3</dt><dd>nouvelles</dd></div>
+          </dl>
+        </div>
+        <div class="kdy-bilan__plate">
+          <p class="kdy-bilan__plate-head"><span>Dans l’assiette</span><b>30 portions</b></p>
+          <div class="kdy-bilan__bar" aria-hidden="true">
+            <i style="--n: 8; --c: #A3AD5E"></i>
+            <i style="--n: 6; --c: #D7C81E"></i>
+            <i style="--n: 7; --c: #E2875E"></i>
+            <i style="--n: 8; --c: #5B8FB9"></i>
+            <i style="--n: 1; --c: #A99BF5"></i>
+          </div>
+          <ul class="kdy-bilan__groups">
+            <li style="--c: #A3AD5E">Légumes<b>8</b></li>
+            <li style="--c: #D7C81E">Féculents<b>6</b></li>
+            <li style="--c: #E2875E">Viande, poisson<b>7</b></li>
+            <li style="--c: #5B8FB9">Laitiers<b>8</b></li>
+            <li style="--c: #A99BF5">Légumineuses<b class="is-low">1</b></li>
+            <li style="--c: #DB72B8">Fruits<b class="is-low">0</b></li>
+          </ul>
+          <p class="kdy-bilan__todo"><span>15 ingrédients à classer</span><span>Classer&nbsp;→</span></p>
+        </div>
+      </div>
+      <figcaption>Données de démonstration.</figcaption>
+    </figure>
+
+    <h3 class="kdy-subtitle">Les signaux que je suivrai, foyer par foyer.</h3>
+    <p class="kdy-prose">Avec une poignée de foyers, un pourcentage n’aurait pas de sens. Chaque signal a donc un seuil qui déclenche une remise en question <span class="todo">à compléter : seuils à confirmer</span> :</p>
+    <ul class="kdy-signals">
+      <li><img src="assets/kaddy/resultats/semaine.webp" width="200" height="190" alt="" loading="lazy" decoding="async">
+        <span class="kdy-tag kdy-tag--cream">Planifier</span><b>3 semaines</b>
+        <p>si un foyer ne remplit aucun repas pendant 3 semaines de suite, je l’interroge pour comprendre pourquoi ;</p></li>
+      <li><img src="assets/kaddy/decisions/a-completer.webp" width="300" height="223" alt="" loading="lazy" decoding="async">
+        <span class="kdy-tag kdy-tag--cream">Faire les courses</span><b>2 semaines</b>
+        <p>si un foyer planifie 2 semaines de suite sans lancer les courses, je cherche pourquoi la liste ne lui sert pas en magasin ;</p></li>
+      <li><img src="assets/kaddy/resultats/varier.webp" width="270" height="256" alt="" loading="lazy" decoding="async">
+        <span class="kdy-tag kdy-tag--cream">Varier</span><b>4 semaines</b>
+        <p>si aucune recette «&nbsp;pas cuisinée depuis longtemps&nbsp;» ne revient au menu en 4 semaines, je revois les suggestions «&nbsp;Pas cuisinées depuis longtemps&nbsp;» du Menu, censées les faire revenir.</p></li>
+    </ul>
+  </section>
+
+  <!-- ======================= 08 · CONSTRUIRE AVEC CLAUDE CODE ======================= -->
+  <section class="kdy-sheet kdy-sheet--paper" aria-labelledby="kdy-claude">
+    <header class="kdy-head">
+      <p class="kdy-label"><span>08 / 09</span></p>
+      <h2 class="kdy-title" id="kdy-claude">Construire avec Claude Code</h2>
+      <div class="kdy-head__text">
+        <p>J’ai pris toutes les décisions produit et design ; Claude Code a écrit l’essentiel du code, sous ma direction. Je l’ai traité comme un développeur à qui l’on confie une spécification. <code>PRODUCT.md</code> et <code>DESIGN.md</code> décrivent le produit et le design system ; Figma reste la référence des écrans.</p>
+      </div>
+    </header>
+
+    <div class="kdy-method">
+      <div class="kdy-method__visual">
+      <img class="kdy-method__scene" src="assets/kaddy/scenes/methode.webp" width="1200" height="838" alt="" loading="lazy" decoding="async">
+      <div class="kdy-file" aria-hidden="true">
+        <span class="kdy-file__name">CLAUDE.md</span>
+        <ol>
+          <li>une fonctionnalité par session</li>
+          <li>un plan court avant le code</li>
+          <li>lint</li>
+          <li>build</li>
+          <li>contrôle manuel à 390 et 1 440 px</li>
+        </ol>
+      </div>
+      </div>
+      <p class="kdy-prose">Les règles du projet (<code>CLAUDE.md</code>) imposent une fonctionnalité par session, un plan court avant le code, puis des vérifications avant chaque livraison : lint, build et contrôle manuel à 390 et 1 440 px. Il n’y a pas de tests automatisés.</p>
+    </div>
+
+    <figure class="kdy-flow">
+      <ol aria-hidden="true">
+        <li><span>Issue GitHub</span><code>@claude</code></li>
+        <li><span>Branche</span></li>
+        <li><span>Pull request</span></li>
+        <li class="is-soft"><span>Préproduction</span><small>Vercel, par branche</small></li>
+        <li class="is-main"><span>main</span><small>la production</small></li>
+      </ol>
+      <figcaption class="kdy-prose">Depuis novembre 2026, chaque changement passe par une branche et une pull request ; Vercel déploie une préproduction par branche, et la production suit <code>main</code>. Une mention <code>@claude</code> dans une issue GitHub lance aussi Claude Code, qui travaille sur une branche et publie dans l’issue son lien de préproduction.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ======================= 09 · ENSEIGNEMENTS ET SUITE ======================= -->
+  <section class="kdy-sheet kdy-sheet--ink" aria-labelledby="kdy-suite">
+    <header class="kdy-head">
+      <p class="kdy-label kdy-label--cream"><span>09 / 09</span></p>
+      <h2 class="kdy-title" id="kdy-suite">Enseignements et suite</h2>
+    </header>
+    <div class="kdy-learn">
+      <article>
+        <h3>Ce que je ferais autrement</h3>
+        <p>Prévoir des comptes personnels dès le prototype, même pour un seul foyer. Le passage au produit a demandé de migrer les données et de retirer le mot de passe partagé. <span class="todo">à compléter : confirmer cet enseignement</span></p>
+      </article>
+      <article>
+        <h3>Ce que change un designer qui livre lui-même</h3>
+        <p>Une décision se teste dans le vrai produit, sur nos vraies courses, en quelques jours. <em>Mon placard</em> a été décidé et livré le même jour, le 17 décembre.</p>
+      </article>
+      <article>
+        <h3>La suite</h3>
+        <p>Décider quand ouvrir plusieurs foyers par compte, et livrer la suppression de compte. Les testeurs doivent encore confirmer que la liste remplie à partir du menu sert aussi en magasin dans d’autres foyers que le mien, et que la cible des 5 minutes tient.</p>
+      </article>
+    </div>
+    <div class="kdy-outro">
+      <img src="assets/kaddy/methode/cuisiner.webp" width="520" height="347" alt="" loading="lazy" decoding="async">
+      <a class="case-btn" href="https://kaddy-lake.vercel.app/menu" target="_blank" rel="noopener"
+         aria-label="Ouvrir Kaddy, sur connexion — ouvre un nouvel onglet">
+        Ouvrir Kaddy
+        <span class="case-btn__meta">sur connexion</span>
+        <svg class="case-btn__arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" focusable="false">
+          <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <nav class="case-foot" data-stat="Fin de page" aria-label="Navigation entre projets">
+    <a class="case-foot__back" href="./#projets">
+      <svg class="case-back__arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" focusable="false">
+        <path d="M9 5H1M5 1L1 5L5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Tous les projets
+    </a>
+
+    <a class="case-foot__next" href="projet-jm">Projet suivant — Jacquie &amp; Michel</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="logo" href="./">
+      <span>Waldmann</span>
+      <span>Vincent</span>
+    </a>
+
+    <nav class="site-footer__nav">
+      <a href="./#a-propos">À propos</a>
+      <a href="./#parcours">Parcours</a>
+      <a href="./#projets">Projets</a>
+      <a href="./#contact">Contact</a>
+      <a href="playground">Playground</a>
+    </nav>
+
+    <nav class="site-footer__nav" aria-label="Réseaux">
+      <a href="https://www.linkedin.com/in/vincent-waldmann-7989b893/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.behance.net/lefourbefromage" target="_blank" rel="noopener">Behance</a>
+      <a href="https://dribbble.com/LeFourbeFromage" target="_blank" rel="noopener">Dribbble</a>
+    </nav>
+
+    <p class="site-footer__note">© 2026 — Designé par un humain.</p>
+  </div>
+</footer>
+
+<script src="js/main.js?v=0.47"></script>
+
+</body>
+</html>

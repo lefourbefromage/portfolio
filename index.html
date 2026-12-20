@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vincent Waldmann — Product / Designer</title>
 <meta name="description" content="Product designer depuis 2013. Douze ans à concevoir et intégrer des sites à très forte audience, du premier tracé à la mise en ligne.">
-<link rel="stylesheet" href="css/style.css?v=0.46">
+<link rel="stylesheet" href="css/style.css?v=0.47">
 
 <!-- L'ICÔNE DU SITE. Les trois fichiers sont à la RACINE du dépôt et non dans
      `assets/`, qui se range par page : ils n'appartiennent à aucune page, et
@@ -63,7 +63,7 @@
 <!-- LE VOILE DE TRANSITION, en tête et sur les quatre pages : sa moitié
      « arrivée » doit s'exécuter avant le premier rendu, sinon la page apparaît
      un instant à nu avant d'être recouverte. Voir l'en-tête de `js/veil.js`. -->
-<script src="js/veil.js?v=0.46"></script>
+<script src="js/veil.js?v=0.47"></script>
 
 <!-- L'ARRIVÉE SUR L'ACCUEIL, et elle se règle AVANT le premier rendu — d'où ce
      script en tête de page et non dans `main.js`, qui charge en bas. Même parti
@@ -544,7 +544,8 @@
       <h2 class="section__title">Ascensions récentes</h2>
     </div>
 
-    <!-- Trois projets, trois cartes à gauche, et à droite UN SEUL emplacement où
+    <!-- Trois projets, trois cartes à gauche (Beepz, Swame, Kaddy ; J&M en lien
+         discret dessous), et à droite UN SEUL emplacement où
          les trois groupements se superposent : survoler une carte fait entrer le
          sien. L'`is-active` est posée dans le HTML sur le premier — sans JS c'est
          donc lui qui s'affiche, et le JS ne fait que déplacer la classe.
@@ -590,22 +591,30 @@
       </li>
 
       <li class="projects__item">
-        <a class="pcard" href="projet-jm">
-          <!-- L'icône porte son fond de marque ET ses coins arrondis dans le PNG :
-               `.pcard__icon` n'est plus qu'une boîte de dimension. -->
-          <img class="pcard__icon" src="assets/home/projects/logo-jm-left.webp" alt="" loading="lazy" decoding="async" width="220" height="220">
+        <a class="pcard" href="projet-kaddy">
+          <img class="pcard__icon" src="assets/home/projects/logo-kaddy-left.webp" alt="" loading="lazy" decoding="async" width="220" height="220">
           <span class="pcard__text">
-            <span class="pcard__name">Jacquie &amp; Michel</span>
-            <span class="pcard__tag">On dit merci qui&nbsp;?</span>
+            <span class="pcard__name">Kaddy</span>
+            <span class="pcard__tag">Du menu de la semaine à la liste de courses</span>
           </span>
         </a>
 
-        <div class="pcluster pcluster--jm" aria-hidden="true">
-          <img class="pcluster__item pcluster__item--jm-ipad"   src="assets/home/projects/jm-ipad.webp"   alt="" loading="lazy" decoding="async" width="701" height="580">
-          <img class="pcluster__item pcluster__item--jm-tshirt" src="assets/home/projects/jm-tshirt.webp" alt="" loading="lazy" decoding="async" width="490" height="766">
-          <img class="pcluster__item pcluster__item--jm-logo"   src="assets/home/projects/jm-logo.webp"   alt="" loading="lazy" decoding="async" width="490" height="518">
-          <img class="pcluster__item pcluster__item--jm-toy"    src="assets/home/projects/jm-sextoy.webp" alt="" loading="lazy" decoding="async" width="490" height="535">
+        <div class="pcluster pcluster--kaddy" aria-hidden="true">
+          <img class="pcluster__item pcluster__item--kdy-menu"     src="assets/home/projects/kdy-menu.webp"     alt="" loading="lazy" decoding="async" width="1063" height="664">
+          <img class="pcluster__item pcluster__item--kdy-phone"    src="assets/home/projects/kdy-phone.webp"    alt="" loading="lazy" decoding="async" width="334" height="697">
+          <img class="pcluster__item pcluster__item--kdy-mascotte" src="assets/home/projects/kdy-mascotte.webp" alt="" loading="lazy" decoding="async" width="668" height="377">
         </div>
+      </li>
+
+      <!-- J&M n'est plus une carte : un lien discret sous les trois autres,
+           demandé par Vincent. Il ne porte pas `.projects__item`, donc le JS
+           l'ignore et il n'a pas de groupement à faire entrer. -->
+      <li class="projects__more">
+        <a class="pmore" href="projet-jm">
+          <img class="pmore__icon" src="assets/home/projects/logo-jm-left.webp" alt="" loading="lazy" decoding="async" width="220" height="220">
+          <span>Voir aussi <b>Jacquie &amp; Michel</b>, douze ans de marque</span>
+          <span class="pmore__arrow" aria-hidden="true">→</span>
+        </a>
       </li>
 
     </ul>
@@ -659,6 +668,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=0.46"></script>
+<script src="js/main.js?v=0.47"></script>
 </body>
 </html>

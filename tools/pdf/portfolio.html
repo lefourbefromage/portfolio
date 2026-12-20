@@ -19,10 +19,13 @@
 <script>
   var mail = new Promise(function (done) {
     addEventListener('DOMContentLoaded', function () {
+      variant();
       fetch('../../index.html')
         .then(function (r) { return r.text(); })
         .then(function (html) {
-          var src = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-mail]');
+          var site = new DOMParser().parseFromString(html, 'text/html');
+          drawMap(site);
+          var src = site.querySelector('[data-mail]');
           var parts = [].map.call(src.querySelectorAll(':scope > span > span:not(.contact__at)'),
                                   function (s) { return s.textContent.trim(); });
           if (parts.length !== 2) return;
@@ -36,6 +39,55 @@
         .finally(done);
     });
   });
+
+  // LES VARIANTES. `…/portfolio.html#sans=jm` retire tout ce qui porte
+  // `data-projet="jm"` : ses pages, sa case du sommaire, sa pastille. C'est
+  // `build_pdf.py --sans-jm` qui ajoute l'ancre ; le HTML dit ce qui part.
+  // Les renvois du sommaire (« p. 08 ») sont ensuite COMPTÉS sur les pages
+  // qui restent, jamais écrits à la main : une page retirée les décale tous.
+  function variant() {
+    var without = (location.hash.match(/sans=([\w,-]+)/) || [])[1];
+    if (without) document.documentElement.dataset.sans = without.replace(/,/g, ' ');
+    if (without) without.split(',').forEach(function (name) {
+      document.querySelectorAll('[data-projet~="' + name + '"]').forEach(function (el) { el.remove(); });
+    });
+    var pages = [].slice.call(document.querySelectorAll('.page'));
+    document.querySelectorAll('.index__item[href^="#"]').forEach(function (item) {
+      var at = pages.indexOf(document.querySelector(item.getAttribute('href'))) + 1;
+      var ref = item.querySelector('.index__row > b');
+      if (at && ref) ref.textContent = 'p. ' + (at < 10 ? '0' : '') + at;
+    });
+  }
+
+  // LA CARTE DU PARCOURS. Le tracé est celui du site, relu dans `index.html` :
+  // un seul `d` à tenir, celui que `gen_route.py` et `gen_relief.py` écrivent.
+  // Chaque étape se pose au point du tracé que dit son `data-at`, et le tracé
+  // vert est le même chemin, recoupé à la dernière étape — comme sur le site.
+  function drawMap(site) {
+    var svg = document.querySelector('.map');
+    var d = site.querySelector('.trail__track').getAttribute('d');
+    if (!svg || !d) return;
+    var css = getComputedStyle(svg);
+    var x0 = parseFloat(css.getPropertyValue('--map-x')),
+        y0 = parseFloat(css.getPropertyValue('--map-y')),
+        k = parseFloat(css.getPropertyValue('--map-s'));
+    svg.setAttribute('viewBox', [x0, y0, svg.clientWidth / k, svg.clientHeight / k].join(' '));
+    var track = svg.querySelector('[data-route]');
+    track.setAttribute('d', d);
+    var total = track.getTotalLength(), last = 0;
+    document.querySelectorAll('.stop[data-at]').forEach(function (stop) {
+      var at = parseFloat(stop.dataset.at), pt = track.getPointAtLength(at * total);
+      stop.style.left = (pt.x - x0) * k + 'px';
+      stop.style.top = (pt.y - y0) * k + 'px';
+      last = Math.max(last, at);
+    });
+    var done = [];
+    for (var l = 0; l <= last * total; l += 6) {
+      var q = track.getPointAtLength(l);
+      done.push((done.length ? 'L ' : 'M ') + q.x.toFixed(1) + ' ' + q.y.toFixed(1));
+    }
+    svg.querySelector('[data-route-done]').setAttribute('d', done.join(' '));
+  }
 
   // LE RELEVÉ DES IMAGES, pour `build_pdf.py`. Chrome embarque chaque image
   // dans le PDF à sa définition d'origine et sans perte : 48 Mo au premier
@@ -114,8 +166,8 @@
 </section>
 
 <!-- ======================================================================
-     02 — À PROPOS. Les textes sont ceux du site, au mot près : ils ont été
-     écrits avec Vincent, ne les réécris pas ici sans lui.
+     02 — À PROPOS, en version courte : le profil et les chiffres du CV de
+     Vincent, à sa demande. Les paragraphes du site ne sont pas repris ici.
      ====================================================================== -->
 <section class="page about">
   <img class="topo-square topo-square--br" src="../../assets/home/about/topo-square-right.svg" alt="">
@@ -123,32 +175,21 @@
     <div>
       <p class="eyebrow"><b>01.</b> Sur les sentiers</p>
       <h2 class="title">Ce qui guide mes pas</h2>
-      <!-- Douze ans, le compte du CV, comme sur le site : à changer avec lui. -->
+      <!-- VERSION COURTE, demandée par Vincent pour le PDF : le profil et les
+           chiffres de son CV (`cv-fr.pdf`), pas les paragraphes du site. Si
+           un chiffre change dans le CV, il change ici. -->
       <p class="lede">
-        Douze ans d’expérience, et un web qui s’est réinventé plusieurs fois entre-temps.
-        Depuis 2013, les sites ont changé de forme, de rythme et de support&nbsp;— j’ai
-        grandi et je me suis adapté avec eux.
+        Senior Product Designer, douze ans d’expérience dans la conception et la
+        livraison de produits à <span class="hl">très forte audience</span>.
+        Opérationnel de la discovery au code front-end, avec des workflows
+        assistés par IA.
       </p>
-      <div class="body">
-        <p>
-          L’essentiel de ces années s’est joué sur des sites à <span class="hl">très forte
-          audience</span>, là où un écran validé le matin est vu par des centaines de milliers de
-          personnes le soir. Chaque décision compte, et c’est une excellente raison de faire
-          les choses bien.
-        </p>
-        <p>
-          Mes collègues m’ont souvent comparé à un <span class="hl">couteau suisse</span>,
-          pour ma polyvalence et mon envie de comprendre ce qui m’entoure. UX, product design,
-          création print ou intégration de site&nbsp;: je passe d’un bout à l’autre de la chaîne
-          sans changer de casquette. J’aime comprendre les gens avec qui je travaille, pour
-          échanger facilement avec eux et éviter ainsi de livrer un concept infaisable.
-        </p>
-        <p>
-          L’IA divise le métier&nbsp;; pour moi, elle travaille <span class="hl">en
-          appui</span>. Détourage, relecture ou écriture de code&nbsp;: elle accélère, mais
-          c’est moi qui tiens le crayon — je comprends ce qu’elle produit et je le corrige.
-        </p>
-      </div>
+      <ul class="stats">
+        <li><b>12 ans</b><span>d’expérience, depuis 2013</span></li>
+        <li><b>10M+</b><span>visiteurs par mois sur les sites du groupe</span></li>
+        <li><b>100K</b><span>utilisateurs sur une plateforme partie de zéro</span></li>
+        <li><b>30+</b><span>sites conçus et intégrés</span></li>
+      </ul>
     </div>
 
     <div class="about__side">
@@ -159,22 +200,21 @@
         <div><dt>Statut</dt><dd>Disponible</dd></div>
       </dl>
       <div class="skill">
+        <h3>Produit</h3>
+        <ul class="pills">
+          <li>Discovery</li><li>Roadmap &amp; priorisation</li><li>Onboarding</li><li>Tunnels de conversion</li>
+        </ul>
+      </div>
+      <div class="skill">
         <h3>Design</h3>
         <ul class="pills">
-          <li>UX Research</li><li>UX Design</li><li>UI Design</li>
-          <li>Wireframing</li><li>Design System</li><li>Graphic Design</li>
+          <li>UX Design</li><li>UI Design</li><li>Design system</li><li>Prototypage</li><li>Recherche utilisateur</li>
         </ul>
       </div>
       <div class="skill">
-        <h3>Dev</h3>
+        <h3>Technique &amp; outils</h3>
         <ul class="pills">
-          <li>HTML / CSS</li><li>Sass / Less</li><li>JavaScript</li><li>Responsive design</li>
-        </ul>
-      </div>
-      <div class="skill">
-        <h3>Outils</h3>
-        <ul class="pills">
-          <li>Figma</li><li>Suite Adobe</li><li>Affinity</li><li>Git / GitHub</li>
+          <li>HTML / CSS</li><li>JavaScript</li><li>Git</li><li>Figma</li><li>Suite Adobe</li><li>Affinity</li>
         </ul>
       </div>
       <!-- Le CV, comme sur le site : le français d'abord. Les URL sont absolues —
@@ -189,278 +229,153 @@
 </section>
 
 <!-- ======================================================================
-     03 — LE PARCOURS, en frise. Les quatre étapes, leurs textes et leurs
-     projets sont ceux d'`index.html` : si une étape change là-bas, elle
-     change ici. Les projets qui ont leur page dans ce PDF y renvoient ; les
-     autres pointent vers le même lien que le site. Le libellé de chaque
-     pastille est le `data-tag` de la carte du site.
+     03 — LE PARCOURS, sur LA CARTE DU SITE : le même relief, le même tracé,
+     les mêmes repères. Rien n'est recopié — le script en tête de page relit
+     le `d` de `.trail__track` dans `index.html`, y pose chaque étape à sa
+     fraction (`data-at`, les valeurs du site) et recoupe le tracé vert au
+     point de la dernière. Le cadrage est celui de `--map-x`, `--map-y` et
+     `--map-s` (dans le CSS) : la carte fait 7200 unités, la page en montre
+     2808 × 1985 à l’échelle 0,4. Si le cadrage bouge, revois les `data-side` :
+     une fiche ne doit pas couvrir le tracé.
+     Les textes sont RACCOURCIS d'après le CV, une ligne par étape. Les
+     projets n'y sont plus, à la demande de Vincent : la page suivante les
+     montre. `data-side` dit de quel côté du repère se pose la fiche.
      ====================================================================== -->
 <section class="page trail-page">
   <div class="page__bg" aria-hidden="true"></div>
+  <svg class="map" aria-hidden="true">
+    <path class="map__track" data-route></path>
+    <path class="map__done" data-route-done></path>
+  </svg>
+
   <p class="eyebrow"><b>02.</b> Suivez le guide</p>
   <h2 class="title">Carnet de routes</h2>
 
-  <!-- Le chemin qui relie les quatre pastilles : une courbe qui passe PAR leurs
-       centres (x = début de chaque colonne + 9, y = 268 + le point du tracé). Avec
-       quatre colonnes de 231 px et 26 de gouttière, les centres tombent en x = 69,
-       326, 584 et 841. Si tu déplaces une pastille, recalcule le tracé avec elle. -->
-  <svg class="trail-line" viewBox="0 0 1123 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M -40 48 C -22 46, 16 37, 69 33 C 150 27, 250 17, 326 17 C 410 17, 500 37, 584 37 C 670 37, 760 23, 841 23 C 930 23, 1118 39, 1163 42"/>
-  </svg>
-
   <ol class="stops">
-    <li class="stop">
-      <span class="stop__pin" style="--y: -8px"></span>
-      <p class="stop__year">2012</p>
-      <h3 class="stop__role">Graphiste</h3>
-      <p class="stop__org">Nouveau Monde DDB<span>·</span>Lyon</p>
-      <p class="stop__note">Chargé de la création de visuels et de supports web (newsletter, articles, vidéo) pour les clients de l’agence&nbsp;: Wedze, Pilot, SPAR…</p>
+    <li class="stop" data-at="0.133" data-side="se">
+      <span class="stop__pin"></span>
+      <div class="stop__card">
+        <p class="stop__year">2012</p>
+        <h3 class="stop__role">Graphiste</h3>
+        <p class="stop__org">Nouveau Monde DDB<span>·</span>Lyon</p>
+        <p class="stop__note">Visuels et supports web pour les clients de l’agence&nbsp;: Wedze, Pilot, SPAR…</p>
+      </div>
     </li>
-    <li class="stop">
-      <span class="stop__pin" style="--y: -24px"></span>
-      <p class="stop__year">2013</p>
-      <h3 class="stop__role">Lead Web Designer</h3>
-      <p class="stop__org">ARES SAS<span>·</span>Paris &amp; Pau</p>
-      <p class="stop__note">Pilotage de l’UX, du design produit et de l’intégration front-end de 30+ sites, de la spécification à la mise en production. Refonte du tunnel de paiement sur l’ensemble des sites du groupe, et lancement d’une plateforme de créateurs.</p>
-      <ul class="stop__projs">
-        <li><a class="proj" href="https://straceo.com/"><img src="../../assets/home/projects/straceo-icon.png" alt=""><b>Straceo</b><span>Site en ligne</span></a></li>
-        <li><a class="proj" href="#jm"><img src="../../assets/home/projects/logo-jm-left.webp" alt=""><b>Jacquie &amp; Michel</b><span>p. 05</span></a></li>
-        <li><a class="proj" href="#jimizz"><img src="../../assets/home/projects/logo-jimizz-left.webp" alt=""><b>Jimizz</b><span>p. 15</span></a></li>
-      </ul>
+    <li class="stop" data-at="0.203" data-side="ne">
+      <span class="stop__pin"></span>
+      <div class="stop__card">
+        <p class="stop__year">2013</p>
+        <h3 class="stop__role">Lead Web Designer</h3>
+        <p class="stop__org">ARES SAS<span>·</span>Paris &amp; Pau</p>
+        <p class="stop__note">UX, design produit et intégration front-end de 30+ sites. Refonte du tunnel de paiement.</p>
+      </div>
     </li>
-    <li class="stop">
-      <span class="stop__pin" style="--y: -4px"></span>
-      <p class="stop__year">2023</p>
-      <h3 class="stop__role">Lead Product Designer</h3>
-      <p class="stop__org">ZXY Corp<span>·</span>Budapest</p>
-      <p class="stop__note">Pilotage du design produit et de la roadmap des sites du groupe (10M+ visiteurs/mois), de la discovery au lancement. Croissance de la plateforme de créateurs jusqu’à 5K+ créateurs et 100K utilisateurs. Management de l’équipe design.</p>
-      <ul class="stop__projs">
-        <li><a class="proj" href="https://www.figma.com/design/dmhswhpwWjxN8aculejeqU/Swame-Main?node-id=75-90&amp;t=ZyvxlG81VmcK5AZZ-1"><i class="proj__swame"></i><b>Swame</b><span>Figma</span></a></li>
-        <li><a class="proj" href="https://jacquia.com/"><img src="../../assets/home/projects/jacquia-icon.svg" alt=""><b>JacquIA</b><span>Site en ligne</span></a></li>
-      </ul>
+    <li class="stop" data-at="0.343" data-side="w">
+      <span class="stop__pin"></span>
+      <div class="stop__card">
+        <p class="stop__year">2023</p>
+        <h3 class="stop__role">Lead Product Designer</h3>
+        <p class="stop__org">ZXY Corp<span>·</span>Budapest</p>
+        <p class="stop__note">Design produit et roadmap des sites du groupe (10M+ visiteurs/mois). Management de l’équipe design.</p>
+      </div>
     </li>
-    <li class="stop stop--now">
-      <span class="stop__pin" style="--y: -18px"></span>
-      <p class="stop__year">2025</p>
-      <h3 class="stop__role">Product Designer</h3>
-      <p class="stop__org">Freelance<span>·</span>France</p>
-      <p class="stop__note">Conception de la landing page, du design system et de l’onboarding de Beepz, entreprise automobile californienne, en lien direct avec les développeurs. Pages de vente et campagnes orientées conversion pour un réseau média digital (140K abonnés sur X).</p>
-      <ul class="stop__projs">
-        <li><a class="proj" href="#beepz"><img src="../../assets/home/projects/logo-beepz-left.webp" alt=""><b>Beepz</b><span>p. 09</span></a></li>
-        <li><a class="proj" href="https://vpnfree-self.vercel.app/"><img src="../../assets/home/projects/vpn-free-icon.svg" alt=""><b>VPN.free</b><span>Prototype</span></a></li>
-        <li><a class="proj" href="https://tgp-creator-demo.vercel.app/editeur"><img src="../../assets/home/projects/tgp-icon.svg" alt=""><b>TGP Creator</b><span>Prototype</span></a></li>
-      </ul>
+    <li class="stop stop--now" data-at="0.413" data-side="e">
+      <span class="stop__pin"></span>
+      <div class="stop__card">
+        <p class="stop__year">2025</p>
+        <h3 class="stop__role">Product Designer</h3>
+        <p class="stop__org">Freelance<span>·</span>France</p>
+        <p class="stop__note">Landing page, design system et onboarding de Beepz. Pages de vente orientées conversion.</p>
+      </div>
     </li>
   </ol>
   <footer class="page__foot"><span>Parcours</span><span><a href="https://vincentw.fr/#parcours">vincentw.fr</a> · <span class="page__num"></span></span></footer>
 </section>
 
 <!-- ======================================================================
-     04 — LES PROJETS : le sommaire. Les trois groupements sont ceux de la
-     section projets de l'accueil, mêmes pièces, mêmes positions (cadre
-     780 × 640). Chaque carte renvoie à la page du projet dans le PDF.
+     04 — LES PROJETS : le sommaire. Cinq projets, dans l'ordre du PDF. Chaque
+     carte renvoie à la page du projet dans le PDF ; le numéro de page est
+     écrit en dur, à reprendre si une page s'ajoute ou s'en va.
      ====================================================================== -->
 <section class="page projects-page">
   <p class="eyebrow"><b>03.</b> Extraits de carte</p>
   <h2 class="title">Ascensions récentes</h2>
 
-  <div class="projects">
-    <a class="project" href="#jm">
-      <div class="cluster comp" aria-hidden="true">
-        <img style="left: 41.3%; top: 16.1%; width: 46.2%; z-index: 1" src="../../assets/home/projects/jm-ipad.webp" alt="">
-        <img style="left: 12.5%; top: 11.2%; width: 32.3%; z-index: 2" src="../../assets/home/projects/jm-tshirt.webp" alt="">
-        <img style="left: 47.2%; top: 47.3%; width: 32.3%; z-index: 3; --rot: 6deg" src="../../assets/home/projects/jm-logo.webp" alt="">
-        <img style="left: 24.8%; top: 45.9%; width: 32.3%; z-index: 4" src="../../assets/home/projects/jm-sextoy.webp" alt="">
+  <div class="index">
+    <a class="index__item" href="#beepz">
+      <div class="shot"><img src="../../assets/beepz/hero-after.webp" alt=""></div>
+      <div class="index__row">
+        <img class="index__icon" src="../../assets/home/projects/logo-beepz-left.webp" alt="">
+        <div><p class="index__name">Beepz</p><p class="index__tag">Marketplace de voiture</p></div>
+        <b>p. 05</b>
       </div>
-      <div class="project__card">
-        <img class="project__icon" src="../../assets/home/projects/logo-jm-left.webp" alt="">
-        <div><p class="project__name">Jacquie &amp; Michel</p><p class="project__tag">On dit merci qui&nbsp;?</p></div>
-      </div>
-      <p class="project__meta"><span>UI/UX · Intégration · Graphisme</span><b>p. 05</b></p>
-      <p class="project__sum">Je suis arrivé au tout début de l’équipe, et j’ai grandi avec la marque.</p>
     </a>
-
-    <a class="project" href="#beepz">
-      <div class="cluster comp" aria-hidden="true">
-        <img style="left: 3.0%;  top: 5.4%;  width: 23.9%; z-index: 1; --rot: -3deg" src="../../assets/home/projects/beepz-iphone.webp" alt="">
-        <img style="left: 21.2%; top: 11.5%; width: 42.6%; z-index: 2; --rot: -2deg" src="../../assets/home/projects/beepz-picture.webp" alt="">
-        <img style="left: 46.1%; top: 51.9%; width: 50.9%; z-index: 3" src="../../assets/home/projects/beepz-car.webp" alt="">
+    <a class="index__item" href="#swame">
+      <div class="shot"><img src="../../assets/swame/cover/desktop.webp" alt=""></div>
+      <div class="index__row">
+        <img class="index__icon" src="../../assets/home/projects/logo-swame-left.webp" alt="">
+        <div><p class="index__name">Swame</p><p class="index__tag">Plateforme de créateurs</p></div>
+        <b>p. 08</b>
       </div>
-      <div class="project__card">
-        <img class="project__icon" src="../../assets/home/projects/logo-beepz-left.webp" alt="">
-        <div><p class="project__name">Beepz</p><p class="project__tag">Marketplace de voiture</p></div>
-      </div>
-      <p class="project__meta"><span>2025 · UI/UX Designer · 3 mois</span><b>p. 09</b></p>
-      <p class="project__sum">Beepz permet d’acheter et de vendre une voiture sans vérification de crédit.</p>
     </a>
-
-    <a class="project" href="#jimizz">
-      <div class="cluster comp" aria-hidden="true">
-        <img style="left: 0.0%;  top: 6.4%;  width: 18.3%; z-index: 1" src="../../assets/home/projects/jmz-coin1.webp" alt="">
-        <img style="left: 7.1%;  top: 49.2%; width: 30.0%; z-index: 1" src="../../assets/home/projects/jmz-coin2.webp" alt="">
-        <img style="left: 10.3%; top: 5.8%;  width: 26.0%; z-index: 2; --rot: 22deg" src="../../assets/home/projects/jmz-rocket.webp" alt="">
-        <img style="left: 39.7%; top: 14.8%; width: 44.5%; z-index: 3; --rot: -5deg" src="../../assets/home/projects/jmz-wallet.webp" alt="">
-        <img style="left: 22.4%; top: 46.9%; width: 46.3%; z-index: 4; --rot: -3deg" src="../../assets/home/projects/jmz-stats.webp" alt="">
-        <img style="left: 29.5%; top: 59.4%; width: 36.8%; z-index: 5" src="../../assets/home/projects/jmz-coin3.webp" alt="">
-        <img style="left: 58.0%; top: 39.1%; width: 44.0%; z-index: 5" src="../../assets/home/projects/jmz-coin4.webp" alt="">
+    <a class="index__item" href="#vpn">
+      <div class="shot"><img src="img/vpn-accueil-carte.webp" alt=""></div>
+      <div class="index__row">
+        <img class="index__icon index__icon--round" src="../../assets/home/projects/vpn-free-icon.svg" alt="">
+        <div><p class="index__name">VPN.free</p><p class="index__tag">Prototype</p></div>
+        <b>p. 11</b>
       </div>
-      <div class="project__card">
-        <img class="project__icon" src="../../assets/home/projects/logo-jimizz-left.webp" alt="">
-        <div><p class="project__name">Jimizz</p><p class="project__tag">Jacquie et Michel Crypto</p></div>
-      </div>
-      <p class="project__meta"><span>UI/UX · Intégration · Graphisme</span><b>p. 15</b></p>
-      <p class="project__sum">Le jeton de Jacquie &amp; Michel, et les quatre surfaces qu’il a fallu dessiner autour pour en faire un produit.</p>
     </a>
+    <a class="index__item" href="#jm" data-projet="jm">
+      <div class="shot"><img src="../../assets/jm/jacquia/banner.webp" alt=""></div>
+      <div class="index__row">
+        <img class="index__icon" src="../../assets/home/projects/logo-jm-left.webp" alt="">
+        <div><p class="index__name">Jacquie &amp; Michel</p><p class="index__tag">On dit merci qui&nbsp;?</p></div>
+        <b>p. 12</b>
+      </div>
+    </a>
+    <a class="index__item" href="#jimizz">
+      <div class="shot"><img src="../../assets/jimizz/site/tablette.webp" alt=""></div>
+      <div class="index__row">
+        <img class="index__icon" src="../../assets/home/projects/logo-jimizz-left.webp" alt="">
+        <div><p class="index__name">Jimizz</p><p class="index__tag">Jacquie et Michel Crypto</p></div>
+        <b>p. 16</b>
+      </div>
+    </a>
+    <!-- La sixième case : les projets qui n'ont pas de page dans ce PDF, avec
+         les liens du carnet de routes du site. -->
+    <div class="index__more">
+      <p class="label">Et aussi</p>
+      <ul>
+        <li><a class="proj" href="https://tgp-creator-demo.vercel.app/editeur"><img src="../../assets/home/projects/tgp-icon.svg" alt=""><b>TGP Creator</b><span>Prototype</span></a></li>
+        <li data-projet="jm"><a class="proj" href="https://jacquia.com/"><img src="../../assets/home/projects/jacquia-icon.svg" alt=""><b>JacquIA</b><span>Site en ligne</span></a></li>
+        <li><a class="proj" href="https://straceo.com/"><img src="../../assets/home/projects/straceo-icon.png" alt=""><b>Straceo</b><span>Site en ligne</span></a></li>
+      </ul>
+    </div>
   </div>
   <footer class="page__foot"><span>Projets</span><span><a href="https://vincentw.fr/#projets">vincentw.fr</a> · <span class="page__num"></span></span></footer>
 </section>
 
 <!-- ======================================================================
-     05–08 — JACQUIE & MICHEL. L'ordre suit celui de la page du site : les
-     sites d'abord, les campagnes ensuite, les réseaux sociaux en dernier.
+     LES PROJETS. Un même gabarit d'ouverture pour les cinq — la couverture
+     des études de cas du site : le nom, une phrase, le lien, trois plaques
+     et la fiche —, puis une ou deux pages d'images. PEU DE TEXTE, c'est la
+     consigne de Vincent : le détail est sur le site, le lien y mène.
      ====================================================================== -->
-<section class="page opening" id="jm">
-  <div class="band"><img src="../../assets/jm/hero/cover.webp" alt=""></div>
-  <div class="opening__head">
-    <div>
-      <p class="eyebrow">On dit merci qui&nbsp;?</p>
-      <h2 class="title">Jacquie &amp; Michel</h2>
-    </div>
-    <p class="opening__intro">
-      J&amp;M est une marque française de contenu pour adultes fondée en
-      1999, devenue l’un des sites X les plus populaires du pays grâce à son
-      positionnement «&nbsp;amateur&nbsp;» et une stratégie marketing très
-      visible, au point de s’imposer bien au-delà de son public initial dans
-      la culture populaire française.
-    </p>
-    <div class="opening__skills">
-      <h2>Skills</h2>
-      <ul><li>UI/UX</li><li>Intégration</li><li>Graphisme</li></ul>
-    </div>
-  </div>
-  <div class="opening__block">
-    <h3 class="title">Douze ans<br>dans la maison</h3>
-    <p class="lede">
-      Je suis arrivé au tout début de l’équipe, et j’ai grandi avec la marque —
-      assez tôt pour l’aider à prendre sa place dans le paysage français, assez
-      longtemps pour reprendre une à une toutes les surfaces sur lesquelles elle
-      se montre.
-    </p>
-  </div>
-  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
-</section>
 
-<section class="page page--center">
-  <p class="statement">
-    L’état des lieux était sans ambiguïté&nbsp;: un design vieilli et aucune
-    optimisation.<br>
-    Il n’y avait pas d’ajustement à faire, il fallait tout reprendre depuis le
-    début, pour que les guidelines et les bonnes pratiques s’appliquent enfin
-    partout.
-  </p>
-  <ul class="jm-sites">
-    <li><img src="../../assets/jm/sites/jm.webp" alt="Le site Jacquie &amp; Michel sur un ordinateur portable."></li>
-    <li><img src="../../assets/jm/sites/pornovoisines.webp" alt="Le site PornoVoisines sur un ordinateur portable."></li>
-    <li><img src="../../assets/jm/sites/pornudeo.webp" alt="Le site Pornudeo sur une tablette."></li>
-    <li><img src="../../assets/jm/sites/elite.webp" alt="Le site Jacquie &amp; Michel Élite sur une tablette."></li>
-  </ul>
-  <p class="label" style="margin-top: 26px">Douze marques du groupe</p>
-  <ul class="jm-brands">
-    <li><img src="../../assets/jm/marques/maison-du-porno.webp" alt="La Maison du Porno"></li>
-    <li><img src="../../assets/jm/marques/illicoporno.webp" alt="IllicoPorno"></li>
-    <li><img src="../../assets/jm/marques/colmax.webp" alt="Colmax"></li>
-    <li><img src="../../assets/jm/marques/elite.webp" alt="Jacquie &amp; Michel Élite"></li>
-    <li><img src="../../assets/jm/marques/jmtv.webp" alt="Jacquie &amp; Michel TV"></li>
-    <li><img src="../../assets/jm/marques/swame.webp" alt="Swame"></li>
-    <li><img src="../../assets/jm/marques/hotvideo.webp" alt="Hot Video"></li>
-    <li><img src="../../assets/jm/marques/jmtv2.webp" alt="Jacquie &amp; Michel TV2"></li>
-    <li><img src="../../assets/jm/marques/madame-porno.webp" alt="Madame Porno"></li>
-    <li><img src="../../assets/jm/marques/pornudeo.webp" alt="Pornudeo"></li>
-    <li><img src="../../assets/jm/marques/pornovoisines.webp" alt="PornoVoisines"></li>
-    <li><img src="../../assets/jm/marques/tyjam.webp" alt="Tyjam"></li>
-  </ul>
-  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel · Les sites</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<section class="page">
-  <img class="topo-square topo-square--bl" src="../../assets/home/about/topo-square-left.svg" alt="">
-  <div class="jm-campaign">
-    <div>
-      <p class="eyebrow">Jacquie &amp; Michel</p>
-      <h2 class="title">Les campagnes<br>marketing</h2>
-      <p class="lede">
-        Jacquie &amp; Michel a toujours été connu pour ses campagnes marketing
-        innovantes et impactantes. Le meilleur exemple&nbsp;: le fameux
-        «&nbsp;On dit merci qui&nbsp;?&nbsp;» est devenu une expression courante
-        dans la culture populaire française.
-      </p>
-      <div class="jm-campaign__note">
-        <p class="label">La campagne JacquIA</p>
-        <p>«&nbsp;Devenez la voix-off de Jacquie &amp; Michel&nbsp;»&nbsp;: une page de campagne et son test en ligne, du lancement jusqu’au score sur 100. Le site est toujours en ligne.</p>
-        <a class="link" href="https://jacquia.com/">jacquia.com</a>
-      </div>
-    </div>
-    <div class="jacquia comp">
-      <img class="jacquia__banner" src="../../assets/jm/jacquia/banner.webp" alt="La page de campagne JacquIA, sur un fond magenta.">
-      <img class="jacquia__phone jacquia__phone--1" src="../../assets/jm/jacquia/ecran-accueil.webp" alt="L’écran d’accueil de JacquIA sur téléphone.">
-      <img class="jacquia__phone jacquia__phone--2" src="../../assets/jm/jacquia/ecran-enregistrement.webp" alt="L’écran d’enregistrement.">
-      <img class="jacquia__phone jacquia__phone--3" src="../../assets/jm/jacquia/ecran-resultat.webp" alt="L’écran de résultat : un score sur 100.">
-    </div>
-  </div>
-  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel · Les campagnes</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<!-- La grille des réseaux : dix des seize visuels du site, choisis parmi les
-     plus sages — le PDF part en candidature, souvent sur un poste de travail.
-     Le site garde les seize. Les six écartés (présidentielle, yaourt, Pâques,
-     Blue Monday, baiser, Saint-Valentin) montrent de la nudité ou jouent sur
-     le sous-entendu ; les bannières de boutique restantes aussi. -->
-<section class="page">
-  <p class="eyebrow">Jacquie &amp; Michel</p>
-  <h2 class="title">Au quotidien, sur les réseaux</h2>
-  <div class="jm-social">
-    <div class="jm-social__side">
-      <p class="statement">
-        Entre deux campagnes, c’est sur les réseaux sociaux que la marque se fait
-        entendre, au quotidien.
-        Un clin d’œil de saison, une affiche d’événement, une trouvaille qui fait
-        parler&nbsp;: chaque visuel entretient la complicité avec le public
-        français.
-      </p>
-      <p class="label" style="margin-top: 22px">Et, sur deux cases, la page anniversaire des vingt ans de la marque.</p>
-    </div>
-    <ul class="jm-social__grid">
-      <li><img src="../../assets/jm/campagnes/swame-awards.webp" alt="Affiche des Swame Awards 2024."></li>
-      <li><img src="../../assets/jm/social/insta-voix-off.webp" alt="Post Instagram : « Devenez la voix-off de Jacquie &amp; Michel »."></li>
-      <li><img src="../../assets/jm/social/poisson-avril-2018.webp" style="object-position: 30% 50%" alt="Poisson d’avril : deux burgers baptisés « Le Jacquie » et « Le Michel »."></li>
-      <li><img src="../../assets/jm/campagnes/bitometre.webp" alt="Visuel du Bitomètre."></li>
-      <li><img src="../../assets/jm/social/calendrier-avent-2017.webp" alt="Le calendrier de l’avent."></li>
-      <li><img src="../../assets/jm/campagnes/halloween.webp" alt="Visuel d’Halloween : un fantôme en drap blanc dans un lit."></li>
-      <li><img src="../../assets/jm/social/insta-jeu-de-cartes.webp" alt="Post Instagram pour le jeu de cartes de la marque."></li>
-      <li><img src="../../assets/jm/social/happy-hour.webp" alt="Visuel pour Jacquie &amp; Michel TV : « foot ou porno ? »."></li>
-      <li><img src="../../assets/jm/social/store-produit.webp" alt="Visuel produit pour la boutique : « Ceci n’est pas une flûte »."></li>
-      <li><img src="../../assets/jm/social/store-ete.webp" style="object-position: 20% 50%" alt="Bannière d’été de la boutique."></li>
-      <li class="jm-social__frise"><img src="../../assets/jm/frise/vingt-ans.webp" alt="La page anniversaire des vingt ans de Jacquie &amp; Michel, en trois panneaux inclinés."></li>
-    </ul>
-  </div>
-  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel · Les réseaux</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<!-- ======================================================================
-     09–14 — BEEPZ. Le projet le plus « produit » des trois, d'où six pages :
-     l'ouverture, l'approche, puis un volet par page.
-     ====================================================================== -->
+<!-- ---------------- 05–07 · BEEPZ ---------------- -->
 <section class="page" id="beepz">
   <img class="topo-square topo-square--tr" src="../../assets/home/about/topo-square-right.svg" alt="">
   <div class="bz-hero">
     <div>
-      <p class="eyebrow">Fiche de course</p>
+      <p class="eyebrow">Étude de cas</p>
       <h2 class="title title--xl">Beepz</h2>
       <p class="bz-hero__claim">
         Beepz permet d’acheter et de vendre une voiture sans vérification de crédit.
         Trois mois pour unifier son identité sur l’ensemble de ses supports&nbsp;:
         design système, landing page, emails.
       </p>
+      <p class="cta"><a class="link link--fill" href="https://vincentw.fr/projet-beepz">Voir l’étude de cas</a></p>
     </div>
     <div class="plates comp">
       <img class="plate--car" src="../../assets/beepz/car.webp" alt="Une voiture présentée sur fond bleu, accompagnée d’un badge de vérification.">
@@ -480,71 +395,12 @@
 </section>
 
 <section class="page">
-  <div class="bz-approach">
+  <p class="eyebrow">Beepz</p>
+  <h2 class="title">Un socle, puis sa vitrine</h2>
+  <div class="duo" style="grid-template-columns: 440px 1fr">
     <div>
-      <p class="eyebrow">L’approche</p>
-      <h2 class="title">Ce qu’il y avait en arrivant</h2>
-      <div class="body">
-        <p>
-          Beepz est une place de marché automobile née en Californie. Sa promesse&nbsp;:
-          acheter une voiture <span class="hl">sans vérification de crédit</span>, via
-          des frais d’activation uniques puis des paiements hebdomadaires. Un modèle qui
-          s’adresse à ceux qu’un score écarte du financement classique.
-        </p>
-        <p>
-          La société revendique plus de 100 000 téléchargements, 19 000 utilisateurs
-          actifs et 4 000 voitures vendues, et prépare son expansion hors de Californie.
-          Une croissance rapide, qui exige des fondations réutilisables.
-        </p>
-        <p>
-          À mon arrivée, <span class="hl">aucune ligne directrice</span> n’existait.
-          Chaque intervenant designait selon ses propres repères, et l’ADN de la marque se
-          diluait à chaque nouvel écran&nbsp;: le site ne correspondait pas à
-          l’application, les emails à aucun des deux.
-        </p>
-      </div>
-    </div>
-    <div class="bz-approach__shot">
-      <img src="../../assets/beepz/lifestyle.webp" alt="Photographie de marque Beepz : une personne face à un lac de montagne, vue depuis l’habitacle d’une voiture.">
-    </div>
-  </div>
-  <div class="bz-pivot">
-    <p class="statement">
-      Trois livrables, <span class="hl">un seul système</span>. La landing page et
-      les emails ne sont pas deux chantiers parallèles&nbsp;: ce sont les deux terrains
-      sur lesquels le socle a été appliqué, éprouvé, puis corrigé.
-    </p>
-    <ol class="volets">
-      <li><b>01</b><span>Le design système</span><em>Le socle</em></li>
-      <li><b>02</b><span>La landing page</span><em>La vitrine</em></li>
-      <li><b>03</b><span>L’onboarding</span><em>La montée</em></li>
-      <li><b>04</b><span>Les emails</span><em>La relance</em></li>
-    </ol>
-  </div>
-  <footer class="page__foot"><span>Projets · Beepz · L’approche</span><span><a href="https://vincentw.fr/projet-beepz">vincentw.fr/projet-beepz</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<section class="page">
-  <p class="eyebrow">Beepz · <b class="head__num">01</b> · Le socle</p>
-  <h2 class="title">Le design système</h2>
-  <div class="split split--system">
-    <div>
-      <p class="stake"><b>L’enjeu</b>Formaliser l’ADN de la marque, pour qu’aucun intervenant n’ait plus à le deviner.</p>
-      <div class="body" style="margin-top: 18px">
-        <p>
-          J’ai repris la palette existante plutôt que de la remplacer&nbsp;: intentions
-          conservées, rapports assainis. Surtout, chaque couleur porte désormais le nom
-          de son usage — <em>Buyer Yellow</em>, <em>Seller Blue</em>. Les deux faces de
-          la place de marché ont chacune la leur, et le choix cesse d’être une question
-          de goût.
-        </p>
-        <p>
-          Albert Sans porte l’ensemble&nbsp;: une famille unique, lisible par les deux
-          publics de la plateforme — les professionnels d’un côté, vendeurs et
-          gestionnaires de flottes&nbsp;; les particuliers de l’autre. Sérieuse sans
-          être distante, elle tient du titre d’accroche à la mention légale.
-        </p>
-      </div>
+      <p class="label">Le design système</p>
+      <div class="shot"><img src="../../assets/beepz/system.webp" alt="Planche du design système Beepz : le logo, la palette, la typographie Albert Sans, des exemples de photographie et de mise en page."></div>
       <ul class="swatches" aria-label="La palette Beepz">
         <li class="swatch" style="--hex: #2164BA"><span class="swatch__chip"></span><span class="swatch__name">Blue Sky</span><span class="swatch__hex">#2164BA</span></li>
         <li class="swatch" style="--hex: #0BA7FF"><span class="swatch__chip"></span><span class="swatch__name">Seller Blue</span><span class="swatch__hex">#0BA7FF</span></li>
@@ -553,150 +409,302 @@
       </ul>
     </div>
     <div>
-      <div class="shot"><img src="../../assets/beepz/system.webp" alt="Planche du design système Beepz : le logo, la palette, la typographie Albert Sans, des exemples de photographie et de mise en page."></div>
-      <ul class="notes">
-        <li><h3>Nommage</h3><p>Une couleur porte le nom de son destinataire, pas celui de sa teinte.</p></li>
-        <li><h3>Typographie</h3><p>Albert Sans, famille unique. Une seule voix pour deux publics.</p></li>
-        <li><h3>Diffusion</h3><p>Un Figma pour l’équipe, un PDF pour les partenaires.</p></li>
-      </ul>
-      <p style="margin-top: 20px"><a class="link" href="https://vincentw.fr/assets/beepz/branding-kit.pdf">Voir le brand kit · PDF 2,6 Mo</a></p>
-    </div>
-  </div>
-  <footer class="page__foot"><span>Projets · Beepz · Le design système</span><span><a href="https://vincentw.fr/projet-beepz">vincentw.fr/projet-beepz</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<section class="page">
-  <p class="eyebrow">Beepz · <b class="head__num">02</b> · La vitrine</p>
-  <h2 class="title">La landing page</h2>
-  <p class="stake">
-    <b>L’enjeu</b>Rassurer les deux versants de la place de marché <em>en même temps</em>&nbsp;:
-    convaincre l’acheteur que le catalogue est fourni, et le vendeur qu’il y a des
-    acheteurs qui l’attendent.
-  </p>
-  <div class="cols-2 body">
-    <p>
-      La page en place n’avait jamais été pensée comme une page&nbsp;: un template
-      générique, monté pour que le nom de domaine ne reste pas vide. Rien n’y
-      mettait en avant ce qui distingue Beepz. Il n’y avait donc pas de refonte à
-      faire au sens strict — il fallait écrire la page.
-    </p>
-    <p>
-      Une place de marché se vend deux fois. Un vendeur ne dépose sa voiture que
-      s’il croit à la demande&nbsp;; un acheteur ne s’inscrit que s’il croit au
-      stock. <span class="hl">Déséquilibrer la page d’un côté, c’est perdre
-      l’autre</span>&nbsp;— et une marketplace qui paraît vide ne se remplit jamais.
-    </p>
-  </div>
-  <div class="wipe-pair">
-    <figure>
-      <figcaption>Avant</figcaption>
-      <div class="shot"><img src="../../assets/beepz/hero-before.webp" alt="Le hero de la landing page avant refonte : « Pay Weekly, Own Fully » en gros caractères noirs sur fond blanc."></div>
-    </figure>
-    <figure>
-      <figcaption>Après</figcaption>
+      <p class="label label--after">La landing page · après</p>
       <div class="shot"><img src="../../assets/beepz/hero-after.webp" alt="Le hero de la landing page après refonte : « Owning a car was never that simple »."></div>
-    </figure>
-  </div>
-  <footer class="page__foot"><span>Projets · Beepz · La landing page</span><span><a href="https://getbeepz.com/">getbeepz.com</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<section class="page">
-  <p class="eyebrow">Beepz · <b class="head__num">03</b> · La montée</p>
-  <h2 class="title">L’onboarding</h2>
-  <div class="split split--onb">
-    <div>
-      <p class="stake"><b>L’enjeu</b>Construire un parcours d’entrée là où il n’y en avait aucun — et le faire mener chacun, acheteur ou vendeur, jusqu’à un profil complet.</p>
-      <div class="body" style="margin-top: 18px">
-        <p>
-          <span class="hl">Il n’y avait pas d’onboarding.</span> Rien entre le
-          téléchargement de l’application et son écran d’accueil&nbsp;: ni guidage, ni
-          explication de ce que la plateforme permet de faire.
-        </p>
-        <p>
-          J’ai construit le parcours entier, du splash au profil renseigné. Il ne se
-          contente pas d’inscrire&nbsp;: il mène chacun jusqu’à un profil complet et
-          <em>utile pour ce qu’il vient faire</em> — un acheteur prêt à chercher, un
-          vendeur prêt à publier son annonce. Une quarantaine d’écrans traversés,
-          soixante-sept frames une fois les états comptés.
-        </p>
-        <p>
-          La décision qui tient tout le reste&nbsp;: la question
-          <em>« How will you use Beepz? »</em> est posée avant l’inscription, avant la
-          moindre saisie. Trois réponses — acheter, vendre, parrainer — et tout ce qui
-          suit en découle&nbsp;: un vendeur ne voit jamais les arguments de l’acheteur,
-          et la vérification d’entreprise ne s’adresse qu’aux professionnels.
-        </p>
+      <div class="before">
+        <div>
+          <p class="label">Avant</p>
+          <div class="shot"><img src="../../assets/beepz/hero-before.webp" alt="Le hero de la landing page avant refonte : « Pay Weekly, Own Fully » en gros caractères noirs sur fond blanc."></div>
+        </div>
+        <p class="stake"><b>L’enjeu</b>Rassurer les deux côtés de la place de marché <em>en même temps</em>&nbsp;: l’acheteur sur le catalogue, le vendeur sur la demande.</p>
       </div>
     </div>
-    <div>
-      <div class="onb__board shot"><img src="../../assets/beepz/onboarding/wireframe.webp" alt="La page Onboarding du fichier Beepz dans Figma : une soixantaine d’écrans reliés par des flèches."></div>
-      <ol class="onb__rail">
-        <li><img src="../../assets/beepz/onboarding/01-splash.webp" alt="Écran de lancement."></li>
-        <li><img src="../../assets/beepz/onboarding/02-fourche.webp" alt="La question posée avant l’inscription."></li>
-        <li><img src="../../assets/beepz/onboarding/04-acheteur.webp" alt="Onboarding acheteur."></li>
-        <li><img src="../../assets/beepz/onboarding/07-formulaire.webp" alt="Le formulaire du véhicule."></li>
-        <li><img src="../../assets/beepz/onboarding/10-parrain.webp" alt="Le programme de parrainage."></li>
-      </ol>
-    </div>
   </div>
-  <footer class="page__foot"><span>Projets · Beepz · L’onboarding</span><span><a href="https://vincentw.fr/projet-beepz">vincentw.fr/projet-beepz</a> · <span class="page__num"></span></span></footer>
+  <footer class="page__foot"><span>Projets · Beepz · Design système et landing page</span><span><a href="https://vincentw.fr/projet-beepz">vincentw.fr/projet-beepz</a> · <span class="page__num"></span></span></footer>
 </section>
 
 <section class="page">
-  <p class="eyebrow">Beepz · <b class="head__num">04</b> · La relance</p>
-  <h2 class="title">Les emails</h2>
-  <p class="stake"><b>L’enjeu</b>Aligner les emails sur le système, pour que la marque soit la même dans la boîte de réception et sur le site.</p>
-  <div class="cols-2 body">
-    <p>
-      Les gabarits ont été repris un par un&nbsp;: bandeaux, hiérarchie, boutons et
-      pieds de page redessinés sur la palette et sur la typographie du socle.
-    </p>
-    <p>
-      Chaque envoi emprunte désormais ses composants au reste du système — le
-      même appel à l’action, la même fiche véhicule que dans l’application. Le
-      système ne s’arrête pas au site.
-    </p>
+  <p class="eyebrow">Beepz</p>
+  <h2 class="title">De l’inscription à la relance</h2>
+  <p class="label label--row">L’onboarding · une quarantaine d’écrans, du splash au profil complet</p>
+  <div class="strip" style="--h: 222px">
+    <div class="shot strip__grow"><img src="../../assets/beepz/onboarding/wireframe.webp" alt="La page Onboarding du fichier Beepz dans Figma : une soixantaine d’écrans reliés par des flèches."></div>
+    <img src="../../assets/beepz/onboarding/01-splash.webp" alt="Écran de lancement.">
+    <img src="../../assets/beepz/onboarding/02-fourche.webp" alt="La question posée avant l’inscription.">
+    <img src="../../assets/beepz/onboarding/04-acheteur.webp" alt="Onboarding acheteur.">
+    <img src="../../assets/beepz/onboarding/07-formulaire.webp" alt="Le formulaire du véhicule.">
+    <img src="../../assets/beepz/onboarding/10-parrain.webp" alt="Le programme de parrainage.">
   </div>
+  <p class="label label--row">Les emails · quatre gabarits repris sur le système</p>
   <ul class="mails">
     <li class="shot"><img src="../../assets/beepz/mails/vendeur-entier.webp" alt="Email de bienvenue côté vendeur."></li>
     <li class="shot"><img src="../../assets/beepz/mails/acheteur-entier.webp" alt="Email de bienvenue côté acheteur."></li>
     <li class="shot"><img src="../../assets/beepz/mails/annonces-entier.webp" alt="Email d’alerte « New cars in your area »."></li>
     <li class="shot"><img src="../../assets/beepz/mails/transac-entier.webp" alt="Email de service « Golden Week-pass granted »."></li>
   </ul>
-  <footer class="page__foot"><span>Projets · Beepz · Les emails</span><span><a href="https://vincentw.fr/projet-beepz">vincentw.fr/projet-beepz</a> · <span class="page__num"></span></span></footer>
+  <footer class="page__foot"><span>Projets · Beepz · Onboarding et emails</span><span><a href="https://vincentw.fr/projet-beepz">vincentw.fr/projet-beepz</a> · <span class="page__num"></span></span></footer>
 </section>
 
-<!-- ======================================================================
-     15–17 — JIMIZZ. Le paragraphe d'ouverture est encore « à valider » sur
-     le site (voir CLAUDE.md) : s'il change là-bas, reprends-le ici.
-     ====================================================================== -->
-<section class="page opening" id="jimizz">
-  <div class="band"><img src="../../assets/jimizz/marque/bande.webp" alt=""></div>
-  <div class="opening__head">
+<!-- ---------------- 08–10 · SWAME. Textes de `projet-swame.html`. ---------------- -->
+<section class="page" id="swame">
+  <img class="topo-square topo-square--tr" src="../../assets/home/about/topo-square-right.svg" alt="">
+  <div class="bz-hero">
     <div>
-      <p class="eyebrow">To the moon</p>
-      <h2 class="title">Jimizz</h2>
+      <p class="eyebrow">Étude de cas</p>
+      <h2 class="title title--xl">Swame</h2>
+      <!-- Les chiffres viennent du CV, comme sur le site. -->
+      <p class="bz-hero__claim">
+        Une plateforme où les créateurs vendent leur contenu à leurs fans. Je l’ai
+        dessinée du premier wireframe au rachat&nbsp;: partie de zéro, elle a réuni
+        100&nbsp;000 utilisateurs et plus de 5&nbsp;000 créateurs.
+      </p>
+      <p class="cta"><a class="link link--fill" href="https://vincentw.fr/projet-swame">Voir l’étude de cas</a></p>
     </div>
-    <p class="opening__intro">
-      Le jeton de Jacquie &amp; Michel, et les quatre surfaces qu’il a fallu
-      dessiner autour pour en faire un produit&nbsp;: un site vitrine, un
-      dashboard d’investissement, une marketplace de NFT et un site de quiz.
-      Une identité neuve à tenir d’un écran à l’autre, sur un sujet où
-      presque tout restait à inventer.
-    </p>
-    <div class="opening__skills">
-      <h2>Skills</h2>
-      <ul><li>UI/UX</li><li>Intégration</li><li>Graphisme</li></ul>
+    <div class="plates comp">
+      <img class="plate--swm-desk" src="../../assets/swame/cover/desktop.webp" alt="Le profil d’une créatrice sur Swame, en desktop.">
+      <img class="plate--swm-studio" src="../../assets/swame/cover/studio.webp" alt="Le Creator Studio de Swame, en desktop.">
+      <img class="plate--swm-mobile" src="../../assets/swame/cover/mobile.webp" alt="Le fil de Swame sur mobile.">
     </div>
   </div>
-  <div class="opening__block">
-    <h3 class="title">Le projet Crypto de Jacquie &amp; Michel</h3>
-    <p class="lede">
-      Jimizz est la crypto-monnaie pensée par Jacquie et Michel, le leader du X
-      en France, pour révolutionner le secteur du X grâce à des fonctionnalités
-      inédites qui profiteront aux consommateurs, aux créateurs et aux
-      investisseurs.
-    </p>
+  <div class="bz-hero__foot">
+    <dl class="facts">
+      <div style="grid-column: span 2"><dt>Rôle</dt><dd>Design produit<span class="dot">·</span>UI/UX<span class="dot">·</span>Campagne marketing</dd></div>
+      <div><dt>Équipe</dt><dd>Un développeur et moi</dd></div>
+      <div><dt>Durée</dt><dd>Du lancement au rachat</dd></div>
+      <div><dt>Et après</dt><dd>Racheté par Sheer</dd></div>
+    </dl>
+  </div>
+  <footer class="page__foot"><span>Projets · Swame</span><span><a href="https://vincentw.fr/projet-swame">vincentw.fr/projet-swame</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Swame</p>
+  <h2 class="title">Remettre le produit à plat</h2>
+  <div class="duo" style="grid-template-columns: 1fr 372px">
+    <div>
+      <p class="label">L’arborescence</p>
+      <div class="shot"><img src="../../assets/swame/refonte/arborescence.webp" alt="L’arborescence de Swame après la refonte."></div>
+      <p class="label label--row">Quatre principes · médias, hiérarchie, feedback, accessibilité</p>
+      <div class="tiles">
+        <img src="../../assets/swame/refonte/principe-media.webp" alt="Médias : une story plein écran.">
+        <img src="../../assets/swame/refonte/principe-hierarchie.webp" alt="Hiérarchie.">
+        <img src="../../assets/swame/refonte/principe-feedback.webp" alt="Feedback : le like d’une publication.">
+        <img src="../../assets/swame/refonte/principe-a11y.webp" alt="Accessibilité : les cibles tactiles et les contrastes.">
+      </div>
+    </div>
+    <div>
+      <p class="label">Le design system</p>
+      <div class="shot"><img src="../../assets/swame/refonte/design-system.webp" alt="Cinq vues du design system de Swame : couverture, couleurs, icônes, typographie, bouton."></div>
+      <p class="stake"><b>La méthode</b>Benchmark et entretiens, une arborescence repensée, neuf parcours testés en wireframes avant la haute fidélité.</p>
+    </div>
+  </div>
+  <footer class="page__foot"><span>Projets · Swame · La refonte</span><span><a href="https://vincentw.fr/projet-swame">vincentw.fr/projet-swame</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Swame</p>
+  <h2 class="title">Deux publics, une campagne</h2>
+  <p class="label label--row">Côté fan · découvrir, s’abonner, débloquer</p>
+  <div class="strip strip--round" style="--h: 226px">
+    <img src="../../assets/swame/fan/m-flow.webp" alt="Le Flow sur mobile.">
+    <img src="../../assets/swame/fan/m-story.webp" alt="Une story.">
+    <img src="../../assets/swame/fan/m-messages.webp" alt="La messagerie.">
+    <img src="../../assets/swame/fan/m-pourboire.webp" alt="Le panneau de pourboire.">
+    <img src="../../assets/swame/fan/m-publier.webp" alt="Le menu de publication.">
+    <div class="shot strip__grow strip__top"><img src="../../assets/swame/fan/profil.webp" alt="Le profil d’une créatrice, en desktop."></div>
+  </div>
+  <div class="pair">
+    <div>
+      <p class="label label--row">Côté créateur · un studio pour en vivre</p>
+      <div class="strip strip--round" style="--h: 226px">
+        <!-- Le tableau de bord et les virements sur mobile, demandés par Vincent à
+             la place des deux vues du live. L'écran des virements vient du Figma
+             (« Creator Studio · Mobile · Monétisation · Virements ») : source dans
+             `assets/swame/src/screens/m-virements.png`. -->
+        <div class="shot strip__top"><img src="../../assets/swame/createur/studio.webp" alt="Le tableau de bord du Creator Studio, en desktop : revenus, abonnés, activité."></div>
+        <img src="img/swame-virements-mobile.webp" alt="Les virements du Creator Studio sur mobile : le solde disponible et l’historique.">
+      </div>
+    </div>
+    <div>
+      <p class="label label--row">La campagne · des gens, pas des contenus</p>
+      <div class="strip strip--round" style="--h: 226px">
+        <img src="../../assets/swame/campagne/awards.webp" alt="L’affiche des Swame Awards.">
+        <img src="../../assets/swame/campagne/giveaway.webp" alt="Le visuel d’un concours.">
+      </div>
+    </div>
+  </div>
+  <footer class="page__foot"><span>Projets · Swame · Fan, créateur, campagne</span><span><a href="https://vincentw.fr/projet-swame">vincentw.fr/projet-swame</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<!-- ---------------- 11 · VPN.FREE. Captures de la démo, dans `tools/pdf/img/`.
+     Le texte n'existe pas sur le site : il décrit ce que montre la démo, et il
+     est À VALIDER par Vincent. ---------------- -->
+<section class="page" id="vpn">
+  <img class="topo-square topo-square--tr" src="../../assets/home/about/topo-square-right.svg" alt="">
+  <div class="bz-hero">
+    <div>
+      <p class="eyebrow">Prototype</p>
+      <h2 class="title title--xl">VPN.free</h2>
+      <p class="bz-hero__claim">
+        Ouvrir n’importe quel site depuis le navigateur, sans rien installer et
+        sans compte. Un prototype interactif&nbsp;: la landing, l’écran de
+        chargement et le paiement.
+      </p>
+      <p class="cta"><a class="link link--fill" href="https://vpnfree-self.vercel.app/">Voir le prototype</a></p>
+    </div>
+    <div class="plates plates--low comp">
+      <!-- Les deux visuels fournis par Vincent : la planche de marque au fond,
+           l'accueil et sa carte des serveurs devant. -->
+      <img class="plate--vpn-brand" src="img/vpn-marque.webp" alt="La marque vpn.free : le logo en version horizontale et empilée, l’icône d’application et la carte des serveurs.">
+      <img class="plate--vpn-home" src="img/vpn-accueil-carte.webp" alt="L’accueil de vpn.free : un champ pour saisir une adresse, au-dessus d’une carte qui relie Marseille à New York.">
+    </div>
+  </div>
+  <!-- Trois captures de la démo, en grand : la landing, l'écran de chargement
+       (`/connecting`) et le paiement (`/support`). -->
+  <div class="strip strip--foot" style="--h: 202px">
+    <div class="shot"><img src="img/vpn-landing.webp" alt="La landing de vpn.free : un champ pour saisir une adresse, au-dessus de la carte des serveurs."></div>
+    <div class="shot"><img src="img/vpn-chargement.webp" alt="L’écran de chargement : la connexion au site, étape par étape, avec le temps écoulé."></div>
+    <div class="shot"><img src="img/vpn-paiement.webp" alt="La page de paiement : le choix entre un mois et un an de soutien."></div>
+  </div>
+  <footer class="page__foot"><span>Projets · VPN.free</span><span><a href="https://vpnfree-self.vercel.app/">vpnfree-self.vercel.app</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<!-- ---------------- 12–15 · JACQUIE & MICHEL. La couverture est celle de la
+     page du site : aucune pièce sous porte NSFW. ---------------- -->
+<section class="page" data-projet="jm" id="jm">
+  <img class="topo-square topo-square--tr" src="../../assets/home/about/topo-square-right.svg" alt="">
+  <div class="bz-hero">
+    <div>
+      <p class="eyebrow">Étude de cas</p>
+      <h2 class="title title--xl title--long">Jacquie &amp; Michel</h2>
+      <p class="bz-hero__claim">
+        Je suis arrivé au tout début de l’équipe, et j’ai grandi avec la marque —
+        assez longtemps pour reprendre une à une toutes les surfaces sur
+        lesquelles elle se montre.
+      </p>
+      <p class="cta"><a class="link link--fill" href="https://vincentw.fr/projet-jm">Voir l’étude de cas</a></p>
+    </div>
+    <div class="plates comp">
+      <img class="plate--jm-frise" src="../../assets/jm/frise/vingt-ans.webp" alt="La fresque des vingt ans de Jacquie &amp; Michel.">
+      <img class="plate--jm-bito" src="../../assets/jm/campagnes/bitometre.webp" alt="Le Bitomètre, une règle humoristique vendue sur la boutique.">
+      <img class="plate--jm-jacquia" src="../../assets/jm/jacquia/banner.webp" alt="La bannière de JacquIA : « Devenez la voix-off de Jacquie &amp; Michel ».">
+    </div>
+  </div>
+  <div class="bz-hero__foot">
+    <dl class="facts">
+      <div><dt>Années</dt><dd>2013 – 2023</dd></div>
+      <div><dt>Rôle</dt><dd>Lead Web Designer</dd></div>
+      <div><dt>Lieu</dt><dd>Paris &amp; Pau</dd></div>
+      <div style="grid-column: span 2"><dt>Livrables</dt><dd>UI/UX<span class="dot">·</span>Intégration<span class="dot">·</span>Graphisme</dd></div>
+    </dl>
+  </div>
+  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<section class="page" data-projet="jm">
+  <p class="eyebrow">Jacquie &amp; Michel</p>
+  <h2 class="title">Les marques du groupe</h2>
+  <!-- Les quatre mises en scène des sites ne sont PAS dans le PDF, à la demande
+       de Vincent : elles sont sous porte NSFW sur le site. Les logos restent. -->
+  <div class="jm-two">
+    <div>
+      <p class="label">Douze marques, trente sites</p>
+      <ul class="jm-brands">
+        <li><img src="../../assets/jm/marques/maison-du-porno.webp" alt="La Maison du Porno"></li>
+        <li><img src="../../assets/jm/marques/illicoporno.webp" alt="IllicoPorno"></li>
+        <li><img src="../../assets/jm/marques/colmax.webp" alt="Colmax"></li>
+        <li><img src="../../assets/jm/marques/elite.webp" alt="Jacquie &amp; Michel Élite"></li>
+        <li><img src="../../assets/jm/marques/jmtv.webp" alt="Jacquie &amp; Michel TV"></li>
+        <li><img src="../../assets/jm/marques/swame.webp" alt="Swame"></li>
+        <li><img src="../../assets/jm/marques/hotvideo.webp" alt="Hot Video"></li>
+        <li><img src="../../assets/jm/marques/jmtv2.webp" alt="Jacquie &amp; Michel TV2"></li>
+        <li><img src="../../assets/jm/marques/madame-porno.webp" alt="Madame Porno"></li>
+        <li><img src="../../assets/jm/marques/pornudeo.webp" alt="Pornudeo"></li>
+        <li><img src="../../assets/jm/marques/pornovoisines.webp" alt="PornoVoisines"></li>
+        <li><img src="../../assets/jm/marques/tyjam.webp" alt="Tyjam"></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label">La page anniversaire des vingt ans</p>
+      <div class="shot"><img src="../../assets/jm/frise/vingt-ans.webp" alt="La page anniversaire des vingt ans de Jacquie &amp; Michel, en trois panneaux inclinés."></div>
+      <p class="stake"><b>Le chantier</b>Un design vieilli et aucune optimisation&nbsp;: il fallait tout reprendre, pour que les guidelines s’appliquent enfin partout.</p>
+    </div>
+  </div>
+  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel · Les marques</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<section class="page" data-projet="jm">
+  <img class="topo-square topo-square--bl" src="../../assets/home/about/topo-square-left.svg" alt="">
+  <div class="jm-campaign">
+    <div>
+      <p class="eyebrow">Jacquie &amp; Michel</p>
+      <h2 class="title">Les campagnes<br>marketing</h2>
+      <div class="jm-campaign__note">
+        <p class="label">La campagne JacquIA</p>
+        <p>«&nbsp;Devenez la voix-off de Jacquie &amp; Michel&nbsp;»&nbsp;: une page de campagne et son test en ligne, du lancement jusqu’au score sur 100.</p>
+        <a class="link" href="https://jacquia.com/">jacquia.com</a>
+      </div>
+    </div>
+    <div class="jacquia comp">
+      <img class="jacquia__banner" src="../../assets/jm/jacquia/banner.webp" alt="La page de campagne JacquIA, sur un fond magenta.">
+      <img class="jacquia__phone jacquia__phone--1" src="../../assets/jm/jacquia/ecran-accueil.webp" alt="L’écran d’accueil de JacquIA sur téléphone.">
+      <img class="jacquia__phone jacquia__phone--2" src="../../assets/jm/jacquia/ecran-enregistrement.webp" alt="L’écran d’enregistrement.">
+      <img class="jacquia__phone jacquia__phone--3" src="../../assets/jm/jacquia/ecran-resultat.webp" alt="L’écran de résultat : un score sur 100.">
+    </div>
+  </div>
+  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel · Les campagnes</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<!-- La grille des réseaux : dix des seize visuels du site, choisis parmi les
+     plus sages — le PDF part en candidature, souvent sur un poste de travail.
+     Le site garde les seize. Les six écartés (présidentielle, yaourt, Pâques,
+     Blue Monday, baiser, Saint-Valentin) montrent de la nudité ou jouent sur
+     le sous-entendu ; les bannières de boutique restantes aussi. -->
+<section class="page" data-projet="jm">
+  <p class="eyebrow">Jacquie &amp; Michel</p>
+  <h2 class="title">Au quotidien, sur les réseaux</h2>
+  <ul class="jm-social__grid jm-social__grid--wide">
+    <li><img src="../../assets/jm/campagnes/swame-awards.webp" alt="Affiche des Swame Awards 2024."></li>
+    <li><img src="../../assets/jm/social/insta-voix-off.webp" alt="Post Instagram : « Devenez la voix-off de Jacquie &amp; Michel »."></li>
+    <li><img src="../../assets/jm/social/poisson-avril-2018.webp" style="object-position: 30% 50%" alt="Poisson d’avril : deux burgers baptisés « Le Jacquie » et « Le Michel »."></li>
+    <li><img src="../../assets/jm/campagnes/bitometre.webp" alt="Visuel du Bitomètre."></li>
+    <li><img src="../../assets/jm/social/calendrier-avent-2017.webp" alt="Le calendrier de l’avent."></li>
+    <li><img src="../../assets/jm/campagnes/halloween.webp" alt="Visuel d’Halloween : un fantôme en drap blanc dans un lit."></li>
+    <li><img src="../../assets/jm/social/insta-jeu-de-cartes.webp" alt="Post Instagram pour le jeu de cartes de la marque."></li>
+    <li><img src="../../assets/jm/social/happy-hour.webp" alt="Visuel pour Jacquie &amp; Michel TV : « foot ou porno ? »."></li>
+    <li><img src="../../assets/jm/social/store-produit.webp" alt="Visuel produit pour la boutique : « Ceci n’est pas une flûte »."></li>
+    <li><img src="../../assets/jm/social/store-ete.webp" style="object-position: 20% 50%" alt="Bannière d’été de la boutique."></li>
+  </ul>
+  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel · Les réseaux</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<!-- ---------------- 16–18 · JIMIZZ. Le site n'a pas de fiche pour ce projet :
+     les trois cases reprennent ses compétences et ses quatre surfaces. ---------------- -->
+<section class="page" id="jimizz">
+  <img class="topo-square topo-square--tr" src="../../assets/home/about/topo-square-right.svg" alt="">
+  <div class="bz-hero">
+    <div>
+      <p class="eyebrow">Étude de cas</p>
+      <h2 class="title title--xl">Jimizz</h2>
+      <p class="bz-hero__claim">
+        Le jeton de Jacquie &amp; Michel, et les quatre surfaces qu’il a fallu
+        dessiner autour pour en faire un produit&nbsp;: un site vitrine, un
+        dashboard d’investissement, une marketplace de NFT et un site de quiz.
+      </p>
+      <p class="cta"><a class="link link--fill" href="https://vincentw.fr/projet-jimizz">Voir l’étude de cas</a></p>
+    </div>
+    <div class="plates comp">
+      <img class="plate--jmz-site" src="../../assets/jimizz/site/tablette.webp" alt="L’accueil de Jimizz sur une tablette, devant un décor magenta.">
+      <img class="plate--jmz-dash" src="../../assets/jimizz/plateformes/dashboard.webp" alt="Le dashboard Jimizz sur ordinateur.">
+      <img class="plate--jmz-app" src="../../assets/jimizz/app/wallet.webp" alt="L’écran « Mon portefeuille » du dashboard Jimizz.">
+    </div>
+  </div>
+  <div class="bz-hero__foot">
+    <dl class="facts">
+      <div><dt>Pour</dt><dd>Jacquie &amp; Michel</dd></div>
+      <div style="grid-column: span 2"><dt>Rôle</dt><dd>UI/UX<span class="dot">·</span>Intégration<span class="dot">·</span>Graphisme</dd></div>
+      <div style="grid-column: span 2"><dt>Surfaces</dt><dd>Site<span class="dot">·</span>Dashboard<span class="dot">·</span>Marketplace<span class="dot">·</span>Quiz</dd></div>
+    </dl>
   </div>
   <footer class="page__foot"><span>Projets · Jimizz</span><span><a href="https://vincentw.fr/projet-jimizz">vincentw.fr/projet-jimizz</a> · <span class="page__num"></span></span></footer>
 </section>
@@ -719,12 +727,6 @@
     <div>
       <p class="eyebrow">Jimizz</p>
       <h2 class="title">Un univers<br>3.0 complet</h2>
-      <p class="lede">
-        En plus de proposer une monnaie, le projet Jimizz a développé plusieurs
-        plateformes pour construire un écosystème complet. Un dashboard pour la
-        gestion de son investissement, une marketplace pour acheter des NFT
-        exclusifs et même un site de quizz pour animer sa communauté&nbsp;!
-      </p>
       <div class="jmz-phones">
         <img src="../../assets/jimizz/app/menu.webp" alt="Le menu du dashboard Jimizz sur téléphone.">
         <img src="../../assets/jimizz/app/wallet.webp" alt="L’écran « Mon portefeuille » du dashboard Jimizz.">
@@ -742,7 +744,7 @@
 </section>
 
 <!-- ======================================================================
-     18 — LE CONTACT. La phrase de disponibilité est celle du site, écrite
+     19 — LE CONTACT. La phrase de disponibilité est celle du site, écrite
      avec Vincent : ne la réécris pas sans lui.
      ====================================================================== -->
 <section class="page contact">

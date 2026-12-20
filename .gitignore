@@ -48,3 +48,6 @@ assets/jm/*
 # clair (voir « L'adresse de contact » dans CLAUDE.md) : il ne doit jamais entrer
 # dans ce dépôt public. La source, tools/pdf/portfolio.html, est versionnée.
 tools/pdf/out/
+
+# Les brouillons des case studies (« à compléter ») : le dépôt est public.
+case-study/

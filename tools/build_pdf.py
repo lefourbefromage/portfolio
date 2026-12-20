@@ -2,6 +2,8 @@
 """Le portfolio PDF, imprimé par Chrome depuis `tools/pdf/portfolio.html`.
 
     python3 tools/build_pdf.py            → tools/pdf/out/Vincent-Waldmann-Portfolio.pdf
+    python3 tools/build_pdf.py --leger    → …-leger.pdf, sous 5 Mo (images à ~120 dpi)
+    python3 tools/build_pdf.py --sans-jm  → …-sans-jm.pdf, sans la section Jacquie & Michel
 
 La page source est du HTML ordinaire, à la palette et aux polices du site, mise
 en pages A4 paysage (`@page` dans `portfolio.css`). Ce script ne fait que la
@@ -88,6 +90,22 @@ DENSITY = 2          # pixels d'image par pixel CSS : 2 × 96 = 192 dpi
 DENSITY_ALPHA = 1.5
 JPEG_QUALITY = 86
 INK = (6, 13, 34)    # --ink, le fond des pages : là où s'aplatit la transparence
+
+# `--leger` : une version sous 5 Mo, pour les formulaires de candidature qui
+# plafonnent la pièce jointe. Mêmes pages, images à ~120 dpi et JPEG plus
+# serré ; elle sort à côté de l'autre, sous le nom `…-leger.pdf`.
+LIGHT = '--leger' in sys.argv
+if LIGHT:
+    DENSITY, DENSITY_ALPHA, JPEG_QUALITY = 1.25, 1, 70
+    OUT = OUT.with_name(OUT.stem + '-leger.pdf')
+
+# `--sans-jm` : la même chose sans la section Jacquie & Michel (ses quatre
+# pages, sa case du sommaire, la pastille JacquIA). La page retire d'elle-même
+# ce qui porte `data-projet="jm"` quand son adresse finit par `#sans=jm`.
+VARIANT = ''
+if '--sans-jm' in sys.argv:
+    VARIANT = '#sans=jm'
+    OUT = OUT.with_name(OUT.stem + '-sans-jm.pdf')
 
 
 def chrome():
@@ -210,7 +228,7 @@ def main():
     binary = chrome()
     derived = {}
     httpd = serve(derived)
-    url = f'http://127.0.0.1:{httpd.server_address[1]}{PAGE}'
+    url = f'http://127.0.0.1:{httpd.server_address[1]}{PAGE}{VARIANT}'
     OUT.parent.mkdir(parents=True, exist_ok=True)
 
     # Des profils jetables : Chrome refuse de partager celui d'une session

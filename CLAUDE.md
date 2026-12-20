@@ -1032,7 +1032,7 @@ Points à retenir si tu retouches la section :
 
 ## La section projets (`#projets`, « Ascensions récentes »)
 
-Trois projets — Beepz, Swame, Jacquie & Michel, dans cet ordre (demandé par Vincent le 14 décembre 2026 ; Swame a pris la place de Jimizz, dont la page reste en ligne et n'est plus atteinte que par le carnet de routes) — en trois cartes à gauche, et à
+Trois projets — Beepz, Swame, Kaddy, dans cet ordre (Kaddy a pris la troisième place le 20 décembre 2026, à la demande de Vincent ; avant lui Swame avait pris celle de Jimizz, dont la page reste en ligne et n'est plus atteinte que par le carnet de routes) — en trois cartes à gauche, et à
 droite **un seul emplacement** où trois groupements de visuels se superposent :
 survoler une carte fait entrer le sien. C'est la maquette de Vincent, intégrée
 telle quelle.
@@ -1177,7 +1177,11 @@ d'écran lit les trois cartes, pas leur illustration.
 **Les trois cartes sont des liens** (`projet-jm.html`, `projet-beepz.html`,
 `projet-jimizz.html`). Celle de Jimizz a longtemps été un `<div>` — pas d'ancre
 morte tant que la page n'existait pas, même règle que le bouton CV ; la page existe, la carte est un `<a>`, et rien d'autre n'a changé.
-La navigation entre pages projet boucle&nbsp;: Beepz → Swame → J&M → Beepz. La page Jimizz, hors de la boucle, renvoie vers J&M.
+La navigation entre pages projet boucle&nbsp;: Beepz → Swame → Kaddy → J&M → Beepz. La page Jimizz, hors de la boucle, renvoie vers J&M.
+
+**Jacquie & Michel n'a plus de carte : c'est un PETIT LIEN sous les trois** (`.projects__more` / `.pmore`, une pastille avec son icône, « Voir aussi Jacquie & Michel, douze ans de marque »), demandé par Vincent. Il n'a pas de groupement au survol. Les quatre `.webp` de son ancien collage (`jm-*`) restent dans `assets/home/projects/` sans être chargés : leurs sources n'existent plus, les effacer les rendrait impossibles à refaire.
+
+**Le groupement de Kaddy** : le Menu sur ordinateur au fond, Mon Kaddy sur téléphone devant, la mascotte au caddie qui entre par la gauche. Ses sources sont produites par `python tools/build_kaddy.py --home`, puis réduites par `build_projects.py` comme les autres.
 
 **Les trois icônes de marque portent leur fond ET leurs coins arrondis dans
 l'image** (`logo-jm-left`, `logo-beepz-left`, `logo-jimizz-left`, carrées).
@@ -1797,6 +1801,37 @@ du groupement de l'accueil (`swm-*`, `logo-swame-left`) dans
 
 **La pastille Swame du carnet (étape 2023)** n'a pas été changée par
 l'intégration : elle pointe vers ce que Vincent y a mis.
+
+## La page Kaddy (`projet-kaddy.html`)
+
+L'app de menus et de listes de courses de Vincent (`C:/code/kaddy`, hors de ce dépôt).
+Intégrée en décembre 2026 depuis son case study, `case-study/kaddy-case-study-fr.md`,
+**dont les textes sont gardés tels quels**. `case-study/` est ignoré par git : il porte des
+brouillons « à compléter ».
+
+**UN DESSIN À ELLE, ET C'EST DEMANDÉ** : la couverture `.case-hero` des autres pages projet,
+puis une pile de PLANCHES (`.kdy-sheet`, papier, lavande, jaune ou encre) où le texte et les
+visuels s'entremêlent, d'après les case studies Behance que Vincent a donnés en exemple. Ni
+la structure ni les animations des autres pages projet : pas de révélation, pas de parallaxe.
+Tout porte le préfixe `.kdy-`.
+
+- **les couleurs de Kaddy et sa police de titres (Bricolage Grotesque, `fonts/`) sont des
+  entorses à la charte, confinées à `.kdy`** : les tokens `--k-*`, comme `--ui-*` chez Swame ;
+- **les fausses interfaces sont du HTML, pas des captures** — demandé par Vincent après des
+  captures aux bords doublés et rognés : le Bilan de la semaine, les cartes de la décision
+  3.3, les rayons. Les quatre passages « à compléter » portent la pastille `.todo` ;
+- **sept scènes de la mascotte**, générées sur les prompts de cette intégration, dans
+  `assets/kaddy/scenes/` ; le fond blanc est détouré par `build_kaddy.py` ;
+- **le parcours de la planche 01 joue les trois illustrations animées de l'app** (WebP
+  animés, 220 px, `assets/kaddy/parcours/`), et leur première image sous mouvement réduit ;
+- **la planche « Des animations qui expliquent »** rejoue quatre interactions de l'app en
+  HTML et CSS (glisser une recette, la fête de fin de courses, le panneau de connexion, le
+  bouton Partager) : chaque scène est un cadre 16:10 en `cqw`, le JS (IIFE « Les
+  interactions de Kaddy ») ne pose que `is-playing` à l'écran et un bouton pause. Leurs
+  textes sont provisoires ;
+- **les `.webp` sortent de `tools/build_kaddy.py`**, qui lit `assets/kaddy/src/` (hors
+  dépôt) ; `--home` écrit les sources du groupement de l'accueil, `--parcours` et
+  `--scenes` les animations et les scènes.
 
 ## Le Playground (`playground.html`)
 

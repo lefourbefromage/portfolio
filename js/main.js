@@ -1338,6 +1338,41 @@
   }
 })();
 
+/* ---------- Les interactions de Kaddy (page Kaddy) ----------
+   Quatre scènes en HTML et CSS, rejouées en boucle. Tout le mouvement est dans
+   le CSS ; on ne pose ici que `is-playing` sur une scène qui est à l'écran,
+   et on la retire quand elle en sort (elle repartira du début). Sans JS ou en
+   mouvement réduit, la classe n'est jamais posée : chaque scène reste sur son
+   état de départ.
+
+   Les boucles durent plus de cinq secondes, donc un bouton pause (fabriqué
+   ici, comme tout le chrome) les suspend toutes : WCAG 2.2.2. */
+(function () {
+  const sheet = document.querySelector('.kdy-motion');
+  if (!sheet || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.classList.toggle('is-playing', e.isIntersecting);
+  }, { rootMargin: '-10% 0px' });
+  sheet.querySelectorAll('.kdy-demo__stage').forEach((stage) => io.observe(stage));
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'kdy-motion__pause';
+  const label = () => {
+    button.textContent = sheet.classList.contains('is-paused')
+      ? '▶ Relancer les animations'
+      : '❚❚ Mettre en pause les animations';
+  };
+  button.addEventListener('click', () => {
+    sheet.classList.toggle('is-paused');
+    label();
+  });
+  label();
+  sheet.querySelector('.kdy-motion__grid').after(button);
+})();
+
 /* ---------- Les micro-éléments (page Swame) ----------
    Six composants du design system, reconstruits en vrais contrôles. Le HTML
    suffit à les faire marcher ; ici on ajoute trois choses :
