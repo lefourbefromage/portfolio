@@ -159,7 +159,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: rgb(var(--cream-rgb) / .7);
 }
 
-/* Le lien sortant, avec la flèche du bouton « Discutons ». */
+/* Le lien sortant, avec la flèche du bouton « Discutons ». PAS DE `mask` pour
+   la flèche : le moteur PDF de Windows l'ignore et peint un carré plein. D'où un
+   SVG par teinte, `--cream` et `--ink` recopiées (un data URI ne lit pas les
+   variables). */
 .link {
   display: inline-flex;
   align-items: center;
@@ -176,11 +179,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   content: "";
   width: 9px;
   height: 9px;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 9L9 1M9 1H2M9 1V8' stroke='black' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 9L9 1M9 1H2M9 1V8' stroke='black' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 9L9 1M9 1H2M9 1V8' stroke='%23fef1da' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .link--fill { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.link--fill::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 9L9 1M9 1H2M9 1V8' stroke='%23060d22' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* Les pastilles de compétences, celles d'À propos. */
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
