@@ -1819,7 +1819,7 @@ Tout porte le préfixe `.kdy-`.
   entorses à la charte, confinées à `.kdy`** : les tokens `--k-*`, comme `--ui-*` chez Swame ;
 - **les fausses interfaces sont du HTML, pas des captures** — demandé par Vincent après des
   captures aux bords doublés et rognés : le Bilan de la semaine, les cartes de la décision
-  3.3, les rayons. Les quatre passages « à compléter » portent la pastille `.todo` ;
+  3.3, les rayons. Le « à compléter » du cas limite est une étiquette de l'app, pas un trou ;
 - **sept scènes de la mascotte**, générées sur les prompts de cette intégration, dans
   `assets/kaddy/scenes/` ; le fond blanc est détouré par `build_kaddy.py` ;
 - **le parcours de la planche 01 joue les trois illustrations de l'app** (WebP, 220 px,
