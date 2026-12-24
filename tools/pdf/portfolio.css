@@ -27,6 +27,14 @@
   font-weight: 100 900;
   font-style: normal;
 }
+/* La police de titres de Kaddy, pour ses planches seulement (voir plus bas). */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../../fonts/BricolageGrotesque-latin.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+}
 @font-face {
   font-family: "EB Garamond";
   src: url("../../fonts/EBGaramond-Italic-Variable.woff2") format("woff2-variations");
@@ -595,7 +603,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .head .title { font-size: 36px; }
 .head__num { color: var(--green); }
 
-/* Le chapô centré, repris des « énoncés » de la page J&M. */
+/* Le chapô centré. */
 .statement {
   font-size: 17px;
   line-height: 1.55;
@@ -606,36 +614,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Une page dont le contenu se centre en hauteur, faute d'en remplir toute la page. */
 .page--center { display: flex; flex-direction: column; justify-content: center; }
-
-/* ---------- Jacquie & Michel ---------- */
-.jm-sites { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
-.jm-sites img { border-radius: 10px; aspect-ratio: 1; object-fit: cover; }
-.jm-brands { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 12px; }
-.jm-brands img { border-radius: 6px; }
-
-.jm-campaign { display: grid; grid-template-columns: 1fr 470px; gap: 56px; height: 100%; }
-.jm-campaign .lede { margin-top: 22px; font-size: 16px; }
-.jm-campaign__note { margin-top: 26px; }
-.jm-campaign__note p { font-size: 14px; line-height: 1.6; color: rgb(var(--cream-rgb) / .8); margin-top: 8px; }
-.jm-campaign__note .link { margin-top: 16px; }
-/* JacquIA, cadre 1472 × 1819 : la bannière, puis trois écrans en escalier. */
-.jacquia { aspect-ratio: 1472 / 1819; margin-top: -10px; }
-.jacquia__banner { left: 0; top: 0; width: 100%; border-radius: 8px; }
-.jacquia__phone { width: 30.163%; }
-.jacquia__phone--1 { left:  2.13%; top: 30.38%; }
-.jacquia__phone--2 { left: 32.29%; top: 43.53%; }
-.jacquia__phone--3 { left: 62.45%; top: 56.69%; }
-
-.jm-social { display: grid; grid-template-columns: 290px 1fr; gap: 44px; margin-top: 26px; }
-.jm-social__side .statement { text-align: left; margin: 0; font-size: 16px; }
-.jm-social__frise { margin-top: 26px; }
-.jm-social__frise img { border-radius: 8px; }
-.jm-social__frise .label { margin-bottom: 10px; display: block; }
-.jm-social__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.jm-social__grid img { aspect-ratio: 1; object-fit: cover; border-radius: 8px; width: 100%; }
-/* La fresque des vingt ans tient deux cases : c'est une page web, pas un visuel. */
-.jm-social__grid .jm-social__frise { grid-column: span 2; margin: 0; }
-.jm-social__grid .jm-social__frise img { aspect-ratio: auto; height: 100%; }
 
 /* ---------- Beepz ---------- */
 .bz-hero { display: grid; grid-template-columns: 1fr 540px; gap: 48px; }
@@ -730,18 +708,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mails img { border-radius: 8px; aspect-ratio: 5 / 8; object-fit: cover; object-position: top; width: 100%; }
 .beepz-links { display: flex; gap: 12px; margin-top: 22px; }
 
-/* ---------- Jimizz ---------- */
-.jmz-site { display: grid; grid-template-columns: 1fr 330px; gap: 24px; margin-top: 26px; align-items: start; }
-.jmz-site__main img { border-radius: 10px; }
-.jmz-site__side { display: grid; gap: 16px; }
-.jmz-site__side img { border-radius: 10px; }
-.jmz-universe { display: grid; grid-template-columns: 380px 1fr; gap: 48px; }
-.jmz-universe .lede { margin-top: 20px; font-size: 16px; }
-.jmz-phones { display: flex; gap: 12px; margin-top: 26px; align-items: flex-start; }
-.jmz-phones img { width: calc((100% - 24px) / 3); }
-.jmz-plateformes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-self: center; }
-.jmz-plateformes img { border-radius: 8px; aspect-ratio: 1216 / 746; object-fit: cover; width: 100%; }
-
 /* ==========================================================================
    LE CONTACT
    ========================================================================== */
@@ -790,13 +756,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .plate--swm-desk   { z-index: 1; left:  0%; top:  6%; width: 70%; --rot: -4deg; }
 .plate--swm-studio { z-index: 2; left: 10%; top: 54%; width: 54%; --rot: -2deg; }
 .plates .plate--swm-mobile { z-index: 3; left: 66%; top:  2%; width: 29%; --rot:  4deg; border-radius: 18px; }
-.plate--jm-frise   { z-index: 1; left:  0%; top:  8%; width: 62%; --rot: -4deg; }
-.plate--jm-bito    { z-index: 2; left:  8%; top: 52%; width: 50%; --rot: -2deg; }
-.plate--jm-jacquia { z-index: 3; left: 40%; top:  0%; width: 60%; --rot:  3deg; }
-.plate--jmz-site   { z-index: 1; left:  0%; top:  4%; width: 66%; --rot: -4deg; }
-.plate--jmz-dash   { z-index: 2; left:  6%; top: 56%; width: 56%; --rot: -2deg; }
-/* L'écran du dashboard porte son ombre dans son alpha : ni filet ni arrondi. */
-.plates .plate--jmz-app { z-index: 3; left: 60%; top: -2%; width: 40%; --rot: 4deg; border: 0; border-radius: 0; }
+/* Kaddy : les positions de sa couverture sur le site (`.plate--kdy-*`). */
+.plate--kdy-menu     { z-index: 1; left:  0%; top:  6%; width: 70%; --rot: -4deg; }
+.plate--kdy-recettes { z-index: 2; left: 10%; top: 54%; width: 54%; --rot: -2deg; }
+.plates .plate--kdy-courses { z-index: 3; left: 66%; top:  2%; width: 29%; --rot:  4deg; border-radius: 18px; }
 .plate--str-desk   { z-index: 1; left:  0%; top: 12%; width: 82%; --rot: -3deg; }
 .plates .plate--str-mobile { z-index: 2; left: 68%; top:  4%; width: 28%; --rot:  4deg; border-radius: 18px; }
 /* VPN.free porte une rangée de captures au pied : ses plaques sont plus petites. */
@@ -830,33 +793,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .mails { margin-top: 0; }
 .mails img { aspect-ratio: 1 / 1; }
-.jm-sites { margin-top: 24px; }
-.jm-campaign__note { margin-top: 34px; }
-.jm-social__grid--wide { grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 26px; }
-.jmz-phones { margin-top: 34px; }
-
-/* J&M, les marques : les douze logos à gauche, la fresque des vingt ans à droite. */
-.jm-two { display: grid; grid-template-columns: 1fr 400px; gap: 40px; margin-top: 26px; align-items: start; }
-.jm-two .jm-brands { grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 0; }
-.jm-two .label { margin-bottom: 9px; }
-.jm-two .stake { margin-top: 22px; font-size: 14.5px; }
-
-/* Jimizz, l'écosystème : les deux colonnes se centrent sur la hauteur de la page. */
-.jmz-universe { grid-template-columns: 420px 1fr; height: 100%; align-items: center; }
 
 /* La sixième case du sommaire : les projets sans page, en pastilles. */
-.index__more { align-self: start; padding: 4px 0 0 6px; }
+.index__more { grid-column: span 2; align-self: start; padding: 4px 0 0 6px; }
 .index__more ul { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 12px; }
 .index__more .proj { font-size: 13px; padding: 5px 13px 5px 5px; }
 .index__more .proj img { width: 24px; height: 24px; }
-
-/* La variante sans J&M (`data-sans` est posé par le script de la page) : le
-   sommaire ne garde que ses quatre cartes, deux par rangée sur toute la
-   largeur, sans la case « Et aussi ». Les visuels passent en bandeau pour que
-   les deux rangées tiennent dans la page. */
-[data-sans~="jm"] .index { grid-template-columns: repeat(2, 1fr); gap: 22px 28px; }
-[data-sans~="jm"] .index .shot { aspect-ratio: 21 / 9; }
-[data-sans~="jm"] .index__more { display: none; }
 
 /* À propos, version courte : quatre chiffres du CV sous le chapô. */
 .about .lede { font-size: 20px; }
@@ -864,3 +806,157 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .stats li { border-top: 1px solid rgb(var(--cream-rgb) / .18); padding-top: 14px; }
 .stats b { display: block; font-family: var(--font-display); font-size: 46px; font-weight: 700; line-height: 1; }
 .stats span { display: block; margin-top: 8px; font-family: var(--font-serif); font-style: italic; font-size: 17px; color: rgb(var(--cream-rgb) / .72); }
+
+/* ==========================================================================
+   KADDY : LES PLANCHES DE SA PAGE DU SITE
+   Le dessin de `projet-kaddy.html`, demandé par Vincent : une planche
+   arrondie, papier, jaune ou lavande, posée sur l'encre de la page, et la
+   police de titres de l'app. Ses couleurs sont des entorses à la charte,
+   confinées à `.kdy-page` comme `--k-*` l'est à `.kdy` sur le site — les
+   valeurs sont celles du site, à reprendre ensemble.
+   Pas d'ombre portée, même sur les appareils : voir `.shot`.
+   ========================================================================== */
+.kdy-page {
+  --k-fond: #FCFBF9;
+  --k-creux: #F6F4F0;
+  --k-filet: #E9E6E1;
+  --k-encre: #1A2148;
+  --k-douce: #5C5A74;
+  --k-violet: #5442D0;
+  --k-lav: #E4DFFE;
+  --k-jaune: #FEE031;
+  --k-display: "Bricolage Grotesque", var(--font-display);
+  padding: 22px 22px 58px;
+}
+.kdy-page .page__foot { left: 40px; right: 40px; bottom: 22px; }
+
+.kdy-sheet {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  padding: 40px 48px;
+  border-radius: 30px;
+  overflow: hidden;
+  color: var(--k-encre);
+  background: var(--k-fond);
+}
+.kdy-sheet--lav   { background: var(--k-lav); }
+.kdy-sheet--jaune { background: var(--k-jaune); }
+/* Le fond « carrelé » des planches claires : la tuile arrondie de Kaddy. */
+.kdy-sheet--paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .5;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='%23F1EEE9'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(#000 0, transparent 420px);
+          mask-image: linear-gradient(#000 0, transparent 420px);
+}
+
+.kdy-label {
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--k-douce);
+}
+.kdy-label span {
+  padding: .35em .7em;
+  border-radius: 999px;
+  background: var(--k-encre);
+  color: #fff;
+  letter-spacing: .06em;
+}
+.kdy-title {
+  font-family: var(--k-display);
+  margin-top: 14px;
+  font-size: 44px;
+  font-weight: 600;
+  font-stretch: 90%;
+  line-height: 1.04;
+  letter-spacing: -.03em;
+}
+.kdy-dhead__lede { margin-top: 14px; font-size: 16px; line-height: 1.5; color: rgb(26 33 72 / .78); max-width: 34ch; }
+
+/* La note posée, avec sa pastille violette. */
+.kdy-pin {
+  position: relative;
+  margin-top: 16px;
+  padding: 13px 15px 13px 20px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--k-filet);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.kdy-pin::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--k-violet);
+  box-shadow: 0 0 0 4px var(--k-lav);
+}
+
+/* Les appareils, sans ombre. */
+.kdy-laptop { margin: 0; }
+.kdy-laptop__screen { padding: 1.6% 1.6% 1.9%; border-radius: 16px 16px 5px 5px; background: #0f1226; }
+.kdy-laptop__screen img { border-radius: 5px; }
+.kdy-laptop__base { height: 11px; margin: 0 -5%; border-radius: 0 0 14px 14px; background: linear-gradient(#d9d6e2, #b9b5c6); }
+.kdy-phone { padding: 6px; border-radius: 28px; background: #0f1226; }
+.kdy-phone > img { border-radius: 23px; }
+
+/* 3.1 : la tête et ses deux notes à gauche, l'ordinateur à droite. */
+.kdy-d1 { display: grid; grid-template-columns: 300px 1fr; gap: 44px; align-items: center; }
+.kdy-d1 .kdy-pin:first-of-type { margin-top: 28px; }
+.kdy-d1__scene { position: absolute; left: 40px; bottom: 24px; width: 160px; }
+
+/* 3.2 : la tête et la mascotte, puis le téléphone et le mur des 27 rayons. */
+.kdy-dhead--scene { display: grid; grid-template-columns: 1fr 290px; column-gap: 40px; }
+.kdy-dhead--scene > :not(.kdy-dhead__scene) { grid-column: 1; }
+.kdy-dhead__scene { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin-top: -14px; }
+.kdy-d2 .kdy-title { margin-top: 12px; }
+.kdy-aisles-stage { display: grid; grid-template-columns: 216px 1fr; gap: 52px; align-items: end; margin-top: 0; }
+.kdy-aisles-stage__phone { transform: rotate(-3deg); }
+.kdy-bignum { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
+.kdy-bignum b { font-family: var(--k-display); font-size: 104px; font-weight: 600; line-height: .8; letter-spacing: -.05em; }
+.kdy-bignum span { max-width: 16ch; padding-bottom: .3em; font-family: var(--k-display); font-size: 19px; font-weight: 500; line-height: 1.15; }
+.kdy-aisles { display: grid; grid-template-columns: repeat(9, 1fr); gap: 7px; counter-reset: a; }
+.kdy-aisles li { counter-increment: a; position: relative; aspect-ratio: 1; border-radius: 12px; background: var(--c); }
+.kdy-aisles li::before { content: counter(a); position: absolute; left: 6px; top: 4px; font-size: 9px; font-weight: 700; color: rgb(26 33 72 / .45); }
+.kdy-aisles img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
+
+/* Les détails : trois téléphones et leur note. */
+.kdy-phones-title {
+  font-family: var(--k-display);
+  font-size: 50px;
+  font-weight: 600;
+  font-stretch: 90%;
+  line-height: 1;
+  letter-spacing: -.035em;
+  text-align: center;
+}
+.kdy-phones-title em, .kdy-note em { font-style: normal; color: var(--k-violet); }
+.kdy-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 26px; align-items: start; }
+.kdy-trio figure { margin: 0; }
+.kdy-trio figure:nth-child(2) { margin-top: 18px; }
+.kdy-trio .kdy-phone { width: 200px; margin: 0 auto; }
+.kdy-note {
+  position: relative;
+  margin: 22px auto 0;
+  max-width: 280px;
+  padding: 12px 15px;
+  border-radius: 15px;
+  background: #fff;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.kdy-note::before { content: ""; position: absolute; left: 50%; top: -22px; width: 2px; height: 22px; background: var(--k-encre); }
+.kdy-note strong { font-weight: 650; }

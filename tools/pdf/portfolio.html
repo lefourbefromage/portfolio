@@ -40,9 +40,10 @@
     });
   });
 
-  // LES VARIANTES. `…/portfolio.html#sans=jm` retire tout ce qui porte
-  // `data-projet="jm"` : ses pages, sa case du sommaire, sa pastille. C'est
-  // `build_pdf.py --sans-jm` qui ajoute l'ancre ; le HTML dit ce qui part.
+  // LES VARIANTES. `…/portfolio.html#sans=nom` retire tout ce qui porte
+  // `data-projet="nom"` : ses pages, sa case du sommaire, sa pastille. Plus
+  // aucune page n'en porte depuis le retrait de J&M et de Jimizz (décembre
+  // 2026) ; le mécanisme reste pour la prochaine variante.
   // Les renvois du sommaire (« p. 08 ») sont ensuite COMPTÉS sur les pages
   // qui restent, jamais écrits à la main : une page retirée les décale tous.
   function variant() {
@@ -95,12 +96,13 @@
   // lui dit de combien — sa boîte de mise en page (`offsetWidth`, que la
   // rotation ne fausse pas), et si sa transparence compte. Elle compte quand
   // l'image se pose sur autre chose que le fond d'encre de la page : les
-  // compositions qui se chevauchent, la couverture, le contact.
+  // compositions qui se chevauchent, la couverture, le contact, les planches
+  // claires de Kaddy (la mascotte et les rayons sont détourés).
   var measured = new Promise(function (done) {
     addEventListener('load', function () {
       document.querySelectorAll('img').forEach(function (img) {
         img.dataset.box = img.offsetWidth + 'x' + img.offsetHeight;
-        if (img.closest('.comp, .cover, .contact')) img.dataset.alpha = '1';
+        if (img.closest('.comp, .cover, .contact, .kdy-page')) img.dataset.alpha = '1';
       });
       done();
     });
@@ -318,6 +320,14 @@
         <b>p. 08</b>
       </div>
     </a>
+    <a class="index__item" href="#kaddy">
+      <div class="shot"><img src="../../assets/kaddy/cover/menu.webp" alt=""></div>
+      <div class="index__row">
+        <img class="index__icon" src="../../assets/home/projects/logo-kaddy-left.webp" alt="">
+        <div><p class="index__name">Kaddy</p><p class="index__tag">Du menu à la liste de courses</p></div>
+        <b>p. 11</b>
+      </div>
+    </a>
     <a class="index__item" href="#vpn">
       <div class="shot"><img src="img/vpn-accueil-carte.webp" alt=""></div>
       <div class="index__row">
@@ -326,29 +336,12 @@
         <b>p. 11</b>
       </div>
     </a>
-    <a class="index__item" href="#jm" data-projet="jm">
-      <div class="shot"><img src="../../assets/jm/jacquia/banner.webp" alt=""></div>
-      <div class="index__row">
-        <img class="index__icon" src="../../assets/home/projects/logo-jm-left.webp" alt="">
-        <div><p class="index__name">Jacquie &amp; Michel</p><p class="index__tag">On dit merci qui&nbsp;?</p></div>
-        <b>p. 12</b>
-      </div>
-    </a>
-    <a class="index__item" href="#jimizz">
-      <div class="shot"><img src="../../assets/jimizz/site/tablette.webp" alt=""></div>
-      <div class="index__row">
-        <img class="index__icon" src="../../assets/home/projects/logo-jimizz-left.webp" alt="">
-        <div><p class="index__name">Jimizz</p><p class="index__tag">Jacquie et Michel Crypto</p></div>
-        <b>p. 16</b>
-      </div>
-    </a>
     <!-- La sixième case : les projets qui n'ont pas de page dans ce PDF, avec
          les liens du carnet de routes du site. -->
     <div class="index__more">
       <p class="label">Et aussi</p>
       <ul>
         <li><a class="proj" href="https://tgp-creator-demo.vercel.app/editeur"><img src="../../assets/home/projects/tgp-icon.svg" alt=""><b>TGP Creator</b><span>Prototype</span></a></li>
-        <li data-projet="jm"><a class="proj" href="https://jacquia.com/"><img src="../../assets/home/projects/jacquia-icon.svg" alt=""><b>JacquIA</b><span>Site en ligne</span></a></li>
         <li><a class="proj" href="https://straceo.com/"><img src="../../assets/home/projects/straceo-icon.png" alt=""><b>Straceo</b><span>Site en ligne</span></a></li>
       </ul>
     </div>
@@ -536,7 +529,130 @@
   <footer class="page__foot"><span>Projets · Swame · Fan, créateur, campagne</span><span><a href="https://vincentw.fr/projet-swame">vincentw.fr/projet-swame</a> · <span class="page__num"></span></span></footer>
 </section>
 
-<!-- ---------------- 11 · VPN.FREE. Captures de la démo, dans `tools/pdf/img/`.
+<!-- ---------------- 11–13 · KADDY. Textes de `projet-kaddy.html`, raccourcis.
+     Les trois plaques sont celles de sa couverture sur le site. ---------------- -->
+<section class="page" id="kaddy">
+  <img class="topo-square topo-square--tr" src="../../assets/home/about/topo-square-right.svg" alt="">
+  <div class="bz-hero">
+    <div>
+      <p class="eyebrow">Étude de cas</p>
+      <h2 class="title title--xl">Kaddy</h2>
+      <p class="bz-hero__claim">
+        Du menu de la semaine à la liste de courses, sans rien ressaisir.
+        Kaddy est une app web installable qui transforme le menu de la semaine
+        en liste de courses triée par rayon.
+      </p>
+      <p class="cta"><a class="link link--fill" href="https://vincentw.fr/projet-kaddy">Voir l’étude de cas</a></p>
+    </div>
+    <div class="plates comp">
+      <img class="plate--kdy-menu" src="../../assets/kaddy/cover/menu.webp" alt="Le Menu de Kaddy sur ordinateur : la semaine en sept jours, midi et soir.">
+      <img class="plate--kdy-recettes" src="../../assets/kaddy/cover/recettes.webp" alt="Le catalogue des recettes du foyer, sur ordinateur.">
+      <img class="plate--kdy-courses" src="../../assets/kaddy/cover/courses.webp" alt="Mon Kaddy en mode courses sur téléphone, rayon par rayon.">
+    </div>
+  </div>
+  <div class="bz-hero__foot">
+    <dl class="facts">
+      <div style="grid-column: span 2"><dt>Rôle</dt><dd>Product Design<span class="dot">·</span>UX/UI<span class="dot">·</span>Développement avec Claude Code</dd></div>
+      <div><dt>Période</dt><dd>Oct. – déc. 2026</dd></div>
+      <div><dt>Outils</dt><dd>Figma, Next.js, Firebase</dd></div>
+      <div><dt>Statut</dt><dd>Bêta test</dd></div>
+    </dl>
+  </div>
+  <footer class="page__foot"><span>Projets · Kaddy</span><span><a href="https://vincentw.fr/projet-kaddy">vincentw.fr/projet-kaddy</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<!-- Les trois planches de Kaddy : LE DESSIN DE SA PAGE DU SITE, demandé par
+     Vincent — planches papier, jaune et lavande sur l'encre, Bricolage
+     Grotesque, étiquettes et pastilles de `.kdy-*`. Les couleurs de Kaddy
+     sont confinées à `.kdy-page`, comme `.kdy` sur le site. Textes de
+     `projet-kaddy.html`, raccourcis. -->
+<section class="page kdy-page">
+  <div class="kdy-sheet kdy-sheet--paper kdy-d1">
+    <header class="kdy-dhead">
+      <p class="kdy-label"><span>3.1</span>Décision</p>
+      <h2 class="kdy-title">Fluidifier le process</h2>
+      <p class="kdy-dhead__lede">Rien n’est saisi deux fois&nbsp;: les ingrédients sont calculés à partir du menu.</p>
+      <p class="kdy-pin">Kaddy déduit les ingrédients des recettes prévues dans les 14&nbsp;repas de la semaine, puis les place dans la liste de courses.</p>
+      <p class="kdy-pin">Remplacer le dîner de jeudi met la liste à jour sans autre geste.</p>
+    </header>
+    <figure class="kdy-laptop">
+      <div class="kdy-laptop__screen"><img src="../../assets/kaddy/decisions/menu-calendrier.webp" alt="Le Menu en vue Calendrier : sept jours, midi et soir, chaque repas avec ses plats."></div>
+      <div class="kdy-laptop__base"></div>
+    </figure>
+    <img class="kdy-d1__scene" src="../../assets/kaddy/scenes/restaurant.webp" alt="">
+  </div>
+  <footer class="page__foot"><span>Projets · Kaddy · Les décisions</span><span><a href="https://vincentw.fr/projet-kaddy">vincentw.fr/projet-kaddy</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<section class="page kdy-page">
+  <div class="kdy-sheet kdy-sheet--jaune kdy-d2">
+    <header class="kdy-dhead kdy-dhead--scene">
+      <p class="kdy-label"><span>3.2</span>Décision</p>
+      <h2 class="kdy-title">Les ingrédients listés par rayon</h2>
+      <p class="kdy-dhead__lede">La liste est rangée en 27 rayons, dans l’ordre d’un supermarché français.</p>
+      <img class="kdy-dhead__scene" src="../../assets/kaddy/scenes/rayons.webp" alt="">
+    </header>
+    <div class="kdy-aisles-stage">
+      <div class="kdy-phone kdy-aisles-stage__phone"><img src="../../assets/kaddy/cover/courses.webp" alt="Mon Kaddy en mode courses sur téléphone : les articles rangés par rayon, chacun avec sa couleur."></div>
+      <div>
+        <p class="kdy-bignum"><b>27</b><span>rayons, dans l’ordre d’un supermarché français</span></p>
+        <ol class="kdy-aisles">
+          <li style="--c:#FDD3C6"><img src="../../assets/kaddy/rayons/viandes-volailles.webp" alt="Viandes &amp; volailles"></li>
+          <li style="--c:#CDE0EE"><img src="../../assets/kaddy/rayons/poissonnerie.webp" alt="Poissonnerie"></li>
+          <li style="--c:#CFE6D3"><img src="../../assets/kaddy/rayons/fruits-legumes.webp" alt="Fruits &amp; légumes"></li>
+          <li style="--c:#FBE3B8"><img src="../../assets/kaddy/rayons/boulangerie.webp" alt="Boulangerie"></li>
+          <li style="--c:#F8EDC8"><img src="../../assets/kaddy/rayons/lait-oeufs.webp" alt="Lait &amp; œufs"></li>
+          <li style="--c:#E3ECF3"><img src="../../assets/kaddy/rayons/cremerie-yaourts.webp" alt="Crémerie &amp; yaourts"></li>
+          <li style="--c:#FCE0D0"><img src="../../assets/kaddy/rayons/desserts.webp" alt="Desserts"></li>
+          <li style="--c:#F5E6C0"><img src="../../assets/kaddy/rayons/fromages.webp" alt="Fromages"></li>
+          <li style="--c:#F9D3DD"><img src="../../assets/kaddy/rayons/charcuterie.webp" alt="Charcuterie"></li>
+          <li style="--c:#E8EBC9"><img src="../../assets/kaddy/rayons/produits-cuisines.webp" alt="Produits cuisinés"></li>
+          <li style="--c:#D2EFEC"><img src="../../assets/kaddy/rayons/surgeles.webp" alt="Surgelés"></li>
+          <li style="--c:#DDE6E1"><img src="../../assets/kaddy/rayons/conserves-legumes.webp" alt="Conserves de légumes"></li>
+          <li style="--c:#EFE3C2"><img src="../../assets/kaddy/rayons/plats-cuisines.webp" alt="Plats cuisinés"></li>
+          <li style="--c:#F5D5CA"><img src="../../assets/kaddy/rayons/assaisonnements-condiments.webp" alt="Assaisonnements &amp; condiments"></li>
+          <li style="--c:#F1E2CC"><img src="../../assets/kaddy/rayons/pates-riz-feculents.webp" alt="Pâtes, riz &amp; féculents"></li>
+          <li style="--c:#E0E8C8"><img src="../../assets/kaddy/rayons/aperitif.webp" alt="Apéritif"></li>
+          <li style="--c:#FCDDC2"><img src="../../assets/kaddy/rayons/produits-du-monde.webp" alt="Produits du monde"></li>
+          <li style="--c:#D8EDC9"><img src="../../assets/kaddy/rayons/bio-vegetal.webp" alt="Bio &amp; végétal"></li>
+          <li style="--c:#E6D6CC"><img src="../../assets/kaddy/rayons/boissons-chaudes.webp" alt="Boissons chaudes"></li>
+          <li style="--c:#F3D8EE"><img src="../../assets/kaddy/rayons/epicerie-sucree.webp" alt="Épicerie sucrée"></li>
+          <li style="--c:#F4EBDD"><img src="../../assets/kaddy/rayons/aide-cuisine.webp" alt="Aide à la cuisine"></li>
+          <li style="--c:#FAD6E8"><img src="../../assets/kaddy/rayons/friandises.webp" alt="Friandises"></li>
+          <li style="--c:#CFE9F5"><img src="../../assets/kaddy/rayons/boissons.webp" alt="Boissons"></li>
+          <li style="--c:#E6DAF7"><img src="../../assets/kaddy/rayons/hygiene.webp" alt="Hygiène"></li>
+          <li style="--c:#DCE7F7"><img src="../../assets/kaddy/rayons/entretien-nettoyage.webp" alt="Entretien &amp; nettoyage"></li>
+          <li style="--c:#E4E4EC"><img src="../../assets/kaddy/rayons/maison-loisirs.webp" alt="Maison &amp; loisirs"></li>
+          <li style="--c:#EAE5DE"><img src="../../assets/kaddy/rayons/autres.webp" alt="Autres"></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <footer class="page__foot"><span>Projets · Kaddy · Les décisions</span><span><a href="https://vincentw.fr/projet-kaddy">vincentw.fr/projet-kaddy</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<section class="page kdy-page">
+  <div class="kdy-sheet kdy-sheet--lav">
+    <h2 class="kdy-phones-title">Pensé pour <em>une main</em>, en magasin</h2>
+    <div class="kdy-trio">
+      <figure>
+        <div class="kdy-phone"><img src="../../assets/kaddy/details/menu.webp" alt="Le Menu sur téléphone."></div>
+        <figcaption class="kdy-note"><strong>Une mascotte au crayon et à la gouache</strong> accompagne chaque titre de page et les états vides.</figcaption>
+      </figure>
+      <figure>
+        <div class="kdy-phone"><img src="../../assets/kaddy/cover/courses.webp" alt="Mon Kaddy en mode courses sur téléphone."></div>
+        <figcaption class="kdy-note"><strong>Les erreurs se rattrapent</strong>&nbsp;: «&nbsp;Tout décocher&nbsp;» s’annule pendant quelques secondes.</figcaption>
+      </figure>
+      <figure>
+        <div class="kdy-phone"><img src="../../assets/kaddy/details/placard.webp" alt="Mon placard sur téléphone."></div>
+        <figcaption class="kdy-note"><strong><em>Mon placard</em> plutôt qu’un stock</strong>&nbsp;: ce que le foyer a toujours chez lui sort de la liste. «&nbsp;Plus assez&nbsp;» l’y remet.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <footer class="page__foot"><span>Projets · Kaddy · Les détails</span><span><a href="https://vincentw.fr/projet-kaddy">vincentw.fr/projet-kaddy</a> · <span class="page__num"></span></span></footer>
+</section>
+
+<!-- ---------------- 14 · VPN.FREE. Captures de la démo, dans `tools/pdf/img/`.
      Le texte n'existe pas sur le site : il décrit ce que montre la démo, et il
      est À VALIDER par Vincent. ---------------- -->
 <section class="page" id="vpn">
@@ -567,180 +683,6 @@
     <div class="shot"><img src="img/vpn-paiement.webp" alt="La page de paiement : le choix entre un mois et un an de soutien."></div>
   </div>
   <footer class="page__foot"><span>Projets · VPN.free</span><span><a href="https://vpnfree-self.vercel.app/">vpnfree-self.vercel.app</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<!-- ---------------- 12–15 · JACQUIE & MICHEL. La couverture est celle de la
-     page du site : aucune pièce sous porte NSFW. ---------------- -->
-<section class="page" data-projet="jm" id="jm">
-  <img class="topo-square topo-square--tr" src="../../assets/home/about/topo-square-right.svg" alt="">
-  <div class="bz-hero">
-    <div>
-      <p class="eyebrow">Étude de cas</p>
-      <h2 class="title title--xl title--long">Jacquie &amp; Michel</h2>
-      <p class="bz-hero__claim">
-        Je suis arrivé au tout début de l’équipe, et j’ai grandi avec la marque —
-        assez longtemps pour reprendre une à une toutes les surfaces sur
-        lesquelles elle se montre.
-      </p>
-      <p class="cta"><a class="link link--fill" href="https://vincentw.fr/projet-jm">Voir l’étude de cas</a></p>
-    </div>
-    <div class="plates comp">
-      <img class="plate--jm-frise" src="../../assets/jm/frise/vingt-ans.webp" alt="La fresque des vingt ans de Jacquie &amp; Michel.">
-      <img class="plate--jm-bito" src="../../assets/jm/campagnes/bitometre.webp" alt="Le Bitomètre, une règle humoristique vendue sur la boutique.">
-      <img class="plate--jm-jacquia" src="../../assets/jm/jacquia/banner.webp" alt="La bannière de JacquIA : « Devenez la voix-off de Jacquie &amp; Michel ».">
-    </div>
-  </div>
-  <div class="bz-hero__foot">
-    <dl class="facts">
-      <div><dt>Années</dt><dd>2013 – 2023</dd></div>
-      <div><dt>Rôle</dt><dd>Lead Web Designer</dd></div>
-      <div><dt>Lieu</dt><dd>Paris &amp; Pau</dd></div>
-      <div style="grid-column: span 2"><dt>Livrables</dt><dd>UI/UX<span class="dot">·</span>Intégration<span class="dot">·</span>Graphisme</dd></div>
-    </dl>
-  </div>
-  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<section class="page" data-projet="jm">
-  <p class="eyebrow">Jacquie &amp; Michel</p>
-  <h2 class="title">Les marques du groupe</h2>
-  <!-- Les quatre mises en scène des sites ne sont PAS dans le PDF, à la demande
-       de Vincent : elles sont sous porte NSFW sur le site. Les logos restent. -->
-  <div class="jm-two">
-    <div>
-      <p class="label">Douze marques, trente sites</p>
-      <ul class="jm-brands">
-        <li><img src="../../assets/jm/marques/maison-du-porno.webp" alt="La Maison du Porno"></li>
-        <li><img src="../../assets/jm/marques/illicoporno.webp" alt="IllicoPorno"></li>
-        <li><img src="../../assets/jm/marques/colmax.webp" alt="Colmax"></li>
-        <li><img src="../../assets/jm/marques/elite.webp" alt="Jacquie &amp; Michel Élite"></li>
-        <li><img src="../../assets/jm/marques/jmtv.webp" alt="Jacquie &amp; Michel TV"></li>
-        <li><img src="../../assets/jm/marques/swame.webp" alt="Swame"></li>
-        <li><img src="../../assets/jm/marques/hotvideo.webp" alt="Hot Video"></li>
-        <li><img src="../../assets/jm/marques/jmtv2.webp" alt="Jacquie &amp; Michel TV2"></li>
-        <li><img src="../../assets/jm/marques/madame-porno.webp" alt="Madame Porno"></li>
-        <li><img src="../../assets/jm/marques/pornudeo.webp" alt="Pornudeo"></li>
-        <li><img src="../../assets/jm/marques/pornovoisines.webp" alt="PornoVoisines"></li>
-        <li><img src="../../assets/jm/marques/tyjam.webp" alt="Tyjam"></li>
-      </ul>
-    </div>
-    <div>
-      <p class="label">La page anniversaire des vingt ans</p>
-      <div class="shot"><img src="../../assets/jm/frise/vingt-ans.webp" alt="La page anniversaire des vingt ans de Jacquie &amp; Michel, en trois panneaux inclinés."></div>
-      <p class="stake"><b>Le chantier</b>Un design vieilli et aucune optimisation&nbsp;: il fallait tout reprendre, pour que les guidelines s’appliquent enfin partout.</p>
-    </div>
-  </div>
-  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel · Les marques</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<section class="page" data-projet="jm">
-  <img class="topo-square topo-square--bl" src="../../assets/home/about/topo-square-left.svg" alt="">
-  <div class="jm-campaign">
-    <div>
-      <p class="eyebrow">Jacquie &amp; Michel</p>
-      <h2 class="title">Les campagnes<br>marketing</h2>
-      <div class="jm-campaign__note">
-        <p class="label">La campagne JacquIA</p>
-        <p>«&nbsp;Devenez la voix-off de Jacquie &amp; Michel&nbsp;»&nbsp;: une page de campagne et son test en ligne, du lancement jusqu’au score sur 100.</p>
-        <a class="link" href="https://jacquia.com/">jacquia.com</a>
-      </div>
-    </div>
-    <div class="jacquia comp">
-      <img class="jacquia__banner" src="../../assets/jm/jacquia/banner.webp" alt="La page de campagne JacquIA, sur un fond magenta.">
-      <img class="jacquia__phone jacquia__phone--1" src="../../assets/jm/jacquia/ecran-accueil.webp" alt="L’écran d’accueil de JacquIA sur téléphone.">
-      <img class="jacquia__phone jacquia__phone--2" src="../../assets/jm/jacquia/ecran-enregistrement.webp" alt="L’écran d’enregistrement.">
-      <img class="jacquia__phone jacquia__phone--3" src="../../assets/jm/jacquia/ecran-resultat.webp" alt="L’écran de résultat : un score sur 100.">
-    </div>
-  </div>
-  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel · Les campagnes</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<!-- La grille des réseaux : dix des seize visuels du site, choisis parmi les
-     plus sages — le PDF part en candidature, souvent sur un poste de travail.
-     Le site garde les seize. Les six écartés (présidentielle, yaourt, Pâques,
-     Blue Monday, baiser, Saint-Valentin) montrent de la nudité ou jouent sur
-     le sous-entendu ; les bannières de boutique restantes aussi. -->
-<section class="page" data-projet="jm">
-  <p class="eyebrow">Jacquie &amp; Michel</p>
-  <h2 class="title">Au quotidien, sur les réseaux</h2>
-  <ul class="jm-social__grid jm-social__grid--wide">
-    <li><img src="../../assets/jm/campagnes/swame-awards.webp" alt="Affiche des Swame Awards 2024."></li>
-    <li><img src="../../assets/jm/social/insta-voix-off.webp" alt="Post Instagram : « Devenez la voix-off de Jacquie &amp; Michel »."></li>
-    <li><img src="../../assets/jm/social/poisson-avril-2018.webp" style="object-position: 30% 50%" alt="Poisson d’avril : deux burgers baptisés « Le Jacquie » et « Le Michel »."></li>
-    <li><img src="../../assets/jm/campagnes/bitometre.webp" alt="Visuel du Bitomètre."></li>
-    <li><img src="../../assets/jm/social/calendrier-avent-2017.webp" alt="Le calendrier de l’avent."></li>
-    <li><img src="../../assets/jm/campagnes/halloween.webp" alt="Visuel d’Halloween : un fantôme en drap blanc dans un lit."></li>
-    <li><img src="../../assets/jm/social/insta-jeu-de-cartes.webp" alt="Post Instagram pour le jeu de cartes de la marque."></li>
-    <li><img src="../../assets/jm/social/happy-hour.webp" alt="Visuel pour Jacquie &amp; Michel TV : « foot ou porno ? »."></li>
-    <li><img src="../../assets/jm/social/store-produit.webp" alt="Visuel produit pour la boutique : « Ceci n’est pas une flûte »."></li>
-    <li><img src="../../assets/jm/social/store-ete.webp" style="object-position: 20% 50%" alt="Bannière d’été de la boutique."></li>
-  </ul>
-  <footer class="page__foot"><span>Projets · Jacquie &amp; Michel · Les réseaux</span><span><a href="https://vincentw.fr/projet-jm">vincentw.fr/projet-jm</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<!-- ---------------- 16–18 · JIMIZZ. Le site n'a pas de fiche pour ce projet :
-     les trois cases reprennent ses compétences et ses quatre surfaces. ---------------- -->
-<section class="page" id="jimizz">
-  <img class="topo-square topo-square--tr" src="../../assets/home/about/topo-square-right.svg" alt="">
-  <div class="bz-hero">
-    <div>
-      <p class="eyebrow">Étude de cas</p>
-      <h2 class="title title--xl">Jimizz</h2>
-      <p class="bz-hero__claim">
-        Le jeton de Jacquie &amp; Michel, et les quatre surfaces qu’il a fallu
-        dessiner autour pour en faire un produit&nbsp;: un site vitrine, un
-        dashboard d’investissement, une marketplace de NFT et un site de quiz.
-      </p>
-      <p class="cta"><a class="link link--fill" href="https://vincentw.fr/projet-jimizz">Voir l’étude de cas</a></p>
-    </div>
-    <div class="plates comp">
-      <img class="plate--jmz-site" src="../../assets/jimizz/site/tablette.webp" alt="L’accueil de Jimizz sur une tablette, devant un décor magenta.">
-      <img class="plate--jmz-dash" src="../../assets/jimizz/plateformes/dashboard.webp" alt="Le dashboard Jimizz sur ordinateur.">
-      <img class="plate--jmz-app" src="../../assets/jimizz/app/wallet.webp" alt="L’écran « Mon portefeuille » du dashboard Jimizz.">
-    </div>
-  </div>
-  <div class="bz-hero__foot">
-    <dl class="facts">
-      <div><dt>Pour</dt><dd>Jacquie &amp; Michel</dd></div>
-      <div style="grid-column: span 2"><dt>Rôle</dt><dd>UI/UX<span class="dot">·</span>Intégration<span class="dot">·</span>Graphisme</dd></div>
-      <div style="grid-column: span 2"><dt>Surfaces</dt><dd>Site<span class="dot">·</span>Dashboard<span class="dot">·</span>Marketplace<span class="dot">·</span>Quiz</dd></div>
-    </dl>
-  </div>
-  <footer class="page__foot"><span>Projets · Jimizz</span><span><a href="https://vincentw.fr/projet-jimizz">vincentw.fr/projet-jimizz</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<section class="page">
-  <p class="eyebrow">Jimizz</p>
-  <h2 class="title">Le site vitrine</h2>
-  <div class="jmz-site">
-    <div class="jmz-site__main"><img src="../../assets/jimizz/site/collage.webp" alt="Les pages du site Jimizz présentées en perspective sur un fond magenta semé de pièces d’or."></div>
-    <div class="jmz-site__side">
-      <img src="../../assets/jimizz/site/tablette.webp" alt="L’accueil de Jimizz sur une tablette, devant un décor magenta.">
-      <img src="../../assets/jimizz/site/portable.webp" alt="La marketplace de NFT de Jimizz sur un ordinateur portable et sur un téléphone.">
-    </div>
-  </div>
-  <footer class="page__foot"><span>Projets · Jimizz · Le site</span><span><a href="https://vincentw.fr/projet-jimizz">vincentw.fr/projet-jimizz</a> · <span class="page__num"></span></span></footer>
-</section>
-
-<section class="page">
-  <div class="jmz-universe">
-    <div>
-      <p class="eyebrow">Jimizz</p>
-      <h2 class="title">Un univers<br>3.0 complet</h2>
-      <div class="jmz-phones">
-        <img src="../../assets/jimizz/app/menu.webp" alt="Le menu du dashboard Jimizz sur téléphone.">
-        <img src="../../assets/jimizz/app/wallet.webp" alt="L’écran « Mon portefeuille » du dashboard Jimizz.">
-        <img src="../../assets/jimizz/app/staking.webp" alt="L’écran de staking du dashboard Jimizz.">
-      </div>
-    </div>
-    <div class="jmz-plateformes">
-      <img src="../../assets/jimizz/plateformes/marketplace.webp" alt="La marketplace de NFT Jimizz.">
-      <img src="../../assets/jimizz/plateformes/dashboard.webp" alt="Le dashboard Jimizz sur ordinateur.">
-      <img src="../../assets/jimizz/plateformes/quizz.webp" alt="Le site de quiz Jimizz Party.">
-      <img src="../../assets/jimizz/plateformes/aide.webp" alt="Le centre d’aide Jimizz.">
-    </div>
-  </div>
-  <footer class="page__foot"><span>Projets · Jimizz · L’écosystème</span><span><a href="https://vincentw.fr/projet-jimizz">vincentw.fr/projet-jimizz</a> · <span class="page__num"></span></span></footer>
 </section>
 
 <!-- ======================================================================

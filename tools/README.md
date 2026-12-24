@@ -141,7 +141,7 @@ python3 tools/build_pdf.py
 ```
 
 Imprime `tools/pdf/portfolio.html` avec Chrome (sans fenêtre) en
-`tools/pdf/out/Vincent-Waldmann-Portfolio.pdf` : 19 pages A4 paysage, ~8 Mo. La page
+`tools/pdf/out/Vincent-Waldmann-Portfolio.pdf` : 16 pages A4 paysage, ~6,3 Mo. La page
 source se relit dans le navigateur avec le serveur de dev, à `/tools/pdf/portfolio.html`
 — l'écran montre les pages empilées. Les textes sont ceux du site : quand une page du
 site change, reprends le passage ici.

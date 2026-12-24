@@ -342,28 +342,35 @@ le reste se vérifie en remplaçant `window.umami.track` par un journal.
 ## Le portfolio PDF
 
 Pour les candidatures qui demandent un PDF : `python3 tools/build_pdf.py` produit
-`tools/pdf/out/Vincent-Waldmann-Portfolio.pdf`, 19 pages A4 paysage, ~8 Mo. **Ce n'est
+`tools/pdf/out/Vincent-Waldmann-Portfolio.pdf`, 16 pages A4 paysage, ~6,3 Mo. **Ce n'est
 pas une impression du site** — les révélations au scroll et le header collant
 la rendraient inutilisable — mais une page conçue pour ça, `tools/pdf/portfolio.html`,
 avec sa propre feuille (`portfolio.css`) et la palette, les polices et les compositions
 du site. Détails et pièges dans `tools/README.md`.
 
-- **il a été refait le 15 décembre 2026, PEU DE TEXTE, à la demande de Vincent** : cinq
-  projets dans cet ordre — Beepz, Swame, VPN.free, J&M, Jimizz —, chacun ouvert par le
+- **il a été refait le 15 décembre 2026, PEU DE TEXTE, à la demande de Vincent** : quatre
+  projets dans cet ordre — Beepz, Swame, Kaddy, VPN.free —, chacun ouvert par le
   même gabarit (la couverture des études de cas : nom, une phrase, plaques, fiche) et un
   bouton « Voir l’étude de cas » vers sa page du site, puis des pages d’images. Les
   phrases gardées sont celles du site, raccourcies ; À propos et le parcours reprennent
   le profil et les chiffres du **CV** (`cv-fr.pdf`), pas les paragraphes du site ;
 - **VPN.free n’a pas de page sur le site** : ses captures viennent de la démo et vivent
   dans `tools/pdf/img/`, le seul dossier d’images propre au PDF ;
+- **J&M ET JIMIZZ N'Y SONT PLUS**, retirés le 20 décembre 2026 à la demande de Vincent,
+  avec JacquIA dans « Et aussi » ; Kaddy est arrivé à leur place, après Swame. Rien de
+  ce qui touche à Jacquie & Michel ne doit y revenir sans lui. Le mécanisme de variante
+  (`data-projet` + `--sans=nom`) reste, sans plus rien à retirer ;
+- **Kaddy y garde LE DESSIN DE SA PAGE**, demandé par Vincent : après la couverture
+  commune, trois planches (`.kdy-page`) — papier, jaune, lavande sur l'encre —, en
+  Bricolage Grotesque, avec la mascotte, le mur des 27 rayons et les téléphones. Ses
+  couleurs `--k-*` sont recopiées du site et confinées à `.kdy-page` : si elles
+  changent dans `style.css`, elles changent dans `portfolio.css`. Pas d'ombre portée
+  sur les appareils, comme partout dans le PDF ;
 - **Straceo n’a pas de page** (seule sa connexion est publique, Vincent l’a fait
-  retirer) et **les quatre mises en scène des sites J&M non plus** — elles sont sous
-  porte NSFW sur le site. Les douze logos de marques restent ;
+  retirer) ;
 - **le PDF ne doit jamais être commité** : il porte l'adresse de contact en clair.
   `tools/pdf/out/` est ignoré, et la source relit l'adresse dans `index.html` à
   l'impression, sans l'écrire ;
-- **la grille des réseaux n'y garde que dix visuels sur seize**, les plus sages : le PDF
-  s'ouvre souvent sur un poste de travail. Les écartés sont listés dans un commentaire ;
 - l'ordre suit celui du site, sites et produit avant graphisme.
 
 ## Système de design

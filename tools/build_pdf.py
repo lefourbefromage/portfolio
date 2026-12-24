@@ -3,7 +3,6 @@
 
     python3 tools/build_pdf.py            → tools/pdf/out/Vincent-Waldmann-Portfolio.pdf
     python3 tools/build_pdf.py --leger    → …-leger.pdf, sous 5 Mo (images à ~120 dpi)
-    python3 tools/build_pdf.py --sans-jm  → …-sans-jm.pdf, sans la section Jacquie & Michel
 
 La page source est du HTML ordinaire, à la palette et aux polices du site, mise
 en pages A4 paysage (`@page` dans `portfolio.css`). Ce script ne fait que la
@@ -99,13 +98,14 @@ if LIGHT:
     DENSITY, DENSITY_ALPHA, JPEG_QUALITY = 1.25, 1, 70
     OUT = OUT.with_name(OUT.stem + '-leger.pdf')
 
-# `--sans-jm` : la même chose sans la section Jacquie & Michel (ses quatre
-# pages, sa case du sommaire, la pastille JacquIA). La page retire d'elle-même
-# ce qui porte `data-projet="jm"` quand son adresse finit par `#sans=jm`.
+# Les variantes : `--sans=nom` retire ce qui porte `data-projet="nom"` dans la
+# page (voir `variant()` dans `portfolio.html`). `--sans-jm` a servi tant que
+# J&M était dans le PDF ; il en est sorti en décembre 2026, avec Jimizz.
 VARIANT = ''
-if '--sans-jm' in sys.argv:
-    VARIANT = '#sans=jm'
-    OUT = OUT.with_name(OUT.stem + '-sans-jm.pdf')
+for arg in sys.argv:
+    if arg.startswith('--sans='):
+        VARIANT = '#sans=' + arg[7:]
+        OUT = OUT.with_name(OUT.stem + '-sans-' + arg[7:].replace(',', '-') + '.pdf')
 
 
 def chrome():
